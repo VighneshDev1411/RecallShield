@@ -1,0 +1,10 @@
+name: benchmark_v1
+corpus_snapshot_id: cpsc-20220101-20261124-20261124T193729Z
+outside_snapshot_id: cpsc-20200101-20211231-20261124T202015Z
+seed: 42
+split_ratios: [0.6, 0.2, 0.2]
+groups_with_models: 60
+groups_with_images: 30
+groups_general: 25
+misspelling_rate: 0.5
+no_match_queries: 60

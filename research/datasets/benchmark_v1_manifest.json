@@ -1,0 +1,57 @@
+{
+  "corpus_snapshot_hash": "aa18abb2b5914e90a83614a8bb212bb90432df34abe10a0e808193dfa0cab89c",
+  "corpus_snapshot_id": "cpsc-20220101-20261124-20261124T193729Z",
+  "counts": {
+    "by_class": {
+      "confusing_variant": 3,
+      "exact_model": 82,
+      "misspelling": 65,
+      "no_match": 58,
+      "partial_model": 68,
+      "photo_only": 117,
+      "photo_text": 109,
+      "same_image": 139,
+      "upc": 10,
+      "vague_description": 133
+    },
+    "by_label_origin": {
+      "structured": 477,
+      "synthetic": 307
+    },
+    "by_modality": {
+      "identifier": 92,
+      "identifier+text": 71,
+      "image": 256,
+      "image+text": 109,
+      "text": 256
+    },
+    "by_split": {
+      "test": 130,
+      "train": 475,
+      "validation": 179
+    }
+  },
+  "dataset_hash": "b15ea55e8711e243263cfbe7fe6d0018979b7c0b5ad44905251a92bb45a2cf65",
+  "eligibility_cases": 106,
+  "eligibility_sha256": "a115940eec9b19342e3017b359aa454441c72e3eca16ec10c2f83de3c856a0f0",
+  "families": 1523,
+  "limitations": [
+    "Text queries are generated from notice text (synthetic) and are easier than real user queries.",
+    "Photo queries use a different official image of the same notice, not an independently captured photo.",
+    "Identifier queries use identifiers extracted from notice text; most extractions are unreviewed.",
+    "Labels and eligibility expectations were generated programmatically and are pending manual review.",
+    "No-match queries are recalls outside the indexed date range; similar products may still exist."
+  ],
+  "name": "benchmark_v1",
+  "outside_snapshot_id": "cpsc-20200101-20211231-20261124T202015Z",
+  "queries": 784,
+  "queries_sha256": "dbcd7c2e4b8770fa0d154e855f7b853a6a1fe3dbb599faefb7a7a2592533ad43",
+  "recall_groups_with_positive_queries": 141,
+  "seed": 42,
+  "split_ratios": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "split_unit": "manufacturer family (first listed manufacturer or importer, normalised)"
+}

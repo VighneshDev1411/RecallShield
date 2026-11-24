@@ -1,0 +1,25 @@
+seed: 42
+default_profile: smoke
+corpus_snapshot_id: cpsc-20220101-20261124-20261124T193729Z
+dataset: benchmark_v1
+profiles:
+  smoke:
+    max_queries: 40
+    max_documents: 400
+    repetitions: 1
+    run_bounded_experiments: true
+    require_full_runs: false
+    synthetic_points: 6000
+    quant_queries: 40
+  full:
+    max_queries: 400
+    max_documents: 5000
+    repetitions: 3
+    run_bounded_experiments: true
+    require_full_runs: true
+    synthetic_points: 60000
+    quant_queries: 300
+notebooks:
+  02_embedding_model_comparison:
+    smoke: {alternative_model: intfloat/e5-small-v2, alternative_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52}
+    full: {alternative_model: intfloat/e5-small-v2, alternative_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52}

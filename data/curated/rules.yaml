@@ -1,0 +1,548 @@
+schema_version: 1
+review_note: >-
+  Drafted during implementation by the coding assistant from the official CPSC notice text in the frozen snapshot.
+  Every excerpt is machine-checked to appear verbatim in the source record. Rules must be re-read against the
+  official notice by the student before being cited as manually reviewed in the final report.
+notices:
+  - source_id: "10311"
+    recall_number: "25338"
+    brand: Anker
+    brand_excerpt: The brand name "Anker" is engraved on the front of the product.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - kind: model
+            value: A1263
+            evidence: This recall involves Anker PowerCore 10000 power banks with model number A1263.
+        groups:
+          - group_id: a1263-us-serial
+            rules:
+              - kind: model_in
+                value: {models: [A1263]}
+                excerpt: Only model number A1263 power banks sold in the U.S. with qualifying serial numbers are included in the recall.
+              - kind: region_in
+                value: {regions: [US]}
+                excerpt: Only model number A1263 power banks sold in the U.S. with qualifying serial numbers are included in the recall.
+              - kind: external_check_required
+                value:
+                  field: serial
+                  url: https://www.anker.com/product-recalls
+                  instructions: Check the serial number on Anker's product recall page
+                excerpt: Consumers should check their serial number at https://www.anker.com/product-recalls to determine whether their power bank is included in the recall.
+
+  - source_id: "9557"
+    brand: Anker
+    brand_excerpt: Anker is engraved on the front and the model number A1366 is on the back of the power bank.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - kind: model
+            value: A1366
+            evidence: This recall involves Anker 535 Mobile Power Banks (PowerCore 20k) with model number A1366.
+        groups:
+          - group_id: a1366
+            rules:
+              - kind: model_in
+                value: {models: [A1366]}
+                excerpt: This recall involves Anker 535 Mobile Power Banks (PowerCore 20k) with model number A1366.
+
+  - source_id: "10067"
+    brand: Anker
+    brand_excerpt: Anker is engraved on the front, and the model numbers A1642, A1647 and A1652 are located on the back of the power bank.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: A1642, evidence: "This recall involves Anker Power Banks with model numbers A1642, A1647 and A1652."}
+          - {kind: model, value: A1647, evidence: "This recall involves Anker Power Banks with model numbers A1642, A1647 and A1652."}
+          - {kind: model, value: A1652, evidence: "This recall involves Anker Power Banks with model numbers A1642, A1647 and A1652."}
+        groups:
+          - group_id: listed-models
+            rules:
+              - kind: model_in
+                value: {models: [A1642, A1647, A1652]}
+                excerpt: This recall involves Anker Power Banks with model numbers A1642, A1647 and A1652.
+
+  - source_id: "9991"
+    brand: Baseus
+    brand_excerpt: This recall involves Baseus power banks with model numbers PPCXM06 and PPCXW06.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: PPCXM06, evidence: "This recall involves Baseus power banks with model numbers PPCXM06 and PPCXW06."}
+          - {kind: model, value: PPCXW06, evidence: "This recall involves Baseus power banks with model numbers PPCXM06 and PPCXW06."}
+        groups:
+          - group_id: listed-models
+            rules:
+              - kind: model_in
+                value: {models: [PPCXM06, PPCXW06]}
+                excerpt: Only power banks with model numbers PPCXM06 and PPCXW06 are part of this recall.
+
+  - source_id: "10115"
+    brand: Charmast
+    brand_excerpt: 'The brand name "Charmast" is printed on the front and "Model: W1056" is printed on the back.'
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: W1056, evidence: "This recall involves Charmast power banks, model W1056."}
+        groups:
+          - group_id: w1056
+            rules:
+              - kind: model_in
+                value: {models: [W1056]}
+                excerpt: This recall involves Charmast power banks, model W1056.
+
+  - source_id: "9766"
+    brand: Lenovo
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: PBLG2W, evidence: "This recall involves the Lenovo USB USB-C Laptop Power Bank with model number PBLG2W."}
+        groups:
+          - group_id: pblg2w-2022h1
+            rules:
+              - kind: model_in
+                value: {models: [PBLG2W]}
+                excerpt: This recall involves the Lenovo USB USB-C Laptop Power Bank with model number PBLG2W.
+              - kind: manufacture_date_range
+                value: {start: "2022-01-01", end: "2022-06-30"}
+                excerpt: The recalled units were manufactured between January 2022 and June 2022.
+
+  - source_id: "10034"
+    brand: IKEA
+    brand_excerpt: This recall involves two IKEA VARMFRONT Power Banks with model numbers E2037 and E2038.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: E2037, evidence: "This recall involves two IKEA VARMFRONT Power Banks with model numbers E2037 and E2038."}
+          - {kind: model, value: E2038, evidence: "This recall involves two IKEA VARMFRONT Power Banks with model numbers E2037 and E2038."}
+        groups:
+          - group_id: e2037-date-codes
+            rules:
+              - kind: model_in
+                value: {models: [E2037]}
+                excerpt: "Model E2037 has one USB-A port, one USB-C port, measures about four inches long and two inches wide, and has one of the following date codes (YYWW): 2318, 2319, 2322."
+              - kind: external_check_required
+                value: {field: date_code, instructions: "Date code (YYWW) on the back must be 2318, 2319 or 2322"}
+                excerpt: "Model E2037 has one USB-A port, one USB-C port, measures about four inches long and two inches wide, and has one of the following date codes (YYWW): 2318, 2319, 2322."
+          - group_id: e2038-date-codes
+            rules:
+              - kind: model_in
+                value: {models: [E2038]}
+                excerpt: "Model E2038 has two USB-A ports, one USB-C port, measures about four inches long and three inches wide, and has one of the following date codes (YYWW): 2313, 2316, 2318, 2319."
+              - kind: external_check_required
+                value: {field: date_code, instructions: "Date code (YYWW) on the back must be 2313, 2316, 2318 or 2319"}
+                excerpt: "Model E2038 has two USB-A ports, one USB-C port, measures about four inches long and three inches wide, and has one of the following date codes (YYWW): 2313, 2316, 2318, 2319."
+
+  - source_id: "9251"
+    brand: Fitbit
+    brand_excerpt: Fitbit is printed on the front of the Ionic Smartwatch.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: FB503, evidence: "For the Ionic device, the model number (FB503) is on the back of the device near where the band attaches."}
+          - {kind: model, value: FB503CPBU, evidence: "Ionic FB503CPBU Slate Blue/Burnt Orange"}
+          - {kind: model, value: FB503GYBK, evidence: "Ionic FB503GYBK Charcoal/Smoke Gray"}
+          - {kind: model, value: FB503WTGY, evidence: "Ionic FB503WTGY Blue Gray/Silver Gray"}
+          - {kind: model, value: FB503WTNV, evidence: "Ionic FB503WTNV Adidas edition"}
+        groups:
+          - group_id: ionic-models
+            rules:
+              - kind: model_in
+                value: {models: [FB503, FB503CPBU, FB503GYBK, FB503WTGY, FB503WTNV]}
+                excerpt: Only the following models and colors are included in this recall.
+
+  - source_id: "9213"
+    brand: Eguana
+    brand_excerpt: The Eguana logo is located on the left door towards the center.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: 0513U, evidence: "This recall involves the Eguana Technologies Evolve 0513U Home Energy Storage System."}
+        groups:
+          - group_id: evolve-serial-range
+            rules:
+              - kind: model_in
+                value: {models: [0513U]}
+                excerpt: This recall involves the Eguana Technologies Evolve 0513U Home Energy Storage System.
+              - kind: serial_range_numeric
+                value: {prefix: "ET-", start: 200, end: 600, digits: 6}
+                excerpt: The serial number range of the systems containing recalled batteries is between ET-000200 and ET-000600.
+
+  - source_id: "9317"
+    brand: Backcountry Access
+    brand_excerpt: '"BCA" and the model name "Tracker4" are printed on the front of the unit.'
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: Tracker4, evidence: '"BCA" and the model name "Tracker4" are printed on the front of the unit.'}
+        groups:
+          - group_id: tracker4-serial-prefix
+            rules:
+              - kind: model_in
+                value: {models: [Tracker4]}
+                excerpt: This recall involves the Backcountry Access Tracker4 Avalanche Transceiver sold in yellow and black.
+              - kind: serial_prefix
+                value: {prefixes: [21H05, 21H06]}
+                excerpt: Only the transceivers with serial numbers beginning with 21H05 or 21H06 are affected by this recall.
+
+  - source_id: "9271"
+    brand: tonies
+    brand_excerpt: This recall involves tonies wooden blocks, with magnets inside.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: gtin, value: "840147407689", evidence: "Only tonies Blocks Marine Life, UPC 840147407689"}
+          - {kind: gtin, value: "840147407733", evidence: "tonies Blocks Invention and Innovation, UPC 840147407733"}
+          - {kind: gtin, value: "840147407580", evidence: "tonies Blocks Gentle Giant Dinos UPC 840147407580"}
+        groups:
+          - group_id: listed-upcs
+            rules:
+              - kind: gtin_in
+                value: {codes: ["840147407689", "840147407733", "840147407580"]}
+                excerpt: Only tonies Blocks Marine Life, UPC 840147407689, tonies Blocks Invention and Innovation, UPC 840147407733 and tonies Blocks Gentle Giant Dinos UPC 840147407580 are being recalled.
+
+  - source_id: "9226"
+    brand: Stance
+    brand_excerpt: This recall involves the Stance Kids Reiny Szn Mid-Cushion Crew Sock
+    products:
+      - match_index: 0
+        coverage_complete: false
+        identifiers:
+          - {kind: gtin, value: "190107481120", evidence: "UPC L: 190107481120"}
+        groups:
+          - group_id: listed-upcs-source-has-invalid-medium-code
+            rules:
+              - kind: gtin_in
+                value: {codes: ["19107481113", "190107481120"]}
+                excerpt: "This recall involves the Stance Kids Reiny Szn Mid-Cushion Crew Sock with UPC M: 19107481113 and UPC L: 190107481120."
+
+  - source_id: "9250"
+    brand: Kelly Wynne
+    brand_excerpt: The Kelly Wynne logo is printed on a golden sewn-in label located on the inside of the handbag.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: gtin, value: "850023783271", evidence: "SKU MINI505 and UPC 850023783271"}
+          - {kind: gtin, value: "850023783288", evidence: "SKU MINI875 and UPC 850023783288"}
+          - {kind: model, value: MINI505, evidence: "SKU MINI505 and UPC 850023783271"}
+          - {kind: model, value: MINI875, evidence: "SKU MINI875 and UPC 850023783288"}
+          - {kind: model, value: MINI500, evidence: "SKU MINI500 and UPC 850023783288"}
+        groups:
+          - group_id: by-upc
+            rules:
+              - kind: gtin_in
+                value: {codes: ["850023783271", "850023783288"]}
+                excerpt: "The following SKU and UPC numbers combinations can be found on the order invoice: SKU MINI505 and UPC 850023783271; SKU MINI875 and UPC 850023783288; and SKU MINI500 and UPC 850023783288."
+          - group_id: by-sku
+            rules:
+              - kind: model_in
+                value: {models: [MINI505, MINI875, MINI500]}
+                excerpt: "The following SKU and UPC numbers combinations can be found on the order invoice: SKU MINI505 and UPC 850023783271; SKU MINI875 and UPC 850023783288; and SKU MINI500 and UPC 850023783288."
+
+  - source_id: "9623"
+    brand: Advanced EV
+    brand_excerpt: The golf carts have the Advanced EV logo across the front cowl.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: Advent 4F, evidence: "This recall involves all Advent 4F, Advent 4FL, Advent 6 and Advent 6L golf carts sold from May 2020 through June 2022."}
+          - {kind: model, value: Advent 4FL, evidence: "This recall involves all Advent 4F, Advent 4FL, Advent 6 and Advent 6L golf carts sold from May 2020 through June 2022."}
+          - {kind: model, value: Advent 6, evidence: "This recall involves all Advent 4F, Advent 4FL, Advent 6 and Advent 6L golf carts sold from May 2020 through June 2022."}
+          - {kind: model, value: Advent 6L, evidence: "This recall involves all Advent 4F, Advent 4FL, Advent 6 and Advent 6L golf carts sold from May 2020 through June 2022."}
+        groups:
+          - group_id: advent-serial-window
+            rules:
+              - kind: model_in
+                value: {models: [Advent 4F, Advent 4FL, Advent 6, Advent 6L]}
+                excerpt: This recall involves all Advent 4F, Advent 4FL, Advent 6 and Advent 6L golf carts sold from May 2020 through June 2022.
+              - kind: sale_date_range
+                value: {start: "2020-05-01", end: "2022-06-30", purchase_may_follow_sale_window: true}
+                excerpt: This recall involves all Advent 4F, Advent 4FL, Advent 6 and Advent 6L golf carts sold from May 2020 through June 2022.
+              - kind: serial_range_numeric
+                value: {prefix: LTA, start: 50000, end: 145000, digits: 7}
+                excerpt: Only units with serial numbers within the range of LTA0050000 through LTA0145000 are included in this recall.
+
+  - source_id: "10394"
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: DOW-136-0-34-XIN, evidence: "DOW-136-0-34-XIN, DOW-136-0-26-XIN, DOW-136-0-40-XIN"}
+          - {kind: model, value: DOW-136-0-26-XIN, evidence: "DOW-136-0-34-XIN, DOW-136-0-26-XIN, DOW-136-0-40-XIN"}
+          - {kind: model, value: DOW-136-0-40-XIN, evidence: "DOW-136-0-34-XIN, DOW-136-0-26-XIN, DOW-136-0-40-XIN"}
+          - {kind: model, value: D-RE-PSC-127/20-4P1SP, evidence: "and D-RE-PSC-127/20-4P1SP"}
+        groups:
+          - group_id: attic-fan-motors
+            rules:
+              - kind: model_in
+                value: {models: [DOW-136-0-34-XIN, DOW-136-0-26-XIN, DOW-136-0-40-XIN, 'DOW-136-0-40-XIN-3/4"', D-RE-PSC-127/20-4P1SP]}
+                excerpt: 'This recall involves electric motors used in gable- and roof-mounted attic fans sold only from August 2003 through December 2013 with model numbers: DOW-136-0-34-XIN, DOW-136-0-26-XIN, DOW-136-0-40-XIN, DOW-136-0-40-XIN-3/4", and D-RE-PSC-127/20-4P1SP.'
+              - kind: sale_date_range
+                value: {start: "2003-08-01", end: "2013-12-31", purchase_may_follow_sale_window: true}
+                excerpt: sold only from August 2003 through December 2013
+              - kind: external_check_required
+                value: {field: physical_feature, instructions: "Confirm the distinctive vent pattern on the motor end bells"}
+                excerpt: Only attic fan motors with the distinctive vent pattern on the motor end bells are subject to the recall.
+
+  - source_id: "9747"
+    brand: Lochinvar
+    brand_excerpt: They were sold under the Lochinvar, A. O. Smith, and State Industries brand names
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: NKC199N, evidence: "Lochinvar Brand NCF110L NCF110N"}
+          - {kind: model, value: ACB 199H-N, evidence: "A. O. Smith Brand ACB 110H-N"}
+          - {kind: model, value: SCB 199H-N, evidence: "State Industries Brand SCB 110H-N"}
+        groups:
+          - group_id: lochinvar-brand
+            rules:
+              - kind: model_in
+                value: {models: [NCF110L, NCF110N, NCF150L, NCF150N, NCF199L, NCF199N, NKB080L, NKB080N, NKB110L, NKB110N, NKB150L, NKB150N, NKB199L, NKB199N, NKC110L, NKC110N, NKC150L, NKC150N, NKC199L, NKC199N]}
+                excerpt: The following brands and model numbers are included in the recall.
+              - kind: serial_range_numeric
+                value: {prefix: "", start: 125325485, end: 134830284, digits: 9}
+                excerpt: have serial numbers within the range of 125325485 through 134830284.
+          - group_id: ao-smith-brand
+            rules:
+              - kind: model_in
+                value: {models: [ACB 110H-N, ACB 110H-P, ACB 110S-N, ACB 110S-P, ACB 150H-N, ACB 150H-P, ACB 150S-N, ACB 150S-P, ACB 199H-N, ACB 199H-P, ACB 199S-N, ACB 199S-P]}
+                excerpt: The following brands and model numbers are included in the recall.
+              - kind: serial_range_numeric
+                value: {prefix: "", start: 125325485, end: 134830284, digits: 9}
+                excerpt: have serial numbers within the range of 125325485 through 134830284.
+          - group_id: state-industries-brand
+            rules:
+              - kind: model_in
+                value: {models: [SCB 110H-N, SCB 110H-P, SCB 110S-N, SCB 110S-P, SCB 150H-N, SCB 150H-P, SCB 150S-N, SCB 150S-P, SCB 199H-N, SCB 199H-P, SCB 199S-N, SCB 199S-P]}
+                excerpt: The following brands and model numbers are included in the recall.
+              - kind: serial_range_numeric
+                value: {prefix: "", start: 125325485, end: 134830284, digits: 9}
+                excerpt: have serial numbers within the range of 125325485 through 134830284.
+
+  - source_id: "9792"
+    brand: Bugaboo
+    products:
+      - match_index: 0
+        coverage_complete: true
+        groups:
+          - group_id: dragonfly-seat-serial-prefixes
+            rules:
+              - kind: serial_prefix
+                value: {prefixes: [S46012302, S46012303, S46012307, S460123010, S460123013, S460123015, S46012320]}
+                excerpt: "Only units with serial numbers beginning with the following numbers are included in the recall: S46012302xxxxxx S46012303xxxxxx S46012307xxxxxx S460123010xxxxx S460123013xxxxx S460123015xxxxx S46012320xxxxxx"
+              - kind: external_check_required
+                required: false
+                value: {field: serial, url: "https://service.bugaboo.com/s/dragonfly-seat-replacement", instructions: "Optional confirmation on Bugaboo's replacement page"}
+                excerpt: Consumers can check to see if their unit is included in the recall checking the serial number at https://service.bugaboo.com/s/dragonfly-seat-replacement.
+
+  - source_id: "9302"
+    brand: GreenSpeed
+    brand_excerpt: Magnum or Magnum XL are printed on the trikes.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        groups:
+          - group_id: magnum-serial-range
+            rules:
+              - kind: serial_range_numeric
+                value: {prefix: P, start: 21276160, end: 21460262, digits: 8}
+                excerpt: Serial numbers P21276160 through P21460262 are included in this recall.
+              - kind: external_check_required
+                required: false
+                value: {field: serial, url: "https://greenspeed-trikes.com/wp-content/uploads/2022/04/GreenSpeed-Magnum-Magnum-XL-Axle-Recall-Serial-Numbers-UPDATED.pdf", instructions: "Manufacturer serial list"}
+                excerpt: Consumers can check their serial numbers at https://greenspeed-trikes.com/wp-content/uploads/2022/04/GreenSpeed-Magnum-Magnum-XL-Axle-Recall-Serial-Numbers-UPDATED.pdf
+
+  - source_id: "9342"
+    brand: Laars
+    brand_excerpt: sold under the Laars Mini-Therm JX and Bradford White Brute Mini brand names
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: JX050, evidence: "JX050 or BJX050 (Laars Mini-Therm JX) V21306297 through V22311517"}
+          - {kind: model, value: BJX050, evidence: "JX050 or BJX050 (Laars Mini-Therm JX) V21306297 through V22311517"}
+          - {kind: model, value: JX075, evidence: "JX075 or BJX075 (Bradford White Brute Mini) V21306262 through V21311453"}
+          - {kind: model, value: BJX075, evidence: "JX075 or BJX075 (Bradford White Brute Mini) V21306262 through V21311453"}
+        groups:
+          - group_id: jx050
+            rules:
+              - kind: model_in
+                value: {models: [JX050, BJX050]}
+                excerpt: JX050 or BJX050 (Laars Mini-Therm JX) V21306297 through V22311517
+              - kind: serial_range_numeric
+                value: {prefix: V, start: 21306297, end: 22311517, digits: 8}
+                excerpt: JX050 or BJX050 (Laars Mini-Therm JX) V21306297 through V22311517
+          - group_id: jx075
+            rules:
+              - kind: model_in
+                value: {models: [JX075, BJX075]}
+                excerpt: JX075 or BJX075 (Bradford White Brute Mini) V21306262 through V21311453
+              - kind: serial_range_numeric
+                value: {prefix: V, start: 21306262, end: 21311453, digits: 8}
+                excerpt: JX075 or BJX075 (Bradford White Brute Mini) V21306262 through V21311453
+
+  - source_id: "10568"
+    brand: Magellan Outdoors
+    brand_excerpt: The Magellan Outdoors logo is printed on the front of the backrest.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: "177296", evidence: '"ACADEMY, LTD," "177296" and the manufacture date in MM/YYYY format are printed on the tracking label sewn onto the seat of the chair.'}
+        groups:
+          - group_id: odyssey-rocker-2025
+            rules:
+              - kind: model_in
+                value: {models: ["177296"]}
+                excerpt: '"ACADEMY, LTD," "177296" and the manufacture date in MM/YYYY format are printed on the tracking label sewn onto the seat of the chair.'
+              - kind: manufacture_date_range
+                value: {start: "2025-07-01", end: "2025-08-31"}
+                excerpt: Only chairs manufactured between July 2025 through August 2025 are included in this recall.
+
+  - source_id: "9237"
+    brand: Viking
+    brand_excerpt: This recall involves Viking Range Freestanding 5 Series Gas Ranges (models VGR and VGIC)
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: VGR5304B, evidence: "VGR5304B From 081021 to 120121"}
+          - {kind: model, value: VGIC53024B, evidence: "VGIC53024B From 081021 to 120121"}
+        groups:
+          - group_id: listed-base-models-with-date-code
+            rules:
+              - kind: model_in
+                operator: prefix
+                value: {models: [VGR5304B, VGR5366B, VGR5364G, VGR5488B, VGR5486G, VGR5606GQ, VGIC53024B, VGIC53626B]}
+                excerpt: All colors, burner configurations, and gas types designated at the end of the model number are included.
+              - kind: external_check_required
+                value: {field: serial, instructions: "The first six serial digits are the manufacture date (MMDDYY); compare them as dates, not as text, against the listed window for the model"}
+                excerpt: The first six numeric characters in the serial number represent the manufacturing date.
+
+  - source_id: "9294"
+    brand: Generac
+    brand_excerpt: This recall involves Generac and DR Power brand electric start pressure washers
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: DPW3100DEN, evidence: "DPW3100DEN 3003024185-3004600505"}
+          - {kind: model, value: G0071320, evidence: "G0071320 3002690991-3005933713"}
+        groups:
+          - group_id: dpw3100den
+            rules:
+              - {kind: model_in, value: {models: [DPW3100DEN]}, excerpt: "DPW3100DEN 3003024185-3004600505"}
+              - {kind: serial_range_numeric, value: {prefix: "", start: 3003024185, end: 3004600505, digits: 10}, excerpt: "DPW3100DEN 3003024185-3004600505"}
+          - group_id: dpw3101den
+            rules:
+              - {kind: model_in, value: {models: [DPW3101DEN]}, excerpt: "DPW3101DEN 3003074891-3004603299"}
+              - {kind: serial_range_numeric, value: {prefix: "", start: 3003074891, end: 3004603299, digits: 10}, excerpt: "DPW3101DEN 3003074891-3004603299"}
+          - group_id: dpw3102den
+            rules:
+              - {kind: model_in, value: {models: [DPW3102DEN]}, excerpt: "DPW3102DEN 3006177112-3008763507"}
+              - {kind: serial_range_numeric, value: {prefix: "", start: 3006177112, end: 3008763507, digits: 10}, excerpt: "DPW3102DEN 3006177112-3008763507"}
+          - group_id: g0071320
+            rules:
+              - {kind: model_in, value: {models: [G0071320]}, excerpt: "G0071320 3002690991-3005933713"}
+              - {kind: serial_range_numeric, value: {prefix: "", start: 3002690991, end: 3005933713, digits: 10}, excerpt: "G0071320 3002690991-3005933713"}
+          - group_id: g0071321
+            rules:
+              - {kind: model_in, value: {models: [G0071321]}, excerpt: "G0071321 3003692980-3009910753"}
+              - {kind: serial_range_numeric, value: {prefix: "", start: 3003692980, end: 3009910753, digits: 10}, excerpt: "G0071321 3003692980-3009910753"}
+          - group_id: g0071430
+            rules:
+              - {kind: model_in, value: {models: [G0071430]}, excerpt: "G0071430 3002778837-3005933361"}
+              - {kind: serial_range_numeric, value: {prefix: "", start: 3002778837, end: 3005933361, digits: 10}, excerpt: "G0071430 3002778837-3005933361"}
+          - group_id: g0071431
+            rules:
+              - {kind: model_in, value: {models: [G0071431]}, excerpt: "G0071431 3006132052-3006132052"}
+              - {kind: serial_range_numeric, value: {prefix: "", start: 3006132052, end: 3006132052, digits: 10}, excerpt: "G0071431 3006132052-3006132052"}
+
+  - source_id: "9274"
+    brand: Universal Security Instruments
+    brand_excerpt: The brand name "UNIVERSAL SECURITY INSTRUMENTS, INC." or "USI ELECTRIC" is printed on the front of the alarms
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: MPC322S, evidence: "Model MPC322S has 10-year sealed batteries and a manufacturing date code of 2017JUN09."}
+          - {kind: model, value: MPC122S, evidence: "Model MPC122S is a hardwired alarm with 10-year sealed battery backup and a manufacturing date code of 2017JUN02."}
+        groups:
+          - group_id: mpc322s
+            rules:
+              - kind: model_in
+                value: {models: [MPC322S]}
+                excerpt: Model MPC322S has 10-year sealed batteries and a manufacturing date code of 2017JUN09.
+              - kind: manufacture_date_range
+                value: {start: "2017-06-09", end: "2017-06-09"}
+                excerpt: Model MPC322S has 10-year sealed batteries and a manufacturing date code of 2017JUN09.
+          - group_id: mpc122s
+            rules:
+              - kind: model_in
+                value: {models: [MPC122S]}
+                excerpt: Model MPC122S is a hardwired alarm with 10-year sealed battery backup and a manufacturing date code of 2017JUN02.
+              - kind: manufacture_date_range
+                value: {start: "2017-06-02", end: "2017-06-02"}
+                excerpt: Model MPC122S is a hardwired alarm with 10-year sealed battery backup and a manufacturing date code of 2017JUN02.
+
+  - source_id: "9214"
+    brand: DeWALT
+    brand_excerpt: This recall involves the DeWALT DWCS600, Type 1 18-inch 15-amp corded chain saws.
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: DWCS600, evidence: "This recall involves the DeWALT DWCS600, Type 1 18-inch 15-amp corded chain saws."}
+        groups:
+          - group_id: dwcs600-date-codes
+            rules:
+              - kind: model_in
+                value: {models: [DWCS600]}
+                excerpt: This recall involves the DeWALT DWCS600, Type 1 18-inch 15-amp corded chain saws.
+              - kind: external_check_required
+                value: {field: date_code, instructions: "Date code stamped on the bottom must be between 2021 23-H5 and 2021 40-H5"}
+                excerpt: Only chain saws with date codes 2021 23-H5 to 2021 40-H5 are affected by this recall.
+
+  - source_id: "9663"
+    brand: VRURC
+    brand_excerpt: This recall involves VRURC portable chargers with model number "OD-B7,"
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: OD-B7, evidence: 'This recall involves VRURC portable chargers with model number "OD-B7,"'}
+        groups:
+          - group_id: od-b7
+            rules:
+              - kind: model_in
+                value: {models: [OD-B7]}
+                excerpt: 'This recall involves VRURC portable chargers with model number "OD-B7,"'
+
+  - source_id: "10241"
+    brand: Casely
+    brand_excerpt: '"Casely" is engraved on the front side of the plate on the right side, and model number E33A is printed on the back.'
+    products:
+      - match_index: 0
+        coverage_complete: true
+        identifiers:
+          - {kind: model, value: E33A, evidence: "This recall involves Casely Power Pods 5000mAh portable MagSafe wireless phone charger with model number E33A."}
+        groups:
+          - group_id: e33a
+            rules:
+              - kind: model_in
+                value: {models: [E33A]}
+                excerpt: This recall involves Casely Power Pods 5000mAh portable MagSafe wireless phone charger with model number E33A.

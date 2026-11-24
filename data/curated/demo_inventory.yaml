@@ -1,0 +1,83 @@
+schema_version: 1
+label: Synthetic demonstration inventory. Every item is fabricated for the demo and flagged is_synthetic in SQL.
+replay:
+  withheld_source_id: "10067"
+  description: Anker power banks A1642, A1647 and A1652 recalled 2024-10-17; withheld from the baseline import and replayed as a historical notice.
+items:
+  - key: demo-anker-a1652
+    owner: demo
+    name: Anker 20W power bank
+    description: Black portable charger kept in my backpack
+    brand: Anker
+    model: A1652
+    purchase_date: "2024-03-02"
+    category: Electronics
+    opt_in: true
+    expected: replay_alert_criteria_matched
+  - key: demo-anker-a1263
+    owner: demo
+    name: Anker PowerCore 10000
+    description: Small black portable charger
+    brand: Anker
+    model: A1263
+    serial: SYN-A1263-0042
+    purchase_date: "2021-11-20"
+    category: Electronics
+    opt_in: true
+    expected: forward_alert_needs_serial_verification
+  - key: demo-anker-a1653-near-miss
+    owner: demo
+    name: Anker 22.5W power bank
+    description: Compact portable charger with built-in cable
+    brand: Anker
+    model: A1653
+    purchase_date: "2024-05-10"
+    category: Electronics
+    opt_in: true
+    expected: replay_conflict_no_alert
+  - key: demo-anker-a1647-opted-out
+    owner: demo
+    name: Anker 15W power bank (spare)
+    description: Spare charger in the car
+    brand: Anker
+    model: A1647
+    purchase_date: "2024-01-15"
+    category: Electronics
+    opt_in: false
+    expected: replay_no_alert_opted_out
+  - key: demo-mug
+    owner: demo
+    name: Ceramic coffee mug
+    description: White ceramic mug with blue stripes
+    category: Kitchen
+    opt_in: true
+    expected: unrelated
+  - key: demo-desk-lamp
+    owner: demo
+    name: LED desk lamp
+    description: Adjustable aluminum desk lamp with USB port
+    brand: Lumina Synthetic
+    model: LDL-200
+    category: Home
+    opt_in: true
+    expected: unrelated
+  - key: demo-fitbit-ionic
+    owner: demo
+    name: Fitbit Ionic smartwatch
+    description: Charcoal smartwatch with gray band
+    brand: Fitbit
+    model: FB503
+    purchase_date: "2019-02-11"
+    category: Electronics
+    opt_in: true
+    expected: forward_alert_criteria_matched
+  - key: other-anker-a1642
+    owner: other
+    name: Anker 12W power bank
+    description: Slim power bank
+    brand: Anker
+    model: A1642
+    purchase_date: "2023-12-01"
+    category: Electronics
+    opt_in: true
+    expected: replay_alert_for_other_user_only

@@ -1,0 +1,93 @@
+[project]
+name = "recallshield"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.54.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "sqlalchemy[asyncio]==2.1.9",
+    "alembic==1.20.1",
+    "asyncpg==0.32.0",
+    "qdrant-client==1.20.0",
+    "fastembed==0.9.1",
+    "sentence-transformers==6.3.0",
+    "transformers==5.24.1",
+    "torch==2.15.0",
+    "pillow==13.0.0",
+    "httpx==0.28.1",
+    "argon2-cffi==25.1.0",
+    "python-multipart==0.0.34",
+    "numpy==2.5.5",
+    "orjson==3.13.0",
+    "pyyaml==6.0.4",
+    "pytesseract==0.3.13",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "types-pyyaml",
+]
+research = [
+    "pandas==3.1.1",
+    "scikit-learn==1.9.1",
+    "matplotlib==3.11.2",
+]
+notebooks = [
+    "nbclient==0.11.0",
+    "nbformat==5.11.1",
+    "nbconvert",
+    "ipykernel==7.4.0",
+    "jupyterlab",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "research"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+files = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+markers = [
+    "integration: requires running PostgreSQL and Qdrant",
+    "models: requires downloaded encoder weights",
+]
+addopts = "-m 'not integration and not models'"
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "research", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/build_notebooks.py" = ["E501"]

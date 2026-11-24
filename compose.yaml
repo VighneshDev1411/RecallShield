@@ -1,0 +1,175 @@
+name: recallshield
+
+x-backend-env: &backend-env
+  APP_ENV: ${APP_ENV:-development}
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-recallshield}:${POSTGRES_PASSWORD:-recallshield}@postgres:5432/${POSTGRES_DB:-recallshield}
+  QDRANT_URL: http://qdrant:6333
+  CPSC_API_BASE: ${CPSC_API_BASE:-https://www.saferproducts.gov/RestWebServices/Recall}
+  DENSE_MODEL: ${DENSE_MODEL:-BAAI/bge-small-en-v1.5}
+  VISION_MODEL: ${VISION_MODEL:-openai/clip-vit-base-patch32}
+  SPARSE_MODEL: ${SPARSE_MODEL:-Qdrant/bm25}
+  MODEL_CACHE_DIR: /models
+  HF_HOME: /models/hf
+  FASTEMBED_CACHE_PATH: /models/fastembed
+  DATA_DIR: /data
+  ARTIFACT_DIR: /artifacts
+  HNSW_EF: ${HNSW_EF:-64}
+  MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+  MAX_CANDIDATES: ${MAX_CANDIDATES:-150}
+  REVERSE_MAX_CANDIDATES: ${REVERSE_MAX_CANDIDATES:-1000}
+  INGEST_INTERVAL_HOURS: ${INGEST_INTERVAL_HOURS:-24}
+  DEMO_MODE: ${DEMO_MODE:-true}
+  DEMO_USER_EMAIL: ${DEMO_USER_EMAIL:-demo@recallshield.local}
+  DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:?run make setup to create .env}
+  DEMO_SECOND_USER_EMAIL: ${DEMO_SECOND_USER_EMAIL:-other@recallshield.local}
+  DEMO_SECOND_USER_PASSWORD: ${DEMO_SECOND_USER_PASSWORD:?run make setup to create .env}
+  FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000,http://127.0.0.1:3000}
+  ENCODER_WORKERS: ${ENCODER_WORKERS:-2}
+  HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+  TOKENIZERS_PARALLELISM: "false"
+  OMP_NUM_THREADS: ${OMP_NUM_THREADS:-2}
+
+x-backend-volumes: &backend-volumes
+  - model_cache:/models
+  - image_cache:/data/uploads
+  - ./data/images:/data/images
+  - ./data/raw:/data/raw
+  - ./data/manifests:/data/manifests
+  - ./data/normalized:/data/normalized
+  - ./data/curated:/data/curated:ro
+  - ./artifacts:/artifacts
+  - ./research:/app/research
+
+services:
+  postgres:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-recallshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-recallshield}
+      POSTGRES_DB: ${POSTGRES_DB:-recallshield}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-recallshield} -d ${POSTGRES_DB:-recallshield}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrantdata:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  qdrant-test:
+    image: qdrant/qdrant:v1.20.2
+    ports:
+      - "127.0.0.1:${QDRANT_TEST_PORT:-6335}:6333"
+    tmpfs:
+      - /qdrant/storage
+    profiles: ["test"]
+
+  migrate:
+    image: recallshield-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  models:
+    image: recallshield-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["python", "-m", "app.cli", "download-models"]
+    environment: *backend-env
+    volumes: *backend-volumes
+    profiles: ["models", "tools"]
+
+  api:
+    image: recallshield-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    environment: *backend-env
+    volumes: *backend-volumes
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/live',timeout=3).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  worker:
+    image: recallshield-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["python", "-m", "app.jobs.worker"]
+    environment: *backend-env
+    volumes: *backend-volumes
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    stop_grace_period: 30s
+
+  cli:
+    image: recallshield-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    entrypoint: ["python", "-m", "app.cli"]
+    environment: *backend-env
+    volumes: *backend-volumes
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    profiles: ["tools"]
+
+  frontend:
+    build:
+      context: frontend
+      args:
+        API_INTERNAL_URL: http://api:8000
+    environment:
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  pgdata:
+  qdrantdata:
+  model_cache:
+  image_cache:

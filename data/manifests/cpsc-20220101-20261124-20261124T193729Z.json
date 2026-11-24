@@ -1,0 +1,617 @@
+{
+  "acquired_at_utc": "2026-11-24T19:37:29.000785+00:00",
+  "acquired_by": {
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "python": "3.12.12"
+  },
+  "coverage": {
+    "complete": true,
+    "note": "Coverage is limited to the listed windows; it is not a claim of completeness for the full CPSC corpus.",
+    "recall_date_end": "2026-11-24",
+    "recall_date_start": "2022-01-01",
+    "scope": "recall_date_range",
+    "windows_failed": 0,
+    "windows_ok": 59,
+    "windows_total": 59
+  },
+  "download_failures": [],
+  "query_strategy": "monthly RecallDateStart/RecallDateEnd windows",
+  "record_count": 1871,
+  "schema_version": 1,
+  "snapshot_hash": "aa18abb2b5914e90a83614a8bb212bb90432df34abe10a0e808193dfa0cab89c",
+  "snapshot_id": "cpsc-20220101-20261124-20261124T193729Z",
+  "source": "cpsc",
+  "source_api": "https://www.saferproducts.gov/RestWebServices/Recall",
+  "windows": [
+    {
+      "bytes": 58073,
+      "count": 19,
+      "end": "2022-01-31",
+      "file": "recalls_20220101_20220131.json",
+      "sha256": "9f7ed0fe400560d27bd17df7bf922c406eb4b59bef2f4875775c65cec8b2fd87",
+      "start": "2022-01-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-01-01&RecallDateEnd=2022-01-31"
+    },
+    {
+      "bytes": 102122,
+      "count": 33,
+      "end": "2022-02-28",
+      "file": "recalls_20220201_20220228.json",
+      "sha256": "0e69da7e798f77104702849ee0e2f9fc7cda9ac77541dd82b945b5d574baa14c",
+      "start": "2022-02-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-02-01&RecallDateEnd=2022-02-28"
+    },
+    {
+      "bytes": 85876,
+      "count": 25,
+      "end": "2022-03-31",
+      "file": "recalls_20220301_20220331.json",
+      "sha256": "918b3085fba549f2dc886e4ad7fd27344e4c36b0674545016536a58adc5da745",
+      "start": "2022-03-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-03-01&RecallDateEnd=2022-03-31"
+    },
+    {
+      "bytes": 71162,
+      "count": 23,
+      "end": "2022-04-30",
+      "file": "recalls_20220401_20220430.json",
+      "sha256": "4013e4c13b22b576e3780e325dacd03eccda77b69b0211eac1e90f3147eb1a84",
+      "start": "2022-04-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-04-01&RecallDateEnd=2022-04-30"
+    },
+    {
+      "bytes": 35241,
+      "count": 12,
+      "end": "2022-05-31",
+      "file": "recalls_20220501_20220531.json",
+      "sha256": "769901c0b08619f10d18b1c2889c22b450bbd8ae4476f5712c3a73128b0fe494",
+      "start": "2022-05-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-05-01&RecallDateEnd=2022-05-31"
+    },
+    {
+      "bytes": 118214,
+      "count": 36,
+      "end": "2022-06-30",
+      "file": "recalls_20220601_20220630.json",
+      "sha256": "bf02cc7013bd3f168132ab87e9b0b6ad042e6783a22c2701ee3a16336ddc9b69",
+      "start": "2022-06-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-06-01&RecallDateEnd=2022-06-30"
+    },
+    {
+      "bytes": 70324,
+      "count": 21,
+      "end": "2022-07-31",
+      "file": "recalls_20220701_20220731.json",
+      "sha256": "40863c3ab42ded09a801b30d08646cb014ffe4182c3db6314215ddaf58210d21",
+      "start": "2022-07-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-07-01&RecallDateEnd=2022-07-31"
+    },
+    {
+      "bytes": 47849,
+      "count": 15,
+      "end": "2022-08-31",
+      "file": "recalls_20220801_20220831.json",
+      "sha256": "054698461d1a4f487024c33c0f6c7d63da9816bd669c53550cad8ce83eb6e1fb",
+      "start": "2022-08-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-08-01&RecallDateEnd=2022-08-31"
+    },
+    {
+      "bytes": 85571,
+      "count": 30,
+      "end": "2022-09-30",
+      "file": "recalls_20220901_20220930.json",
+      "sha256": "1d656346cdbbebf6dfb7161cc73fa8fe4e5abae36390794f4c432910d3ae2ac2",
+      "start": "2022-09-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-09-01&RecallDateEnd=2022-09-30"
+    },
+    {
+      "bytes": 80925,
+      "count": 26,
+      "end": "2022-10-31",
+      "file": "recalls_20221001_20221031.json",
+      "sha256": "1f2e520ab0f8e1ed9347bb55993002a8624eab5f63d4e96cbe01d48d3965943f",
+      "start": "2022-10-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-10-01&RecallDateEnd=2022-10-31"
+    },
+    {
+      "bytes": 67075,
+      "count": 19,
+      "end": "2022-11-30",
+      "file": "recalls_20221101_20221130.json",
+      "sha256": "6b37b5cd42cd74c9a00ed13a25161ffb76b55bdc106525ea866567342af703a7",
+      "start": "2022-11-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-11-01&RecallDateEnd=2022-11-30"
+    },
+    {
+      "bytes": 101684,
+      "count": 33,
+      "end": "2022-12-31",
+      "file": "recalls_20221201_20221231.json",
+      "sha256": "c1f62adf23f7520e8e76c30c3b5d0f7be6e4841ca96e40d180303ddf30dc3ce6",
+      "start": "2022-12-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2022-12-01&RecallDateEnd=2022-12-31"
+    },
+    {
+      "bytes": 83816,
+      "count": 24,
+      "end": "2023-01-31",
+      "file": "recalls_20230101_20230131.json",
+      "sha256": "29f737b6ca90fe1c74a5d9fa62d48a6feda567fd87d19b7887dbd1ec33b9276d",
+      "start": "2023-01-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-01-01&RecallDateEnd=2023-01-31"
+    },
+    {
+      "bytes": 103335,
+      "count": 31,
+      "end": "2023-02-28",
+      "file": "recalls_20230201_20230228.json",
+      "sha256": "6a61c8862d49dd85d54052a4cbf1cf109b83da76d8ed86b2f8e606af72caf951",
+      "start": "2023-02-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-02-01&RecallDateEnd=2023-02-28"
+    },
+    {
+      "bytes": 137608,
+      "count": 40,
+      "end": "2023-03-31",
+      "file": "recalls_20230301_20230331.json",
+      "sha256": "6ddf0747d174753ccfdd83a33aa965379c028dd72565ae59dd4ff9b7b69353a1",
+      "start": "2023-03-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-03-01&RecallDateEnd=2023-03-31"
+    },
+    {
+      "bytes": 81509,
+      "count": 25,
+      "end": "2023-04-30",
+      "file": "recalls_20230401_20230430.json",
+      "sha256": "7c1c11913e1b3abb79674e385fa2d6aef921f62f2bc935c9b8ec089394d60b3d",
+      "start": "2023-04-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-04-01&RecallDateEnd=2023-04-30"
+    },
+    {
+      "bytes": 81615,
+      "count": 25,
+      "end": "2023-05-31",
+      "file": "recalls_20230501_20230531.json",
+      "sha256": "4ff96ab98193a71db6395651481b1da8fd55dc8d1fa0b38174ba2a6f1b8c85f4",
+      "start": "2023-05-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-05-01&RecallDateEnd=2023-05-31"
+    },
+    {
+      "bytes": 86030,
+      "count": 27,
+      "end": "2023-06-30",
+      "file": "recalls_20230601_20230630.json",
+      "sha256": "fce1f3ea0cba86bc0da4544509ef1ea41499096c558f7b0dd8abc41d1d599f60",
+      "start": "2023-06-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-06-01&RecallDateEnd=2023-06-30"
+    },
+    {
+      "bytes": 38201,
+      "count": 13,
+      "end": "2023-07-31",
+      "file": "recalls_20230701_20230731.json",
+      "sha256": "638b13a20a3b9928924707f9af5be8bf9c29fde796294f3fe117898c1f6365c5",
+      "start": "2023-07-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-07-01&RecallDateEnd=2023-07-31"
+    },
+    {
+      "bytes": 90447,
+      "count": 27,
+      "end": "2023-08-31",
+      "file": "recalls_20230801_20230831.json",
+      "sha256": "89de09f838f1189e7d1c5c8fd6802522ccbd46052a6e03a4158afac3d0b10de1",
+      "start": "2023-08-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-08-01&RecallDateEnd=2023-08-31"
+    },
+    {
+      "bytes": 81608,
+      "count": 25,
+      "end": "2023-09-30",
+      "file": "recalls_20230901_20230930.json",
+      "sha256": "5b4d629929dffafd49129932280a06db7afefa36964a82ea5a5921e282323300",
+      "start": "2023-09-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-09-01&RecallDateEnd=2023-09-30"
+    },
+    {
+      "bytes": 56983,
+      "count": 17,
+      "end": "2023-10-31",
+      "file": "recalls_20231001_20231031.json",
+      "sha256": "2eae0828e6e44f49573c34cc7e9e512b830e9e3954267256d2431a5a5c6899ef",
+      "start": "2023-10-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-10-01&RecallDateEnd=2023-10-31"
+    },
+    {
+      "bytes": 113713,
+      "count": 35,
+      "end": "2023-11-30",
+      "file": "recalls_20231101_20231130.json",
+      "sha256": "b5f42a873ff9173e88ead73ff64497d36bed94cb92cd58b2ecad27aef5176d33",
+      "start": "2023-11-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-11-01&RecallDateEnd=2023-11-30"
+    },
+    {
+      "bytes": 102174,
+      "count": 35,
+      "end": "2023-12-31",
+      "file": "recalls_20231201_20231231.json",
+      "sha256": "99c0f0bf788c36891d0785f60e16a99a8e07c9629c2a201e5d7fd45b21cad772",
+      "start": "2023-12-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2023-12-01&RecallDateEnd=2023-12-31"
+    },
+    {
+      "bytes": 52638,
+      "count": 17,
+      "end": "2024-01-31",
+      "file": "recalls_20240101_20240131.json",
+      "sha256": "85b45c6ded986286b51e0dacb513258aa14f997ab415a268f540314de6d2178a",
+      "start": "2024-01-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-01-01&RecallDateEnd=2024-01-31"
+    },
+    {
+      "bytes": 151184,
+      "count": 47,
+      "end": "2024-02-29",
+      "file": "recalls_20240201_20240229.json",
+      "sha256": "80e114ca43b32c3eba9b3b2ee2a81a947dff69440c90439b885163211d6c014d",
+      "start": "2024-02-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-02-01&RecallDateEnd=2024-02-29"
+    },
+    {
+      "bytes": 88805,
+      "count": 28,
+      "end": "2024-03-31",
+      "file": "recalls_20240301_20240331.json",
+      "sha256": "45847c1c0088091894138962f47c31b7961b12c885349209cb7dd471482f617d",
+      "start": "2024-03-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-03-01&RecallDateEnd=2024-03-31"
+    },
+    {
+      "bytes": 101267,
+      "count": 29,
+      "end": "2024-04-30",
+      "file": "recalls_20240401_20240430.json",
+      "sha256": "905ac349fbd3033e13ca988933f694c2dc65721869b8228df875d7774959f837",
+      "start": "2024-04-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-04-01&RecallDateEnd=2024-04-30"
+    },
+    {
+      "bytes": 82741,
+      "count": 26,
+      "end": "2024-05-31",
+      "file": "recalls_20240501_20240531.json",
+      "sha256": "28f1f86340604af2cac39469e6031cee62b0a0f1f1fba6481946c3cee71b0989",
+      "start": "2024-05-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-05-01&RecallDateEnd=2024-05-31"
+    },
+    {
+      "bytes": 107684,
+      "count": 31,
+      "end": "2024-06-30",
+      "file": "recalls_20240601_20240630.json",
+      "sha256": "029d069d351b453ffc567085170b7d52efe9a930626e75bafe589089f6b57ecc",
+      "start": "2024-06-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-06-01&RecallDateEnd=2024-06-30"
+    },
+    {
+      "bytes": 80912,
+      "count": 26,
+      "end": "2024-07-31",
+      "file": "recalls_20240701_20240731.json",
+      "sha256": "c5da64d1b098bec97845c3b0687913e85c8db71fb778a8e984510a2944e7fcdd",
+      "start": "2024-07-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-07-01&RecallDateEnd=2024-07-31"
+    },
+    {
+      "bytes": 76285,
+      "count": 24,
+      "end": "2024-08-31",
+      "file": "recalls_20240801_20240831.json",
+      "sha256": "5e9211dd8716d71946f5e10daa416d7bd30ced290eaaf2a366e328ff716d338b",
+      "start": "2024-08-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-08-01&RecallDateEnd=2024-08-31"
+    },
+    {
+      "bytes": 57359,
+      "count": 18,
+      "end": "2024-09-30",
+      "file": "recalls_20240901_20240930.json",
+      "sha256": "221497f0cffd113687fb7208d5eab4ef61f37755616f7e400cf420ea5af8ed2d",
+      "start": "2024-09-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-09-01&RecallDateEnd=2024-09-30"
+    },
+    {
+      "bytes": 65268,
+      "count": 19,
+      "end": "2024-10-31",
+      "file": "recalls_20241001_20241031.json",
+      "sha256": "16dab9aa5dcf1da659e87d4089811489195243b5b0e4e9150359eeceeb416cdc",
+      "start": "2024-10-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-10-01&RecallDateEnd=2024-10-31"
+    },
+    {
+      "bytes": 58046,
+      "count": 19,
+      "end": "2024-11-30",
+      "file": "recalls_20241101_20241130.json",
+      "sha256": "1f8eade59b680848a713b9cf8dc38734dcf28843da8e9d22ca7515dc4905611a",
+      "start": "2024-11-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-11-01&RecallDateEnd=2024-11-30"
+    },
+    {
+      "bytes": 65800,
+      "count": 21,
+      "end": "2024-12-31",
+      "file": "recalls_20241201_20241231.json",
+      "sha256": "c2188a5b4e6b2428081c8707324eab8ab6664839e1c31d1ddcc20cc5c9e39160",
+      "start": "2024-12-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-12-01&RecallDateEnd=2024-12-31"
+    },
+    {
+      "bytes": 78153,
+      "count": 25,
+      "end": "2025-01-31",
+      "file": "recalls_20250101_20250131.json",
+      "sha256": "509e2eeff515e09d77c7176fcd0a0db8c0a4c453cbfd547249842da2c57fa556",
+      "start": "2025-01-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-01-31"
+    },
+    {
+      "bytes": 139968,
+      "count": 43,
+      "end": "2025-02-28",
+      "file": "recalls_20250201_20250228.json",
+      "sha256": "75c83e07bca28723523602e19e27585a2e07a5f4b84af51ad25693eba87b881c",
+      "start": "2025-02-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-02-01&RecallDateEnd=2025-02-28"
+    },
+    {
+      "bytes": 110277,
+      "count": 32,
+      "end": "2025-03-31",
+      "file": "recalls_20250301_20250331.json",
+      "sha256": "76d92651b23c293bb228b232f2bdfee2f662558e8031b8202cb61f801a813f6d",
+      "start": "2025-03-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-03-01&RecallDateEnd=2025-03-31"
+    },
+    {
+      "bytes": 103080,
+      "count": 34,
+      "end": "2025-04-30",
+      "file": "recalls_20250401_20250430.json",
+      "sha256": "49f4e638890ab53e6ca0616a5b97cbc729ea0057b6e32fc917888c0fe90fa7fb",
+      "start": "2025-04-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-04-01&RecallDateEnd=2025-04-30"
+    },
+    {
+      "bytes": 120451,
+      "count": 37,
+      "end": "2025-05-31",
+      "file": "recalls_20250501_20250531.json",
+      "sha256": "bfc86d5444955ff08477147d5dddf973239eb59fa4076d84f040a5821027898a",
+      "start": "2025-05-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-05-01&RecallDateEnd=2025-05-31"
+    },
+    {
+      "bytes": 132199,
+      "count": 38,
+      "end": "2025-06-30",
+      "file": "recalls_20250601_20250630.json",
+      "sha256": "44478409fef2d9ffbedd86687b4bfe687cb58ed34627e852f99c71ed458b6afc",
+      "start": "2025-06-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-06-01&RecallDateEnd=2025-06-30"
+    },
+    {
+      "bytes": 139562,
+      "count": 43,
+      "end": "2025-07-31",
+      "file": "recalls_20250701_20250731.json",
+      "sha256": "c707910db2a6c207cfba8d65a92902d48aaa39c735bbf231350e80a2ab6ce26b",
+      "start": "2025-07-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-07-01&RecallDateEnd=2025-07-31"
+    },
+    {
+      "bytes": 73591,
+      "count": 24,
+      "end": "2025-08-31",
+      "file": "recalls_20250801_20250831.json",
+      "sha256": "49a07e0e632738099486434095a6bf29215aaaaf0d909fa33166936ab88ba57e",
+      "start": "2025-08-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-08-01&RecallDateEnd=2025-08-31"
+    },
+    {
+      "bytes": 61544,
+      "count": 20,
+      "end": "2025-09-30",
+      "file": "recalls_20250901_20250930.json",
+      "sha256": "fdbef6d4dd2674343c56742885c99bb8c6922e0161164f6120834b3384304404",
+      "start": "2025-09-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-09-01&RecallDateEnd=2025-09-30"
+    },
+    {
+      "bytes": 158932,
+      "count": 51,
+      "end": "2025-10-31",
+      "file": "recalls_20251001_20251031.json",
+      "sha256": "4aae03d33567afd149fa4237c88b59b764861f4d2a8b48958f1950c1123d51c5",
+      "start": "2025-10-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-10-01&RecallDateEnd=2025-10-31"
+    },
+    {
+      "bytes": 122415,
+      "count": 40,
+      "end": "2025-11-30",
+      "file": "recalls_20251101_20251130.json",
+      "sha256": "d9dc47288cfbdd651da5ff5fd9377b111d5c5e80130245e28112ce19d1763cca",
+      "start": "2025-11-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-11-01&RecallDateEnd=2025-11-30"
+    },
+    {
+      "bytes": 97096,
+      "count": 33,
+      "end": "2025-12-31",
+      "file": "recalls_20251201_20251231.json",
+      "sha256": "8c24c4f05ee0b4180a0fb56401de7e6219196d73ba74b0ce757cbf42a4821fea",
+      "start": "2025-12-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-12-01&RecallDateEnd=2025-12-31"
+    },
+    {
+      "bytes": 151315,
+      "count": 50,
+      "end": "2026-01-31",
+      "file": "recalls_20260101_20260131.json",
+      "sha256": "7334a0267132ee23eb2cb126ef83f0d7286eb1a530e5269b6b4ea641169d7ddf",
+      "start": "2026-01-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-01-01&RecallDateEnd=2026-01-31"
+    },
+    {
+      "bytes": 180320,
+      "count": 62,
+      "end": "2026-02-28",
+      "file": "recalls_20260201_20260228.json",
+      "sha256": "613c914f38f12c03185b22e5effc1de644362ca054bea4f02ba2d0d6771309c3",
+      "start": "2026-02-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-02-01&RecallDateEnd=2026-02-28"
+    },
+    {
+      "bytes": 87169,
+      "count": 29,
+      "end": "2026-03-31",
+      "file": "recalls_20260301_20260331.json",
+      "sha256": "bdfcb1217ded405f46dee2ee87e7ab6e0cc21c61fe67b820d1ddc9e5bd704587",
+      "start": "2026-03-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-03-01&RecallDateEnd=2026-03-31"
+    },
+    {
+      "bytes": 227675,
+      "count": 75,
+      "end": "2026-04-30",
+      "file": "recalls_20260401_20260430.json",
+      "sha256": "2114b0dcadf3b5271027d07f929e865ac6d1ef76120ae11226e4e55d10a01d0c",
+      "start": "2026-04-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-04-01&RecallDateEnd=2026-04-30"
+    },
+    {
+      "bytes": 124485,
+      "count": 41,
+      "end": "2026-05-31",
+      "file": "recalls_20260501_20260531.json",
+      "sha256": "1b4274ab03c02a9b28e00c7b7fc9f52b1e11c81ed47881e0239c0f493c516e4b",
+      "start": "2026-05-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-05-01&RecallDateEnd=2026-05-31"
+    },
+    {
+      "bytes": 131985,
+      "count": 44,
+      "end": "2026-06-30",
+      "file": "recalls_20260601_20260630.json",
+      "sha256": "744db1ea1fbc4cfa4d1f54cceac3e257c81a95ddb5352a31ee3ea611aff8f665",
+      "start": "2026-06-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-06-01&RecallDateEnd=2026-06-30"
+    },
+    {
+      "bytes": 168111,
+      "count": 55,
+      "end": "2026-07-31",
+      "file": "recalls_20260701_20260731.json",
+      "sha256": "de5a043768911fad570fce114cc63439cfbdb9fb14ccd85fcd9191a68d325b5b",
+      "start": "2026-07-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-07-01&RecallDateEnd=2026-07-31"
+    },
+    {
+      "bytes": 167525,
+      "count": 53,
+      "end": "2026-08-31",
+      "file": "recalls_20260801_20260831.json",
+      "sha256": "63dae8cd0762774e1b6fd3b42193cd842f7e04b59c778dc54cdecc4c7462d845",
+      "start": "2026-08-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-08-01&RecallDateEnd=2026-08-31"
+    },
+    {
+      "bytes": 156261,
+      "count": 50,
+      "end": "2026-09-30",
+      "file": "recalls_20260901_20260930.json",
+      "sha256": "c0b5597d35d4bfdb4d0cdb41d45e4cf64adfaeee0ba53b422dd9f67c80299d70",
+      "start": "2026-09-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-09-01&RecallDateEnd=2026-09-30"
+    },
+    {
+      "bytes": 130376,
+      "count": 43,
+      "end": "2026-10-31",
+      "file": "recalls_20261001_20261031.json",
+      "sha256": "927180e603ae1e14020a2fa9f14533c45e3a2178667fc11c82eb658617cc28d5",
+      "start": "2026-10-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-10-01&RecallDateEnd=2026-10-31"
+    },
+    {
+      "bytes": 94135,
+      "count": 28,
+      "end": "2026-11-24",
+      "file": "recalls_20261101_20261124.json",
+      "sha256": "7fad737a052ce277dd6344cb3b10f79664299fc3f442fd90409444863c1a6677",
+      "start": "2026-11-01",
+      "status": "ok",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-11-01&RecallDateEnd=2026-11-24"
+    }
+  ]
+}

@@ -1,0 +1,935 @@
+{
+ "source": "Real CPSC records copied verbatim from snapshot cpsc-20220101-20261124-20261124T193729Z",
+ "source_api": "https://www.saferproducts.gov/RestWebServices/Recall",
+ "records": [
+  {
+   "RecallID": 9213,
+   "RecallNumber": "22058",
+   "RecallDate": "2022-01-26T00:00:00",
+   "Description": "This recall involves the Eguana Technologies Evolve 0513U Home Energy Storage System. The Evolve system allows owners to capture and store energy from solar panels. Each Evolve system includes between two and six battery modules, and the modules are removable and replaceable by trained installers. The Evolve is a freestanding cabinet that measures nearly three feet high and four feet long. The Eguana logo is located on the left door towards the center. The serial number range of the systems containing recalled batteries is between ET-000200 and ET-000600. The serial number is located inside the cabinet toward the bottom left of the unit.",
+   "URL": "https://www.cpsc.gov/Recalls/2022/Eguana-Technologies-Recalls-Evolve-Home-Energy-Storage-Systems-with-LG-Battery-Due-to-Fire-Hazard",
+   "Title": "Eguana Technologies Recalls Evolve Home Energy Storage Systems with LG Battery Due to Fire Hazard",
+   "ConsumerContact": "Eguana Technologies at 800-667-6478 from 9 a.m. to 5 p.m. ET, Monday through Friday, email at lgrecall@eguanatech.com or online at: www.eguanatech.com/recalls or www.eguanatech.com and click on \"Safety Recalls\" at the bottom of the page.",
+   "LastPublishDate": "2022-01-26T00:00:00",
+   "Products": [
+    {
+     "Name": "Evolve Home Energy Storage Systems",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 245"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/1pic_0.png",
+     "Caption": "Recalled Eguana Technologies Evolve 0513U Home Energy Storage System"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/2pic_0.png",
+     "Caption": "Recalled Eguana Technologies Evolve 0513U Home Energy Storage System Serial Number Location"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "None reported"
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Online at Amazon.com from October 2020 through May 2021 for between $16 and $25.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [
+    {
+     "Name": "Eguana Technologies, of Calgary, Canada (home energy system)",
+     "CompanyID": ""
+    },
+    {
+     "Name": "LG Energy Solution Michigan, Inc., of Holland, Mich. (formerly LG Chem Michigan Inc.), a wholly-owned subsidiary of LG Energy Solution, Ltd., in turn a wholly-owned subsidiary of LG Chem Ltd. (lithium-ion battery module)",
+     "CompanyID": ""
+    }
+   ],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "Canada (home energy system)"
+    },
+    {
+     "Country": "South Korea (lithium-ion battery module)"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The lithium-ion battery modules within the Evolve Home Energy Storage Systems can overheat, posing a fire hazard.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately contact Eguana Technologies to schedule a free repair to the Evolve system. All recalled units connected online will have the batteries state of charge remotely limited, to reduce the risk of overheating until the batteries are replaced. If your unit is not connected online, contact Eguana Technologies to schedule a technician to come to your residence to manually reduce the state of charge, at no cost. Eguana Technologies will arrange for all recalled lithium-ion batteries to be properly replaced and disposed of according to federal and state regulations, and is contacting all known owners directly or through its installers."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Repair"
+    }
+   ]
+  },
+  {
+   "RecallID": 9226,
+   "RecallNumber": "22074",
+   "RecallDate": "2022-02-09T00:00:00",
+   "Description": "This recall involves the Stance Kids Reiny Szn Mid-Cushion Crew Sock with UPC M: 19107481113 and UPC L: 190107481120. The UPC codes can be found on the back of the hang tag on the sock.  The socks were sold in children's sizes medium and large.  These combed cotton blend socks are brown with a black heel and toe, have a reindeer image on the socks with gold jingling bells attached around the ankle of the socks.",
+   "URL": "https://www.cpsc.gov/Recalls/2022/Stance-Recalls-Kids-Crew-Socks-Due-to-Choking-Hazard",
+   "Title": "Stance Recalls Kids Crew Socks Due to Choking Hazard",
+   "ConsumerContact": "Stance toll-free at 888-391-9020 from 9 a.m. to 5 p.m. PT Monday through     Friday, email at info@stance.com, or online at www.stance.com/support/recall or www.stance.com and click on Product Recall at the bottom of the page for more information.",
+   "LastPublishDate": "2022-02-09T00:00:00",
+   "Products": [
+    {
+     "Name": "Kids Reiny Szn Mid-Cushion Crew Socks",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 10,800"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/pic---1.png",
+     "Caption": "Recalled Kids Reiny Szn Mid-Cushion Crew Socks"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/pic---2.png",
+     "Caption": "Recalled Kids Reiny Szn Mid-Cushion Crew Socks"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "Stance has received one report of the bells detaching. No injuries and no reports of children putting bells in their mouths have been reported."
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Stance and specialty and premium apparel stores nationwide and online at www.Stance.com from November 2021 through December 2021 for about $15.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [
+    {
+     "Name": "Stance Inc., of San Clemente, California",
+     "CompanyID": ""
+    }
+   ],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "China"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The bells attached to the socks can detach, posing aspiration and choking hazards to young children.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using and return the recalled socks to a Stance store or contact Stance at info@stance.com to receive instructions for a pre-paid shipping label to return the recalled socks. Upon return of the recalled socks, consumers will receive a refund in the form of a credit of up to $20 to use on their next purchase on Stance.com or at a Stance retail store.  This credit is not transferrable, is not redeemable for cash and is a one-time usage code."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Refund"
+    }
+   ]
+  },
+  {
+   "RecallID": 9251,
+   "RecallNumber": "22089",
+   "RecallDate": "2022-03-02T00:00:00",
+   "Description": "This recall only involves the Fitbit Ionic Smartwatch. It was sold with a polyurethane band and has a 1.4-inch color LCD screen. The watches were sold in slate blue/burnt orange, charcoal/smoke gray, blue gray/silver gray, and a special edition co-branded with Adidas in ink blue/silver gray. The smartwatch tracks activity, heart rate, and sleep.  Only the following models and colors are included in this recall. For the Ionic device, the model number (FB503) is on the back of the device near where the band attaches. Fitbit is printed on the front of the Ionic Smartwatch. Model Color Ionic FB503CPBU Slate Blue/Burnt Orange Ionic FB503GYBK Charcoal/Smoke Gray Ionic FB503WTGY Blue Gray/Silver Gray Ionic FB503WTNV Adidas edition, Ink Blue & Ice Gray/Silver Gray",
+   "URL": "https://www.cpsc.gov/Recalls/2022/Fitbit-Recalls-Ionic-Smartwatches-Due-to-Burn-Hazard-One-Million-Sold-in-the-U-S",
+   "Title": "Fitbit Recalls Ionic Smartwatches Due to Burn Hazard; One Million Sold in the U.S.",
+   "ConsumerContact": "Fitbit toll-free at 888-925-1764, available 24 hours a day, 7 days a week or online at help.fitbit.com/ionic or www.fitbit.com and click on \"Product Help\" at the bottom of the page for more information or fitbitionic.expertinquiry.com.",
+   "LastPublishDate": "2022-03-02T00:00:00",
+   "Products": [
+    {
+     "Name": "Fitbit Ionic smartwatches",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 1 million in the U.S. (In addition, about 693,000 were sold internationally)"
+    }
+   ],
+   "Inconjunctions": [
+    {
+     "URL": "https://recalls-rappels.canada.ca/en/alert-recall/ionic-smartwatch-recalled-due-burn-hazard"
+    },
+    {
+     "URL": "https://alertas.gob.mx/detallealerta.php?site=RAR&alerta=739"
+    }
+   ],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/pic-1_16.png",
+     "Caption": "Fitbit Ionic in Charcoal/Smoke Gray, front view"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/pic-2_13.png",
+     "Caption": "Fitbit Ionic in Charcoal/Smoke Gray, side view"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "Fitbit has received at least 115 reports in the United States (and 59 reports internationally) of the battery in the watch overheating with 78 reports of burn injuries in the United States including two reports of third-degree burns and four reports of second-degree burns (and 40 reports of burn injuries internationally)."
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Best Buy, Kohl's, Target and other stores nationwide and online at Amazon.com and Fitbit.com from September 2017 through December 2021 for between $200 to $330. Fitbit stopped production of Ionic in 2020.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [
+    {
+     "Name": "Fitbit LLC (f/k/a Fitbit, Inc.), of San Francisco, Calif.",
+     "CompanyID": ""
+    }
+   ],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "Taiwan"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The lithium-ion battery in the Ionic smartwatch can overheat, posing a burn hazard.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using the recalled Ionic smartwatches and contact Fitbit to receive pre-paid packaging to return the device. Upon receipt of the device, consumers will be issued a refund of $299. Fitbit will also provide participating consumers with a discount code for 40% off select Fitbit devices."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Refund"
+    }
+   ]
+  },
+  {
+   "RecallID": 9271,
+   "RecallNumber": "22736",
+   "RecallDate": "2022-03-24T00:00:00",
+   "Description": "This recall involves tonies wooden blocks, with magnets inside. Only tonies Blocks Marine Life, UPC 840147407689, tonies Blocks Invention and Innovation, UPC 840147407733 and tonies Blocks Gentle Giant Dinos UPC 840147407580 are being recalled. Each block is about 5 cm wide and 1.5 cm thick. The blocks were sold in blue, tan and green with pictures on one side of various marine life, dinosaurs, and invention and innovation, and white text on the other side, describing the picture. Blocks were sold in sets of four. Each set is packaged in a white and red cardboard box. The UPC is on the back of the box beneath the barcode.",
+   "URL": "https://www.cpsc.gov/Recalls/2022/Boxine-U-S-Recalls-tonies-Blocks-Due-to-Magnet-Ingestion-Hazard-Sold-Exclusively-at-tonies-com-Recall-Alert",
+   "Title": "Boxine U.S. Recalls tonies Blocks Due to Magnet Ingestion Hazard; Sold Exclusively at tonies.com (Recall Alert)",
+   "ConsumerContact": "tonies toll-free at 877-397-7898 or email productsafety.us@tonies.com online at tonies.com and click on 'Recall and Safety,' or direct link, tonies.com/pages/recall-and-safety.",
+   "LastPublishDate": "2022-03-24T00:00:00",
+   "Products": [
+    {
+     "Name": "tonies\u00ae Blocks",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 4,200"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/pic-1_20.png",
+     "Caption": "Recalled tonies Blocks sets"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "tonies has received one report of the magnet detaching from the product. No injuries have been reported."
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Online at tonies.com from November 2021 through December 2021 for between $15 and $20.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [
+    {
+     "Name": "Boxine US Inc, Palo Alto, California",
+     "CompanyID": ""
+    }
+   ],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "Germany"
+    }
+   ],
+   "ProductUPCs": [
+    {
+     "UPC": "840147407580"
+    },
+    {
+     "UPC": "840147407689"
+    },
+    {
+     "UPC": "840147407733"
+    }
+   ],
+   "Hazards": [
+    {
+     "Name": "When two or more high-powered magnets are swallowed, either intentionally by younger children or accidentally by older children, the ingested magnets can attract to each other, or to another metal object, and become lodged in the digestive system. This can result in perforations, twisting and/or blockage of the intestines, infection, blood poisoning and death.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should stop using the recalled blocks with magnets immediately, take them away from children, and contact tonies for instructions on returning the recalled blocks for a full refund. Consumers can also go to https://tonies.happyreturns.com/ and choose \"Blocks Return\" as the reason for return. tonies will then provide the customer with a return label. After the product has been received, tonies will provide the initial form of payment with a full refund and an additional $14.99 tonies.com coupon code. tonies is also contacting all purchasers directly. The recalled products are being remotely deactivated so that they no longer function."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Refund"
+    }
+   ]
+  },
+  {
+   "RecallID": 9317,
+   "RecallNumber": "22147",
+   "RecallDate": "2022-06-02T00:00:00",
+   "Description": "This recall involves the Backcountry Access Tracker4 Avalanche Transceiver sold in yellow and black. The transceiver has a digital screen on the front and is about five inches long and three inches wide. \"BCA\" and the model name \"Tracker4\" are printed on the front of the unit. The serial number for a transceiver is located inside the battery compartment after removing the top AAA battery. Only the transceivers with serial numbers beginning with 21H05 or 21H06 are affected by this recall.",
+   "URL": "https://www.cpsc.gov/Recalls/2022/Elevate-Outdoor-Collective-Recalls-Backcountry-Access-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
+   "Title": "Elevate Outdoor Collective Recalls Backcountry Access Avalanche Transceivers Due to Risk of Loss of Emergency Communications",
+   "ConsumerContact": "Backcountry Access at 800-670-8735 from 7 a.m. to 5 p.m. PT Monday through Friday email at bcatracker4@backcountryaccess.com or online at www.backcountryaccess.com/en-us/support/t4-update-form or at www.backcountryaccess.com and click on \"BCA TRACKER4 SAFETY RECALL NOTICE\" at the bottom of the page to determine if theTracker4 transceiver is part of this recall and for more information.",
+   "LastPublishDate": "2022-06-02T00:00:00",
+   "Products": [
+    {
+     "Name": "Backcountry Access Tracker4 Avalanche Transceivers",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 9,000 (In addition, about 450 were sold in Canada)"
+    }
+   ],
+   "Inconjunctions": [
+    {
+     "URL": "https://recalls-rappels.canada.ca/en/alert-recall/backcountry-access-tracker4-avalanche-transceiver-recalled-due-risk-no-signal"
+    }
+   ],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/Recalled Backcountry Access Tracker4 Avalanche Transceiver.jpg",
+     "Caption": "Recalled Backcountry Access Tracker4 Avalanche Transceiver"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "Elevate Outdoor Collective has received 14 reports of broken toggle switches. No injuries have been reported."
+    }
+   ],
+   "Manufacturers": [
+    {
+     "Name": "Backcountry Access, Inc.",
+     "CompanyID": ""
+    }
+   ],
+   "Retailers": [
+    {
+     "Name": "REI, Evo, Cripple Creek Backcountry and other specialty stores nationwide and online at amazon.com, backcountry.com, snowbigdeal.com, jagaloon.com and specialty websites from July 2021 through February 2022 for about $390.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [],
+   "Distributors": [
+    {
+     "Name": "K2 Sports LLC d/b/a Elevate Outdoor Collective, of Seattle, Wash",
+     "CompanyID": ""
+    }
+   ],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "United States"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The toggle switch can separate from the transceiver, and prevent the transceiver from switching to search mode, making it difficult to locate a skier in an avalanche, which can result in severe bodily harm or death if a skier is buried under snow.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using the recalled Tracker4 Avalanche Transceiver and contact Backcountry Access to receive a prepaid shipping label to return the recalled transceiver for a free replacement transceiver."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Replace"
+    }
+   ]
+  },
+  {
+   "RecallID": 9557,
+   "RecallNumber": "23147",
+   "RecallDate": "2023-03-09T00:00:00",
+   "Description": "This recall involves Anker 535 Mobile Power Banks (PowerCore 20k) with model number A1366. The power bank can be used to charge multiple devices from laptops, tablets or phones with a 30W maximum output. The mobile power bank comes with two USB cables and in a variety of colors. The power bank measures about 3 inches wide, 6 inches long and 1 inch deep. Anker is engraved on the front and the model number A1366 is on the back of the power bank.",
+   "URL": "https://www.cpsc.gov/Recalls/2023/Fantasia-Trading-Recalls-Anker-Power-Banks-Due-to-Fire-Hazard",
+   "Title": "Fantasia Trading Recalls Anker Power Banks Due to Fire Hazard",
+   "ConsumerContact": "Fantasia Trading at 800-988-7973 from 7 a.m. to 5 p.m. PT Monday through Friday, email at support@anker.com or online at online at www.anker.com and click on \"Voluntary Recall Information\" located at the top of the page or go to www.anker.com/a1366-recall for more information.",
+   "LastPublishDate": "2023-03-09T00:00:00",
+   "Products": [
+    {
+     "Name": "Anker 535 Power Banks (PowerCore 20k)",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 42,000 (In addition, about 620 were sold in Canada)"
+    }
+   ],
+   "Inconjunctions": [
+    {
+     "URL": "https://recalls-rappels.canada.ca/en/alert-recall/anker-535-power-bank-powercore-20k-a1366-recalled-due-fire-hazard"
+    }
+   ],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/RecalledAnker535PowerBankPowerCore20kA1366.png",
+     "Caption": "Recalled Anker 535 Power Bank (PowerCore 20k) A1366"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "The firm has received 10 reports of incidents involving overheating, including one report of minor injuries."
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Target stores nationwide and online at Anker.com, Amazon.com and eBay.com from October 2022 through January 2023 for about $70.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [
+    {
+     "Name": "Fantasia Trading LLC, of Ontario, California",
+     "CompanyID": ""
+    }
+   ],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "China"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The lithium-ion batteries in the recalled power banks can overheat, posing a fire hazard.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using the recalled power banks and contact Fantasia Trading to receive a full refund as well as instructions for properly disposing of lithium-ion batteries according to local and state regulations. Fantasia Trading and its retailers are notifying all known purchasers directly."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Refund"
+    }
+   ]
+  },
+  {
+   "RecallID": 9663,
+   "RecallNumber": "23238",
+   "RecallDate": "2023-07-06T00:00:00",
+   "Description": "This recall involves VRURC portable chargers with model number \"OD-B7,\" which have built-in cables and a built-in wall plug. The model number is printed on the back of the recalled chargers, which were sold in black, blue, green, orange, pink, red and white color options.",
+   "URL": "https://www.cpsc.gov/Recalls/2023/VRURC-Portable-Chargers-Recalled-Due-to-Fire-Hazard-Sold-Exclusively-on-Amazon-com-by-VRURC-Caught-Fire-on-Commercial-Flight",
+   "Title": "VRURC Portable Chargers Recalled Due to Fire Hazard; Sold Exclusively on Amazon.com by VRURC; Caught Fire on Commercial Flight",
+   "ConsumerContact": "VRURC collect at 951-593-9128 from 9 a.m. to 5 p.m. ET Monday through Friday, by email at support@vrurcpower.com or online at https://www.vrurcpower.com/pages/safety-recall or https://www.vrurcpower.com/ and click on Recalls at the top of the page for more information.",
+   "LastPublishDate": "2023-07-06T00:00:00",
+   "Products": [
+    {
+     "Name": "VRURC portable chargers",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 190,000"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/charger-black.png",
+     "Caption": "Recalled VRURC portable charger in black"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/charger-blue.png",
+     "Caption": "Recalled VRURC portable charger in blue"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/charger-green.png",
+     "Caption": "Recalled VRURC portable charger in green"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/charger-orange.png",
+     "Caption": "Recalled VRURC portable charger in orange"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "VRURC has received one report of fire during a commercial flight, which resulted in four flight attendants being transported to the hospital for smoke inhalation."
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Exclusively at Amazon.com from July 2021 through May 2023 for between $30 and $40.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [],
+   "Distributors": [
+    {
+     "Name": "Shenzhen ChuangliJiacheng Technology Co. Ltd., d/b/a VRURC, of China",
+     "CompanyID": ""
+    }
+   ],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "China"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The recalled portable chargers can ignite, posing a fire hazard.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using the recalled portable chargers and contact VRURC for a free replacement product."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Replace"
+    }
+   ]
+  },
+  {
+   "RecallID": 9991,
+   "RecallNumber": "24287",
+   "RecallDate": "2024-06-27T00:00:00",
+   "Description": "This recall involves Baseus power banks with model numbers PPCXM06 and PPCXW06. Both PPCXM06 and PPCXW06 were offered in white, black, light blue, and light pink colors. Both models have a magnetic side that attaches to mobile phones with magnetic charging functionality. The model number is displayed on the magnetic side of the device, and \"20W\" is displayed on the non-magnetic side. Model PPCXM06 measures about 4 in. x 2-\u00bd in. x 0.64 in., and model PPCXW06 measures about 4 in. x 2-\u00bd in. x \u00bd in. Only power banks with model numbers PPCXM06 and PPCXW06 are part of this recall. Some power banks were listed on Amazon under the model number PPXCW06.",
+   "URL": "https://www.cpsc.gov/Recalls/2024/Baseus-Magnetic-Wireless-Charging-Power-Banks-Recalled-Due-to-Fire-Hazard-Imported-by-Shenzhen-Baseus-Technology",
+   "Title": "Baseus Magnetic Wireless Charging Power Banks Recalled Due to Fire Hazard; Imported by Shenzhen Baseus Technology",
+   "ConsumerContact": "Baseus toll-free at 855-215-5824 from 8 a.m. to 5 p.m. ET, Monday through Friday, email at care@baseus.com, online at https://baseuspowerbankrecall.expertinquiry.com, or www.baseus.com and click on \"Product Recall Information\" at the bottom of the page for more information.",
+   "LastPublishDate": "2024-06-27T00:00:00",
+   "Products": [
+    {
+     "Name": "Baseus Magnetic Wireless Charging Power Banks",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 132,000"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/power-banks.jpg",
+     "Caption": "Recalled Magnetic Wireless Charging Power Banks"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/power-bank-pink.JPG",
+     "Caption": "Recalled PPCXM06 Magnetic Power Bank"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/power-bank-white.JPG",
+     "Caption": "Recalled PPCXW06 Power Bank"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "Baseus has received 171 reports of incidents, including 132 reports of bulging or swelling batteries and 39 reports of fires, resulting in 13 burn injuries and about $20,000 in property damage."
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Online at Amazon.com, AliExpress.com and Baseus.com from April 2022 through April 2024 for between $18 and $55.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [
+    {
+     "Name": "Shenzhen Baseus Technology Co. Ltd., of China",
+     "CompanyID": ""
+    }
+   ],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "China"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The lithium-ion battery in the power banks can overheat, posing a fire hazard.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using the recalled Baseus power bank models, and contact Baseus for a full refund with proof of purchase, or a $36 cash refund without proof of purchase. Consumers will need to submit a photo of the recalled power bank showing the model number to the firm's recall registration page. Consumers without an order number will need to submit a photo of the power bank with their name and the date written in permanent marker. Baseus and Amazon are notifying all known purchasers directly. Consumers should dispose of the battery in accordance with local and state regulations."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Refund"
+    }
+   ]
+  },
+  {
+   "RecallID": 10067,
+   "RecallNumber": "25011",
+   "RecallDate": "2024-10-17T00:00:00",
+   "Description": "This recall involves Anker Power Banks with model numbers A1642, A1647 and A1652. The power bank can be used as a portable electronic charging device for smartphones, tablets, and laptops with a 12W (A1642), 15W(A1647), 20W(A1652) maximum output. Anker is engraved on the front, and the model numbers A1642, A1647 and A1652 are located on the back of the power bank.",
+   "URL": "https://www.cpsc.gov/Recalls/2025/Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations",
+   "Title": "Anker Power Banks Recalled Due to Fire and Burn Hazards; Manufactured by Anker Innovations",
+   "ConsumerContact": "Anker at 800-988-7973 from 9 a.m. to 5 p.m. PT Monday through Friday, email at support@anker.com, or online at https://support.anker.com/s/emailcontactus. A LiveChat function is also available at https://support.anker.com/s/contact-us, or go to https://www.anker.com/product-recalls or at www.anker.com and click on \"Product Recalls\" at the bottom of the page for more information.",
+   "LastPublishDate": "2024-10-17T00:00:00",
+   "Products": [
+    {
+     "Name": "Anker Power Banks",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 2,100"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/anker-1.png",
+     "Caption": "Recalled Anker Power Bank A1642"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/anker-2.png",
+     "Caption": "Recalled Anker Power Bank A1647"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/anker-3.png",
+     "Caption": "Recalled Anker Power Bank A1652"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "The firm has received 28 reports of incidents of the batteries overheating, exploding, and the power bank catching on fire. Two injuries which included first and second degree burns to the consumer's hands have been reported."
+    }
+   ],
+   "Manufacturers": [
+    {
+     "Name": "Anker Innovations Limited, of Hong Kong, China",
+     "CompanyID": ""
+    }
+   ],
+   "Retailers": [
+    {
+     "Name": "Best Buy, Target, NEXT TRADING SAS, C2 Wireless and K Spider Inc. stores nationwide, and online at Amazon.com, ebay.com, AAliExpress.com, and Walmart.com, from January 2024 through July 2024 for between $40 and $60.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "China"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The lithium-ion battery in the power banks can overheat, posing fire and burn hazards.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using the recalled power banks and contact Anker Innovations for instructions on receiving a free replacement power bank. Visit https://www.anker.com/product-recalls to register for the recall. Consumers should dispose of the lithium-ion batteries in accordance with local and state regulations."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Replace"
+    }
+   ]
+  },
+  {
+   "RecallID": 10115,
+   "RecallNumber": "25072",
+   "RecallDate": "2024-12-19T00:00:00",
+   "Description": "This recall involves Charmast power banks, model W1056. They were sold in black, blue, green, mint, pink and white colors. The brand name \"Charmast\" is printed on the front and \"Model: W1056\" is printed on the back. Note: Recalled lithium-ion batteries should be disposed of in accordance with any local and state ordinances, following the procedures established by your municipal recycling center for damaged/defective/recalled lithium batteries, because these potentially hazardous batteries must be handled differently than other batteries. Do not throw this recalled power bank in the trash. Do not deposit this recalled power bank in used battery recycling boxes found at various retail and home improvement stores.",
+   "URL": "https://www.cpsc.gov/Recalls/2025/Charmast-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Sold-by-Charmast-Exclusively-on-Amazon-com",
+   "Title": "Charmast Power Banks Recalled Due to Fire and Burn Hazards; Sold by Charmast Exclusively on Amazon.com",
+   "ConsumerContact": "Charmast collect at 929-636-0293 Monday through Friday, from 10 a.m. to 3 p.m. ET, by email at rcus@charmast.com, or online at https://www.charmast.com/pages/recall-info-page or www.charmast.com and click on \"Recalls\" at the top of the page for more information.",
+   "LastPublishDate": "2024-12-19T00:00:00",
+   "Products": [
+    {
+     "Name": "Charmast power banks, model W1056",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 488,000"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/Charmast-1.png",
+     "Caption": "Recalled Charmast W1056 power banks (front view)"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/Charmast-2.jpg",
+     "Caption": "Recalled Charmast W1056 power bank in black (back view)"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "Charmast has received 44 reports of the recalled power banks expanding, igniting, melting, overheating or smoking, including four reports of consumers receiving burns or blisters."
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Online at Amazon.com from December 2018 through September 2024 for between $14 and $25.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [],
+   "Distributors": [
+    {
+     "Name": "Shenzhen Charmast Technology Co. Ltd., of China",
+     "CompanyID": ""
+    }
+   ],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "China"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The lithium-ion battery in the recalled power banks can overheat and ignite, posing fire and burn hazards to consumers.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should stop using the recalled power banks immediately and contact Charmast for instructions on how to receive a full refund. To receive a refund, consumers will be required to provide photographs of their model W1056 power bank, their names and dates of the photograph written in indelible (permanent) marker above the label, and the severed power cord. Consumers should dispose of the power banks in accordance with local and state regulations."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Refund"
+    }
+   ]
+  },
+  {
+   "RecallID": 10241,
+   "RecallNumber": "25227",
+   "RecallDate": "2025-04-17T00:00:00",
+   "Description": "This recall involves Casely Power Pods 5000mAh portable MagSafe wireless phone charger with model number E33A. \"Casely\" is engraved on the front side of the plate on the right side, and model number E33A is printed on the back. The pocket-sized power pods are compatible with various devices. The pods were sold in a variety of colors and prints. The pods measure 3 x 2 x 0.25 inches and weigh around 3.2 ounces. Note: Do not throw this recalled lithium-ion battery or device in the trash, in the general recycling stream (e.g., street-level or curbside recycling bins), or in used battery recycling boxes found at various retail and home improvement stores. Recalled lithium-ion batteries must be disposed of differently than other batteries, because they present a greater risk of fire. Your municipal household hazardous waste (HHW) collection center may accept this recalled lithium-ion battery or device for disposal. Before taking your battery or device to a HHW collection center, contact them ahead of time and ask whether they accept recalled lithium-ion batteries. If they don't, contact your municipality for further guidance.",
+   "URL": "https://www.cpsc.gov/Recalls/2025/Casely-Recalls-Wireless-Portable-Power-Banks-Due-to-Fire-and-Burn-Hazards",
+   "Title": "Casely Recalls Wireless Portable Power Banks Due to Fire and Burn Hazards",
+   "ConsumerContact": "Casely toll-free at 888-964-9331 from 9 a.m. to 5 p.m. ET Monday through Friday, by email at recall@getcasely.com, or online at https://www.getcasely.com/pages/2025-recall or go to www.getcasely.com click on \"Recalls\" at the bottom of the page for more information.",
+   "LastPublishDate": "2025-04-17T00:00:00",
+   "Products": [
+    {
+     "Name": "Casely Wireless Portable Power Banks",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 429,200"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/Casely-bank-1.png",
+     "Caption": "Recalled Casely wireless portable power bank"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/Casely-bank-2.png",
+     "Caption": "Recalled Casely wireless portable power bank (back of pod)"
+    },
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/Casely-bank-3.png",
+     "Caption": "Recalled Casely wireless portable power bank (model number)"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "The firm has received 51 consumer reports of the lithium-ion battery overheating, expanding or catching fire while they were charging their phones, resulting in six minor burn injuries."
+    }
+   ],
+   "Manufacturers": [],
+   "Retailers": [
+    {
+     "Name": "Online at getcasely.com, Amazon.com and other e-commerce websites from March 2022 through September 2024 for between $30 and $70.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [
+    {
+     "Name": "Casely Inc., of Brookyln, New York",
+     "CompanyID": ""
+    }
+   ],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "China"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The lithium-ion battery in the recalled power banks can overheat and ignite, posing fire and burn hazards to consumers.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using the recalled wireless portable power banks and contact Casely for a free replacement. To receive the free replacement, consumers should go to the firm's website and fill out the online form and submit two photographs; one should be the front of the power bank with the word \"Recalled\" on it and the date written in permanent marker. The second photograph should have the model number on it, which is located on the back of the power bank. Then upload the photos to the firm's website at https://www.getcasely.com/pages/2025-recall. Consumers should immediately dispose of the power banks in accordance with local and state regulations. Proof of purchase (receipt) is not required. Casely is contacting all known purchasers directly."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Replace"
+    }
+   ]
+  },
+  {
+   "RecallID": 10311,
+   "RecallNumber": "25338",
+   "RecallDate": "2025-06-12T00:00:00",
+   "Description": "This recall involves Anker PowerCore 10000 power banks with model number A1263. The brand name \"Anker\" is engraved on the front of the product. The model number \"A1263\" and serial number \"SN\" are printed on the bottom. Only model number A1263 power banks sold in the U.S. with qualifying serial numbers are included in the recall. Consumers should check their serial number at https://www.anker.com/product-recalls to determine whether their power bank is included in the recall. Note: Do not throw this recalled lithium-ion battery or device in the trash, in the general recycling stream (e.g., street-level or curbside recycling bins), or in used battery recycling boxes found at various retail and home improvement stores. Recalled lithium-ion batteries must be disposed of differently than other batteries, because they present a greater risk of fire. Your municipal household hazardous waste (HHW) collection center may accept this recalled lithium-ion battery or device for disposal. Before taking your battery or device to a HHW collection center, contact it ahead of time and ask whether it accepts recalled lithium-ion batteries. If it does not, contact your municipality for further guidance.",
+   "URL": "https://www.cpsc.gov/Recalls/2025/More-than-One-Million-Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations",
+   "Title": "More than One Million Anker Power Banks Recalled Due to Fire and Burn Hazards; Manufactured by Anker Innovations",
+   "ConsumerContact": "Anker toll-free at 800-988-7973 from 6 a.m. to 5 p.m. PT Monday through Friday, email at support@anker.com, or online at https://support.anker.com/s/emailcontactus. A Live Chat function is also available at https://support.anker.com/s/contact-us, or go to https://www.anker.com/product-recalls or www.anker.com and click on \"Product Recalls\" at the top of the page for more information.",
+   "LastPublishDate": "2025-06-12T00:00:00",
+   "Products": [
+    {
+     "Name": "Anker PowerCore 10000 power banks (model A1263 only)",
+     "Description": "",
+     "Model": "",
+     "Type": "",
+     "CategoryID": "",
+     "NumberOfUnits": "About 1,158,000"
+    }
+   ],
+   "Inconjunctions": [],
+   "Images": [
+    {
+     "URL": "https://www.cpsc.gov/s3fs-public/A1263-1.jpg",
+     "Caption": "Recalled Anker A1263 power bank"
+    }
+   ],
+   "Injuries": [
+    {
+     "Name": "Anker has received 19 reports of fires and explosions. This includes two reports of minor burn injuries not requiring medical attention and 11 reports of property damage totaling over $60,700."
+    }
+   ],
+   "Manufacturers": [
+    {
+     "Name": "Anker Innovations Limited, of China",
+     "CompanyID": ""
+    }
+   ],
+   "Retailers": [
+    {
+     "Name": "Online at Anker, Amazon, Newegg and Ebay from June 2016 through December 2022 for about $27.",
+     "CompanyID": ""
+    }
+   ],
+   "Importers": [],
+   "Distributors": [],
+   "SoldAtLabel": null,
+   "ManufacturerCountries": [
+    {
+     "Country": "China"
+    }
+   ],
+   "ProductUPCs": [],
+   "Hazards": [
+    {
+     "Name": "The lithium-ion battery in the power bank can overheat, posing fire and burn hazards to consumers.",
+     "HazardType": "",
+     "HazardTypeID": ""
+    }
+   ],
+   "Remedies": [
+    {
+     "Name": "Consumers should immediately stop using the recalled power banks and contact Anker Innovations for instructions on receiving a free replacement power bank. Visit https://www.anker.com/product-recalls to register for the recall. To receive a replacement, consumers will be required to submit a photo of their recalled power bank showing the model number, serial number, their name, the date of the photograph, and the word \"recalled\" written on the power bank in permanent marker. A purchase receipt will be requested but will not be required to participate in the recall. Consumers will also be required to confirm disposal of the power bank in accordance with applicable laws and regulations before receiving a replacement."
+    }
+   ],
+   "RemedyOptions": [
+    {
+     "Option": "Replace"
+    }
+   ]
+  }
+ ]
+}
