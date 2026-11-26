@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXCLUDED_PARTS = frozenset({"node_modules", ".venv", ".next", "data", "artifacts", ".models", "__pycache__"})
+EXCLUDED_PARTS = frozenset({"node_modules", ".venv", ".next", ".expo", "data", "artifacts", ".models", "__pycache__"})
 EXCLUDED_FILES = {
     "uv.lock": "lockfile",
     "package-lock.json": "lockfile",

@@ -36,6 +36,7 @@ def create_app(
         try:
             if load_encoders:
                 await container.runtime.load_all_async()
+                logger.info("encoders_warm", extra={"timings_ms": await container.runtime.warm_up()})
             logger.info("encoders", extra={"status": container.runtime.status()})
             try:
                 await container.collections.ensure_collections(container.runtime)

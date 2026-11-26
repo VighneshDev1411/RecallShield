@@ -9,7 +9,8 @@ NB_PROFILE ?= smoke
 
 .PHONY: setup up down reset-data acquire ingest seed-demo replay-demo reset-replay process-jobs status logs \
 	test test-integration test-frontend lint typecheck benchmark benchmark-index benchmark-reverse \
-	notebooks-setup notebooks-smoke notebooks-run notebooks-report models validate-curated host-venv
+	notebooks-setup notebooks-smoke notebooks-run notebooks-report models validate-curated host-venv \
+	mobile-setup mobile-ios mobile-web
 
 setup:
 	@command -v docker >/dev/null || { echo "Docker is required"; exit 1; }
@@ -65,15 +66,18 @@ lint:
 	$(BACKEND) ruff check app tests research
 	$(BACKEND) ruff format --check app tests research
 	cd frontend && npm run lint
+	cd mobile && npm run lint
 	python3 scripts/check_no_comments.py
 
 typecheck:
 	$(BACKEND) mypy
 	cd frontend && npm run typecheck
+	cd mobile && npm run typecheck
 
 test:
 	$(BACKEND) pytest -q
 	cd frontend && npm run test
+	cd mobile && npm test
 
 test-integration:
 	$(COMPOSE) --profile test up -d postgres qdrant-test
@@ -106,3 +110,12 @@ notebooks-run:
 
 notebooks-report:
 	./scripts/run_notebooks.sh report
+
+mobile-setup:
+	cd mobile && npm ci
+
+mobile-ios:
+	cd mobile && npx expo start --ios
+
+mobile-web:
+	cd mobile && EXPO_PUBLIC_API_URL=http://localhost:8000 npx expo start --web

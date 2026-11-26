@@ -23,7 +23,7 @@ x-backend-env: &backend-env
   DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:?run make setup to create .env}
   DEMO_SECOND_USER_EMAIL: ${DEMO_SECOND_USER_EMAIL:-other@recallshield.local}
   DEMO_SECOND_USER_PASSWORD: ${DEMO_SECOND_USER_PASSWORD:?run make setup to create .env}
-  FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000,http://127.0.0.1:3000}
+  FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:8081,http://127.0.0.1:8081}
   ENCODER_WORKERS: ${ENCODER_WORKERS:-2}
   HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
   TOKENIZERS_PARALLELISM: "false"
@@ -108,7 +108,7 @@ services:
     environment: *backend-env
     volumes: *backend-volumes
     ports:
-      - "127.0.0.1:${API_PORT:-8000}:8000"
+      - "${API_BIND_HOST:-127.0.0.1}:${API_PORT:-8000}:8000"
     depends_on:
       postgres:
         condition: service_healthy

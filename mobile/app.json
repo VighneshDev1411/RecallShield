@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "RecallShield",
+    "slug": "recallshield",
+    "scheme": "recallshield",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "dev.recallshield.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "RecallShield uses the camera so you can photograph a product to search recall notices.",
+        "NSPhotoLibraryUsageDescription": "RecallShield lets you pick a product photo to search recall notices or attach to an item.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-web-browser",
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "RecallShield lets you pick a product photo to search recall notices or attach to an item.",
+          "cameraPermission": "RecallShield uses the camera so you can photograph a product to search recall notices."
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "resizeMode": "contain",
+          "backgroundColor": "#F7F7F5",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#0E0E0E"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

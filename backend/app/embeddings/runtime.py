@@ -1,6 +1,7 @@
 import asyncio
 import logging
-from collections.abc import Callable, Sequence
+import time
+from collections.abc import Awaitable, Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any, TypeVar
@@ -143,6 +144,26 @@ class EncoderRuntime:
 
     async def clip_text(self, texts: Sequence[str]) -> np.ndarray:
         return await self._run(self.vision, lambda e: e.encode_texts(list(texts)))
+
+    async def warm_up(self) -> dict[str, float]:
+        timings: dict[str, float] = {}
+        probes: list[tuple[str, Callable[[], Awaitable[Any]]]] = [
+            ("dense", lambda: self.dense_query("warm up query")),
+            ("sparse", lambda: self.sparse_query("warm up query")),
+            ("vision", lambda: self.image_vectors([Image.new("RGB", (32, 32), (128, 128, 128))])),
+        ]
+        for channel, probe in probes:
+            slot = getattr(self, channel)
+            if not slot.loaded:
+                continue
+            started = time.perf_counter()
+            try:
+                await probe()
+            except Exception as error:
+                logger.warning("encoder_warm_up_failed", extra={"channel": channel, "error": str(error)})
+                continue
+            timings[channel] = round((time.perf_counter() - started) * 1000, 1)
+        return timings
 
     def infos(self) -> dict[str, EncoderInfo | None]:
         return {
