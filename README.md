@@ -210,7 +210,65 @@ Errors are `{"error": {"code", "message", "trace_id", "details"}}`: 400 malforme
 * `research/reverse_bench.py`: synthetic 1k/10k opted-in inventories with labelled affected copies of held-out real notices, bounded ANN vs exact audit at several budgets, saturation test, alert precision/recall, forward per-item comparison.
 * Every run writes `manifest.json` (code commit/source hash, snapshot/dataset/split hashes, corpus fingerprint, seed, model revisions, library versions, hardware), `config.json`, `queries.jsonl`, `per_query.csv`/`.jsonl`, `aggregate.json`, `failures.jsonl`, `plots/` and `report.md`. Runs are never overwritten; failed and smoke runs are marked.
 
-RESULTS_PLACEHOLDER
+### Measured results
+
+All numbers below are copied from the completed runs in `artifacts/runs/` (Apple M4 laptop, CPU inference, Docker Desktop). Each run folder has its own `report.md`, plots and manifest. The three runs cited here and the executed notebook run are committed. Superseded runs are kept on the benchmarking machine but not committed: `retrieval-full-60a946` (before the candidate-strength recalibration), `reverse-full-8e28ca` (before the saturation metric was redefined) and the two failed `ann-full` attempts (Qdrant keep-alive disconnects, fixed in the shared client).
+
+**Retrieval** — run `20261124T205442Z-retrieval-full-d27ca3`, held-out test split, 96 queries over 24 recall groups, 3 repetitions, 95 % bootstrap CIs by group.
+
+| Method | Recall@10 (all 96) | MRR@10 | nDCG@10 | p95 ms | Unsupported queries |
+|---|---|---|---|---|---|
+| B0 exact identifier | 0.177 (1.000 on its 17) | 0.177 | 0.177 | 6.2 | 79 |
+| B1 sparse BM25 | 0.781 | 0.748 | 0.756 | 16.3 | 18 |
+| B2 dense BGE | 0.656 | 0.567 | 0.588 | 29.1 | 18 |
+| B3 image CLIP | 0.281 (0.771 on its 35) | 0.183 | 0.207 | 53.0 | 61 |
+| B4 fixed text RRF | 0.781 | 0.707 | 0.723 | 29.9 | 18 |
+| B5 fixed multimodal RRF | 0.938 | 0.791 | 0.824 | 48.7 | 0 |
+| P1 adaptive | 0.938 | 0.805 | 0.837 | 49.0 | 0 |
+| **P2 adaptive + verification** | **0.938** | **0.807** | **0.839** | 46.5 | 0 |
+
+* P2 vs B4: Recall@10 +0.156 [0.095, 0.217], MRR@10 +0.100 [0.030, 0.171]. Most of the gap is the 18 photo-only queries, which a text-only method cannot answer.
+* P2 vs B5: Recall@10 +0.000 [−0.033, 0.028], MRR@10 +0.017 [−0.024, 0.056]. **Not significant**: adaptive planning does not beat a fixed multimodal RRF on this dataset.
+* Ablations: removing the exact-identifier union costs −0.017 MRR [−0.043, 0.000]. Adaptive widening changes nothing at this corpus size. **Uniform channel weights beat the seed weights** (+0.028 MRR [0.006, 0.054]), so the seed weights are not optimal and should be re-tuned on the validation split.
+* Applicability verification over 106 rule-derived cases (77 retrieved): P2 makes 17 decisive `CRITERIA_MATCHED` calls with **0 false decisive outputs** and abstains (`NEEDS_VERIFICATION`) on 78 %. A naive "identifier present → affected" rule makes 27 decisive calls, 13 of them wrong (48 %).
+* No-match control (11 real out-of-corpus notices): no `CRITERIA_MATCHED` result in any top-10.
+* Same-image control (23 queries, reported separately): Recall@1 1.0 for B3 and P2, as expected when the query is the indexed image itself.
+* Throughput, end to end through the search service: 34 QPS at concurrency 1 (p95 44 ms) and 51 QPS at concurrency 4 (p95 116 ms).
+
+**ANN / index** — run `20261124T203647Z-ann-full-faf11d`, 61 871 points (1 871 real BGE vectors + labelled perturbed copies), 300 queries. Recall here is fidelity to exact search, not relevance.
+
+| Sweep | Values → ANN recall@10 | p95 ms |
+|---|---|---|
+| HNSW `m` (ef_construct 100, hnsw_ef 64) | 8 → 0.881 · **16 → 0.982** · 32 → 0.994 | 4.1 · 4.5 · 4.8 |
+| `ef_construct` | 64 → 0.980 · 100 → 0.982 · 200 → 0.982 | ≈ 4.4–4.9 |
+| `hnsw_ef` | 32 → 0.964 · 64 → 0.982 · 128 → 0.989 · 256 → 0.993 | 4.2 · 4.2 · 5.0 · 5.5 |
+| Filter selectivity | 1 % → 1.000 · 10 % → 1.000 · **50 % → 0.670** | 2.9 · 4.9 · 4.3 |
+| Scalar INT8 | no rescore 0.926 · rescore 0.985 (float32 0.982) | 3.9 vs 4.6 |
+
+* The default `m=16, ef_construct=100, hnsw_ef=64` is a sensible operating point: `m=32` buys +0.012 recall for ~15 % lower QPS.
+* Filtered search is the weak spot. Small filters are answered exactly through the payload index, but a 50 % range filter goes through the HNSW graph with half of the neighbours filtered out, and fidelity drops to 0.67 at `hnsw_ef=64`. The production filters (active notice, opt-in) should be watched for this.
+* INT8 without rescoring loses 5.6 points of fidelity. With rescoring it matches float32 at ~20 % higher QPS. It uses more disk in this setup because the original vectors are kept for rescoring.
+* The real-only 1 871-point collection never builds an HNSW index (`hnsw_ready: false`). Qdrant serves it by full scan, which is why ANN sweeps use the scaled corpus.
+
+**Reverse matching** — run `20261126T022048Z-reverse-full-c022b1`, 30 held-out real notices replayed against seeded synthetic inventories of 1 000 and 10 000 opted-in items. Budgets are per channel.
+
+| Inventory | Mode | Budget 10 → 200 coverage | Alert precision | Alert recall (exact-model items) | Alert recall (all affected) | False alerts | p95 ms (budget 10 / 200) |
+|---|---|---|---|---|---|---|---|
+| 1 000 | ANN | 0.989 → 1.000 | 1.00 | 1.00 | 0.385 | 0 | 6.0 / 12.5 |
+| 1 000 | exact audit | 0.989 → 1.000 | 1.00 | 1.00 | 0.385 | 0 | 5.5 / 12.4 |
+| 10 000 | ANN | 0.989 → 1.000 | 1.00 | 1.00 | 0.373 | 0 | 19.8 / 29.0 |
+| 10 000 | exact audit | 0.989 → 1.000 | 1.00 | 1.00 | 0.373 | 0 | 19.5 / 26.3 |
+
+* ANN candidates matched the exact audit at every budget (fidelity 1.0), so the bounded ANN pass lost nothing relative to exact search at these sizes.
+* Saturation: one notice was given 142–144 opted-in affected items, more than the per-channel budget at 10–100, so it is the only `saturated_notices` entry at those budgets. Mean coverage is 0.989 there and 1.000 at budget 200. If all other notices are fully covered, the saturated notice reaches about two thirds: copies with a model number are still found by the exact-identifier union, while semantic-only copies need a larger budget. Per-notice detail is recorded at the largest budget only. `budget_filled_notices` (30/30) only says the dense channel always returns a full page.
+* Alert recall over all affected items is ~0.38 **by policy**: alerts require strict identifier evidence, so semantic-only copies become candidates but never alerts.
+* Forward checking (one search per item) would take an extrapolated 22 s for 1 000 items and 249 s for 10 000 items, against 30 reverse notice checks in well under a second.
+
+**Notebooks** — executed run `artifacts/notebooks/20261126T024606Z-full/` (all ten succeeded; HTML exports and `report.md` in that folder). Notebook 10 reads the three CLI runs above and reproduces their numbers. Notebooks 02, 03 and 07 add their own bounded experiments:
+
+* 02, embedding models: on the test split (n = 32 text queries), BGE-small and E5-small-v2 tie at Recall@10 0.938, with MRR@10 0.795 vs 0.798. On validation (n = 41), E5 has a slightly higher MRR@10 (0.898 vs 0.877), but its Recall@10 CI does not clear BGE's. The notebook's switch rule therefore keeps BGE, the production default.
+* 03, similarity metrics: BGE outputs are unit-norm (max \|L2² − (2 − 2cos)\| = 1.8e-6), so cosine, dot and Euclidean produce identical top-10 lists (overlap 1.0; Recall@10 0.934 on 198 queries). Zero vectors are rejected by the encoder.
+* 07, INT8 on the 61 871-point scaled corpus (198 queries): fidelity is float32 0.984, INT8 without rescore 0.925, and INT8 with rescore 0.978–0.980. Oversampling only helps when combined with rescoring. On the 1 871-point real corpus every variant scores 1.0, because Qdrant searches below its indexing threshold by full scan and the quantized vectors are not exercised.
 
 ---
 
@@ -220,7 +278,19 @@ RESULTS_PLACEHOLDER
 * Backend: Ruff, `ruff format`, mypy (strict-ish), pytest unit tests (deterministic fake encoders only in tests) and integration tests against real PostgreSQL and a throwaway Qdrant (`make test-integration`).
 * Frontend: ESLint (Next core-web-vitals + TypeScript), `tsc --noEmit` with `strict` and `noUncheckedIndexedAccess`, Vitest, Playwright (desktop and Pixel 7 viewports).
 
-QUALITY_PLACEHOLDER
+**Latest results** (2026-11-25; Docker Compose stack built from this tree):
+
+| Gate | Command | Result |
+|---|---|---|
+| Lint + format + no-comments scan | `make lint` | Ruff clean, 79 files formatted, ESLint clean; scanner: 193 files, 0 findings, 4 recorded exclusions |
+| Type checks | `make typecheck` | mypy: no issues in 59 source files; `tsc --noEmit` clean |
+| Backend unit tests | `make test` | 99 passed |
+| Frontend unit tests | `make test` | 10 passed (Vitest) |
+| Integration tests (real PostgreSQL + throwaway Qdrant) | `make test-integration` | 18 passed |
+| End-to-end (Playwright, desktop + Pixel 7, against the containers) | `cd frontend && npx playwright test` | 18 passed |
+| Notebooks | `make notebooks-smoke`, `make notebooks-run` | 10/10 succeeded in both profiles |
+| Idempotent re-import | `make ingest` | 0 new, 0 jobs enqueued |
+| Replay demo | `make reset-replay replay-demo`, run twice | 2 alerts (both demo users' A1652/A1642 items), then 0 new on the second replay |
 
 ---
 

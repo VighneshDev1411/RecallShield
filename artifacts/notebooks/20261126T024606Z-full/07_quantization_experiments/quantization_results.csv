@@ -1,0 +1,15 @@
+corpus,variant,oversampling,rescore,ann_recall@10,relevance_recall@10,p95_ms,qps,disk_kb,resident_delta_mb,hnsw_ready
+scaled,float32,,,0.9838,,4.061,364.0,856372,289.6,True
+scaled,int8,1.0,False,0.9253,,3.173,548.3,925736,200.6,True
+scaled,int8,1.0,True,0.9783,,3.247,594.5,925736,200.6,True
+scaled,int8,2.0,False,0.9253,,3.226,668.7,925736,200.6,True
+scaled,int8,2.0,True,0.9798,,3.478,617.5,925736,200.6,True
+scaled,int8,4.0,False,0.9253,,3.058,561.7,925736,200.6,True
+scaled,int8,4.0,True,0.9798,,3.449,509.6,925736,200.6,True
+real,float32,,,1.0,0.9343434343434344,3.526,385.3,8004,-161.9,False
+real,int8,1.0,False,1.0,0.9343434343434344,3.503,331.3,8004,4.6,False
+real,int8,1.0,True,1.0,0.9343434343434344,4.287,434.2,8004,4.6,False
+real,int8,2.0,False,1.0,0.9343434343434344,3.838,492.2,8004,4.6,False
+real,int8,2.0,True,1.0,0.9343434343434344,4.35,353.5,8004,4.6,False
+real,int8,4.0,False,1.0,0.9343434343434344,3.725,322.9,8004,4.6,False
+real,int8,4.0,True,1.0,0.9343434343434344,3.763,379.3,8004,4.6,False

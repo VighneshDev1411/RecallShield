@@ -19,8 +19,13 @@ data/normalized/*
 data/uploads/
 artifacts/runs/*
 !artifacts/runs/.gitkeep
+!artifacts/runs/20261124T205442Z-retrieval-full-d27ca3/
+!artifacts/runs/20261124T203647Z-ann-full-faf11d/
+!artifacts/runs/20261126T022048Z-reverse-full-c022b1/
 artifacts/notebooks/*
 !artifacts/notebooks/.gitkeep
+!artifacts/notebooks/20261126T024606Z-full/
+artifacts/notebooks/*/jupyter/
 .ipynb_checkpoints/
 .DS_Store
 *.pdf

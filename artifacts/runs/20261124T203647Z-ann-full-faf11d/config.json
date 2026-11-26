@@ -1,0 +1,50 @@
+{
+  "base": {
+    "ef_construct": 100,
+    "hnsw_ef": 64,
+    "m": 16
+  },
+  "concurrency": 8,
+  "dataset": "benchmark_v1",
+  "label": "full",
+  "protocol": "ann-v1",
+  "quant_oversampling": [
+    1.0,
+    2.0,
+    4.0
+  ],
+  "quant_vectors_on_disk": true,
+  "query_count": 300,
+  "seed": 42,
+  "smoke": false,
+  "smoke_synthetic_points": 6000,
+  "sweep_candidate_k": [
+    10,
+    50,
+    100,
+    150
+  ],
+  "sweep_ef_construct": [
+    64,
+    100,
+    200
+  ],
+  "sweep_filter_selectivity": [
+    0.01,
+    0.1,
+    0.5
+  ],
+  "sweep_hnsw_ef": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "sweep_m": [
+    8,
+    16,
+    32
+  ],
+  "synthetic_noise": 0.035,
+  "synthetic_points": 60000
+}

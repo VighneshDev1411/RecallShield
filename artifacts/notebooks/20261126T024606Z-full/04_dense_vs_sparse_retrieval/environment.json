@@ -1,0 +1,30 @@
+{
+  "notebook": "04_dense_vs_sparse_retrieval",
+  "profile": "full",
+  "notebook_run_id": "20261126T024606Z-full",
+  "python": "3.12.12",
+  "libraries": {
+    "qdrant-client": "1.20.0",
+    "fastembed": "0.9.1",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.24.1",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "sqlalchemy": "2.1.9",
+    "fastapi": "0.165.0"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "python": "3.12.12",
+    "cpu_count": 10,
+    "in_container": false,
+    "cpu": "Apple M4",
+    "memory_gb": 17.2,
+    "summary": "Apple M4, 10 logical CPUs, 17.2 GB"
+  },
+  "device": "cpu",
+  "executed_at": "2026-11-26T02:47:46.559857+00:00"
+}

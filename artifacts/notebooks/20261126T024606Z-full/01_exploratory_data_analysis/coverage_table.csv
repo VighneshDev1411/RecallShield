@@ -1,0 +1,10 @@
+measure,value
+raw records in snapshot,1871
+quarantined records,0
+unique RecallIDs,1871
+duplicate RecallIDs collapsed,0
+products,1871
+notice-level fallback products,0
+official images listed,6680
+products with >=1 extracted model,753
+products with >=1 UPC/GTIN,82

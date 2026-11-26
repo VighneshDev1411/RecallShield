@@ -13,16 +13,32 @@ from nbclient.exceptions import CellExecutionError, CellTimeoutError
 ROOT = Path(__file__).resolve().parent.parent
 NOTEBOOK_DIR = ROOT / "notebooks"
 TIMEOUTS = {"smoke": 1800, "full": 7200}
+KERNEL_NAME = "recallshield"
 
 
 def artifact_dir() -> Path:
     return Path(os.environ.get("ARTIFACT_DIR", ROOT / "artifacts")) / "notebooks"
 
 
+def register_kernel(out_dir: Path) -> None:
+    spec_dir = out_dir / "jupyter" / "kernels" / KERNEL_NAME
+    spec_dir.mkdir(parents=True)
+    spec = {
+        "argv": [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
+        "display_name": "RecallShield (Python 3.12)",
+        "language": "python",
+    }
+    (spec_dir / "kernel.json").write_text(json.dumps(spec, indent=2))
+    os.environ["JUPYTER_PATH"] = os.pathsep.join(
+        p for p in [str(out_dir / "jupyter"), os.environ.get("JUPYTER_PATH", "")] if p
+    )
+
+
 def execute(profile: str, only: list[str]) -> int:
     run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{profile}"
     out_dir = artifact_dir() / run_id
     out_dir.mkdir(parents=True, exist_ok=False)
+    register_kernel(out_dir)
     os.environ["RECALLSHIELD_NB_PROFILE"] = profile
     os.environ["RECALLSHIELD_NB_RUN_ID"] = run_id
     os.environ.setdefault("PYTHONPATH", f"{ROOT / 'backend'}{os.pathsep}{ROOT}")
@@ -35,7 +51,7 @@ def execute(profile: str, only: list[str]) -> int:
         client = NotebookClient(
             notebook,
             timeout=TIMEOUTS[profile],
-            kernel_name="python3",
+            kernel_name=KERNEL_NAME,
             resources={"metadata": {"path": str(NOTEBOOK_DIR)}},
             allow_errors=False,
         )

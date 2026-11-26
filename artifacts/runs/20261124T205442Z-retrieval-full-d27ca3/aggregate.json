@@ -1,0 +1,3930 @@
+{
+  "ablations": [
+    {
+      "delta_mrr@10_ci": "[-0.0425, 0.0000]",
+      "delta_mrr@10_vs_P2": -0.0174,
+      "delta_ndcg@10_ci": "[-0.0404, 0.0000]",
+      "delta_ndcg@10_vs_P2": -0.0156,
+      "delta_recall@10_ci": "[-0.0319, 0.0000]",
+      "delta_recall@10_vs_P2": -0.0104,
+      "description": "P2 without exact identifier union",
+      "id": "P2-no-exact",
+      "mrr@10": 0.7899,
+      "n": 96,
+      "ndcg@10": 0.8235,
+      "p95_ms": 44.861,
+      "recall@10": 0.9271
+    },
+    {
+      "delta_mrr@10_ci": "[0.0062, 0.0544]",
+      "delta_mrr@10_vs_P2": 0.0283,
+      "delta_ndcg@10_ci": "[0.0025, 0.0431]",
+      "delta_ndcg@10_vs_P2": 0.0213,
+      "delta_recall@10_ci": "[-0.0316, 0.0326]",
+      "delta_recall@10_vs_P2": 0.0,
+      "description": "P2 with uniform channel weights",
+      "id": "P2-uniform-weights",
+      "mrr@10": 0.8355,
+      "n": 96,
+      "ndcg@10": 0.8604,
+      "p95_ms": 42.652,
+      "recall@10": 0.9375
+    },
+    {
+      "delta_mrr@10_ci": "[0.0000, 0.0000]",
+      "delta_mrr@10_vs_P2": 0.0,
+      "delta_ndcg@10_ci": "[0.0000, 0.0000]",
+      "delta_ndcg@10_vs_P2": 0.0,
+      "delta_recall@10_ci": "[0.0000, 0.0000]",
+      "delta_recall@10_vs_P2": 0.0,
+      "description": "P2 without adaptive widening",
+      "id": "P2-no-widening",
+      "mrr@10": 0.8072,
+      "n": 96,
+      "ndcg@10": 0.8391,
+      "p95_ms": 44.69,
+      "recall@10": 0.9375
+    },
+    {
+      "delta_mrr@10_ci": "[-0.0075, 0.0014]",
+      "delta_mrr@10_vs_P2": -0.0027,
+      "delta_ndcg@10_ci": "[-0.0063, 0.0017]",
+      "delta_ndcg@10_vs_P2": -0.0021,
+      "delta_recall@10_ci": "[0.0000, 0.0000]",
+      "delta_recall@10_vs_P2": 0.0,
+      "description": "P2 without verification ranking (equals P1)",
+      "id": "P2-no-verify-rank",
+      "mrr@10": 0.8046,
+      "n": 96,
+      "ndcg@10": 0.837,
+      "p95_ms": 42.115,
+      "recall@10": 0.9375
+    }
+  ],
+  "by_class": {
+    "exact_model": [
+      {
+        "id": "B0",
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1143,
+          "recall@1": 0.9286,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 14
+      },
+      {
+        "id": "B1",
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1143,
+          "recall@1": 0.9286,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 14
+      },
+      {
+        "id": "B2",
+        "metrics": {
+          "mrr@10": 0.3304,
+          "ndcg@10": 0.3533,
+          "precision@10": 0.0429,
+          "recall@1": 0.2857,
+          "recall@10": 0.4286,
+          "recall@20": 0.4286,
+          "recall@5": 0.3571
+        },
+        "n_eligible": 14
+      },
+      {
+        "id": "B4",
+        "metrics": {
+          "mrr@10": 0.881,
+          "ndcg@10": 0.894,
+          "precision@10": 0.1143,
+          "recall@1": 0.7143,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 14
+      },
+      {
+        "id": "B5",
+        "metrics": {
+          "mrr@10": 0.881,
+          "ndcg@10": 0.894,
+          "precision@10": 0.1143,
+          "recall@1": 0.7143,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 14
+      },
+      {
+        "id": "P1",
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1143,
+          "recall@1": 0.9286,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 14
+      },
+      {
+        "id": "P2",
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1143,
+          "recall@1": 0.9286,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 14
+      }
+    ],
+    "misspelling": [
+      {
+        "id": "B1",
+        "metrics": {
+          "mrr@10": 0.7778,
+          "ndcg@10": 0.7778,
+          "precision@10": 0.0778,
+          "recall@1": 0.7778,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7778
+        },
+        "n_eligible": 9
+      },
+      {
+        "id": "B2",
+        "metrics": {
+          "mrr@10": 0.7889,
+          "ndcg@10": 0.839,
+          "precision@10": 0.1,
+          "recall@1": 0.6667,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.8889
+        },
+        "n_eligible": 9
+      },
+      {
+        "id": "B4",
+        "metrics": {
+          "mrr@10": 0.8185,
+          "ndcg@10": 0.8603,
+          "precision@10": 0.1,
+          "recall@1": 0.7778,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.8889
+        },
+        "n_eligible": 9
+      },
+      {
+        "id": "B5",
+        "metrics": {
+          "mrr@10": 0.8185,
+          "ndcg@10": 0.8603,
+          "precision@10": 0.1,
+          "recall@1": 0.7778,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.8889
+        },
+        "n_eligible": 9
+      },
+      {
+        "id": "P1",
+        "metrics": {
+          "mrr@10": 0.8556,
+          "ndcg@10": 0.8909,
+          "precision@10": 0.1,
+          "recall@1": 0.7778,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 9
+      },
+      {
+        "id": "P2",
+        "metrics": {
+          "mrr@10": 0.8444,
+          "ndcg@10": 0.88,
+          "precision@10": 0.1,
+          "recall@1": 0.7778,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.8889
+        },
+        "n_eligible": 9
+      }
+    ],
+    "partial_model": [
+      {
+        "id": "B1",
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12
+      },
+      {
+        "id": "B2",
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12
+      },
+      {
+        "id": "B4",
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12
+      },
+      {
+        "id": "B5",
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12
+      },
+      {
+        "id": "P1",
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12
+      },
+      {
+        "id": "P2",
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12
+      }
+    ],
+    "photo_only": [
+      {
+        "id": "B3",
+        "metrics": {
+          "mrr@10": 0.5154,
+          "ndcg@10": 0.5796,
+          "precision@10": 0.0778,
+          "recall@1": 0.3889,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7222
+        },
+        "n_eligible": 18
+      },
+      {
+        "id": "B5",
+        "metrics": {
+          "mrr@10": 0.5154,
+          "ndcg@10": 0.5796,
+          "precision@10": 0.0778,
+          "recall@1": 0.3889,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7222
+        },
+        "n_eligible": 18
+      },
+      {
+        "id": "P1",
+        "metrics": {
+          "mrr@10": 0.5154,
+          "ndcg@10": 0.5796,
+          "precision@10": 0.0778,
+          "recall@1": 0.3889,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7222
+        },
+        "n_eligible": 18
+      },
+      {
+        "id": "P2",
+        "metrics": {
+          "mrr@10": 0.5154,
+          "ndcg@10": 0.5796,
+          "precision@10": 0.0778,
+          "recall@1": 0.3889,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7222
+        },
+        "n_eligible": 18
+      }
+    ],
+    "photo_text": [
+      {
+        "id": "B1",
+        "metrics": {
+          "mrr@10": 0.9202,
+          "ndcg@10": 0.9391,
+          "precision@10": 0.1,
+          "recall@1": 0.8824,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.9412
+        },
+        "n_eligible": 17
+      },
+      {
+        "id": "B2",
+        "metrics": {
+          "mrr@10": 0.7549,
+          "ndcg@10": 0.7857,
+          "precision@10": 0.0882,
+          "recall@1": 0.7059,
+          "recall@10": 0.8824,
+          "recall@20": 0.9412,
+          "recall@5": 0.8235
+        },
+        "n_eligible": 17
+      },
+      {
+        "id": "B3",
+        "metrics": {
+          "mrr@10": 0.4869,
+          "ndcg@10": 0.5548,
+          "precision@10": 0.0765,
+          "recall@1": 0.3529,
+          "recall@10": 0.7647,
+          "recall@20": 0.7647,
+          "recall@5": 0.7059
+        },
+        "n_eligible": 17
+      },
+      {
+        "id": "B4",
+        "metrics": {
+          "mrr@10": 0.8588,
+          "ndcg@10": 0.8776,
+          "precision@10": 0.0941,
+          "recall@1": 0.8235,
+          "recall@10": 0.9412,
+          "recall@20": 0.9412,
+          "recall@5": 0.8824
+        },
+        "n_eligible": 17
+      },
+      {
+        "id": "B5",
+        "metrics": {
+          "mrr@10": 0.7843,
+          "ndcg@10": 0.8382,
+          "precision@10": 0.1,
+          "recall@1": 0.6471,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.9412
+        },
+        "n_eligible": 17
+      },
+      {
+        "id": "P1",
+        "metrics": {
+          "mrr@10": 0.7094,
+          "ndcg@10": 0.7795,
+          "precision@10": 0.1,
+          "recall@1": 0.5882,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.8824
+        },
+        "n_eligible": 17
+      },
+      {
+        "id": "P2",
+        "metrics": {
+          "mrr@10": 0.7304,
+          "ndcg@10": 0.7973,
+          "precision@10": 0.1,
+          "recall@1": 0.5882,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 17
+      }
+    ],
+    "upc": [
+      {
+        "id": "B0",
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1,
+          "recall@1": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 3
+      },
+      {
+        "id": "B1",
+        "metrics": {
+          "mrr@10": 0.6667,
+          "ndcg@10": 0.6667,
+          "precision@10": 0.0667,
+          "recall@1": 0.6667,
+          "recall@10": 0.6667,
+          "recall@20": 0.6667,
+          "recall@5": 0.6667
+        },
+        "n_eligible": 3
+      },
+      {
+        "id": "B2",
+        "metrics": {
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0,
+          "precision@10": 0.0,
+          "recall@1": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "recall@5": 0.0
+        },
+        "n_eligible": 3
+      },
+      {
+        "id": "B4",
+        "metrics": {
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5436,
+          "precision@10": 0.0667,
+          "recall@1": 0.3333,
+          "recall@10": 0.6667,
+          "recall@20": 0.6667,
+          "recall@5": 0.6667
+        },
+        "n_eligible": 3
+      },
+      {
+        "id": "B5",
+        "metrics": {
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5436,
+          "precision@10": 0.0667,
+          "recall@1": 0.3333,
+          "recall@10": 0.6667,
+          "recall@20": 0.6667,
+          "recall@5": 0.6667
+        },
+        "n_eligible": 3
+      },
+      {
+        "id": "P1",
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1,
+          "recall@1": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 3
+      },
+      {
+        "id": "P2",
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1,
+          "recall@1": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 3
+      }
+    ],
+    "vague_description": [
+      {
+        "id": "B1",
+        "metrics": {
+          "mrr@10": 0.941,
+          "ndcg@10": 0.955,
+          "precision@10": 0.1,
+          "recall@1": 0.913,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.9565
+        },
+        "n_eligible": 23
+      },
+      {
+        "id": "B2",
+        "metrics": {
+          "mrr@10": 0.7971,
+          "ndcg@10": 0.8255,
+          "precision@10": 0.0913,
+          "recall@1": 0.7391,
+          "recall@10": 0.913,
+          "recall@20": 0.9565,
+          "recall@5": 0.8696
+        },
+        "n_eligible": 23
+      },
+      {
+        "id": "B4",
+        "metrics": {
+          "mrr@10": 0.8957,
+          "ndcg@10": 0.9096,
+          "precision@10": 0.0957,
+          "recall@1": 0.8696,
+          "recall@10": 0.9565,
+          "recall@20": 0.9565,
+          "recall@5": 0.913
+        },
+        "n_eligible": 23
+      },
+      {
+        "id": "B5",
+        "metrics": {
+          "mrr@10": 0.8957,
+          "ndcg@10": 0.9096,
+          "precision@10": 0.0957,
+          "recall@1": 0.8696,
+          "recall@10": 0.9565,
+          "recall@20": 0.9565,
+          "recall@5": 0.913
+        },
+        "n_eligible": 23
+      },
+      {
+        "id": "P1",
+        "metrics": {
+          "mrr@10": 0.8565,
+          "ndcg@10": 0.8703,
+          "precision@10": 0.0913,
+          "recall@1": 0.8261,
+          "recall@10": 0.913,
+          "recall@20": 0.9565,
+          "recall@5": 0.913
+        },
+        "n_eligible": 23
+      },
+      {
+        "id": "P2",
+        "metrics": {
+          "mrr@10": 0.8565,
+          "ndcg@10": 0.8703,
+          "precision@10": 0.0913,
+          "recall@1": 0.8261,
+          "recall@10": 0.913,
+          "recall@20": 0.9565,
+          "recall@5": 0.913
+        },
+        "n_eligible": 23
+      }
+    ]
+  },
+  "by_modality": {
+    "identifier": [
+      {
+        "ci": {
+          "mrr@10": [
+            1.0,
+            1.0
+          ],
+          "ndcg@10": [
+            1.0,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1294
+          ],
+          "recall@1": [
+            0.8529,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 4.622,
+          "n": 51,
+          "p50": 4.28,
+          "p95": 6.045,
+          "p99": 8.56
+        },
+        "failure_rate": 0.0,
+        "id": "B0",
+        "label": "Exact identifier lookup",
+        "latency_ms": {
+          "mean": 4.744,
+          "n": 51,
+          "p50": 4.396,
+          "p95": 6.219,
+          "p99": 8.748
+        },
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1118,
+          "recall@1": 0.9412,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 210.79,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b0_exact",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.8333,
+            1.0
+          ],
+          "ndcg@10": [
+            0.8333,
+            1.0
+          ],
+          "precision@10": [
+            0.0882,
+            0.1278
+          ],
+          "recall@1": [
+            0.775,
+            1.0
+          ],
+          "recall@10": [
+            0.8333,
+            1.0
+          ],
+          "recall@20": [
+            0.8333,
+            1.0
+          ],
+          "recall@5": [
+            0.8333,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 7.49,
+          "n": 51,
+          "p50": 6.7,
+          "p95": 12.714,
+          "p99": 18.12
+        },
+        "failure_rate": 0.0,
+        "id": "B1",
+        "label": "Sparse BM25 only",
+        "latency_ms": {
+          "mean": 7.939,
+          "n": 51,
+          "p50": 7.042,
+          "p95": 13.725,
+          "p99": 18.862
+        },
+        "metrics": {
+          "mrr@10": 0.9412,
+          "ndcg@10": 0.9412,
+          "precision@10": 0.1059,
+          "recall@1": 0.8824,
+          "recall@10": 0.9412,
+          "recall@20": 0.9412,
+          "recall@5": 0.9412
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 125.96,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b1_sparse",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.0903,
+            0.5312
+          ],
+          "ndcg@10": [
+            0.1053,
+            0.5508
+          ],
+          "precision@10": [
+            0.013,
+            0.0625
+          ],
+          "recall@1": [
+            0.0556,
+            0.5
+          ],
+          "recall@10": [
+            0.1303,
+            0.625
+          ],
+          "recall@20": [
+            0.1303,
+            0.625
+          ],
+          "recall@5": [
+            0.1053,
+            0.5625
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 14.829,
+          "n": 51,
+          "p50": 11.728,
+          "p95": 20.833,
+          "p99": 69.282
+        },
+        "failure_rate": 0.0,
+        "id": "B2",
+        "label": "Dense BGE only",
+        "latency_ms": {
+          "mean": 21.732,
+          "n": 51,
+          "p50": 18.144,
+          "p95": 28.026,
+          "p99": 81.119
+        },
+        "metrics": {
+          "mrr@10": 0.2721,
+          "ndcg@10": 0.291,
+          "precision@10": 0.0353,
+          "recall@1": 0.2353,
+          "recall@10": 0.3529,
+          "recall@20": 0.3529,
+          "recall@5": 0.2941
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 46.02,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b2_dense",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.6404,
+            0.9667
+          ],
+          "ndcg@10": [
+            0.6859,
+            0.9591
+          ],
+          "precision@10": [
+            0.0882,
+            0.1278
+          ],
+          "recall@1": [
+            0.4167,
+            0.875
+          ],
+          "recall@10": [
+            0.8333,
+            1.0
+          ],
+          "recall@20": [
+            0.8333,
+            1.0
+          ],
+          "recall@5": [
+            0.8333,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 18.329,
+          "n": 51,
+          "p50": 15.961,
+          "p95": 21.661,
+          "p99": 72.816
+        },
+        "failure_rate": 0.0,
+        "id": "B4",
+        "label": "Fixed dense+sparse uniform RRF",
+        "latency_ms": {
+          "mean": 24.864,
+          "n": 51,
+          "p50": 20.497,
+          "p95": 26.175,
+          "p99": 121.868
+        },
+        "metrics": {
+          "mrr@10": 0.8137,
+          "ndcg@10": 0.8322,
+          "precision@10": 0.1059,
+          "recall@1": 0.6471,
+          "recall@10": 0.9412,
+          "recall@20": 0.9412,
+          "recall@5": 0.9412
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 40.22,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b4_fixed_text_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.6404,
+            0.9667
+          ],
+          "ndcg@10": [
+            0.6859,
+            0.9591
+          ],
+          "precision@10": [
+            0.0882,
+            0.1278
+          ],
+          "recall@1": [
+            0.4167,
+            0.875
+          ],
+          "recall@10": [
+            0.8333,
+            1.0
+          ],
+          "recall@20": [
+            0.8333,
+            1.0
+          ],
+          "recall@5": [
+            0.8333,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 21.069,
+          "n": 51,
+          "p50": 16.117,
+          "p95": 23.892,
+          "p99": 131.482
+        },
+        "failure_rate": 0.0,
+        "id": "B5",
+        "label": "Fixed multimodal uniform RRF",
+        "latency_ms": {
+          "mean": 25.234,
+          "n": 51,
+          "p50": 20.368,
+          "p95": 27.382,
+          "p99": 136.406
+        },
+        "metrics": {
+          "mrr@10": 0.8137,
+          "ndcg@10": 0.8322,
+          "precision@10": 0.1059,
+          "recall@1": 0.6471,
+          "recall@10": 0.9412,
+          "recall@20": 0.9412,
+          "recall@5": 0.9412
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 39.63,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b5_fixed_multimodal_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            1.0,
+            1.0
+          ],
+          "ndcg@10": [
+            1.0,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1294
+          ],
+          "recall@1": [
+            0.8529,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 17.676,
+          "n": 51,
+          "p50": 16.788,
+          "p95": 24.58,
+          "p99": 32.111
+        },
+        "failure_rate": 0.0,
+        "id": "P1",
+        "label": "Adaptive weighted RRF + exact union",
+        "latency_ms": {
+          "mean": 19.037,
+          "n": 51,
+          "p50": 17.672,
+          "p95": 27.564,
+          "p99": 33.681
+        },
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1118,
+          "recall@1": 0.9412,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 52.53,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p1_adaptive",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            1.0,
+            1.0
+          ],
+          "ndcg@10": [
+            1.0,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1294
+          ],
+          "recall@1": [
+            0.8529,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 16.646,
+          "n": 51,
+          "p50": 16.124,
+          "p95": 22.755,
+          "p99": 27.092
+        },
+        "failure_rate": 0.0,
+        "id": "P2",
+        "label": "Adaptive + exact union + verification ranking",
+        "latency_ms": {
+          "mean": 17.896,
+          "n": 51,
+          "p50": 17.125,
+          "p95": 23.142,
+          "p99": 27.242
+        },
+        "metrics": {
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "precision@10": 0.1118,
+          "recall@1": 0.9412,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 55.88,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p2_adaptive_verified",
+        "subset": "supported"
+      }
+    ],
+    "identifier+text": [
+      {
+        "ci": {
+          "mrr@10": [
+            0.875,
+            1.0
+          ],
+          "ndcg@10": [
+            0.9077,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.75,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 12.334,
+          "n": 36,
+          "p50": 11.071,
+          "p95": 19.606,
+          "p99": 35.239
+        },
+        "failure_rate": 0.0,
+        "id": "B1",
+        "label": "Sparse BM25 only",
+        "latency_ms": {
+          "mean": 13.256,
+          "n": 36,
+          "p50": 12.131,
+          "p95": 20.729,
+          "p99": 36.393
+        },
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 75.44,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b1_sparse",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.875,
+            1.0
+          ],
+          "ndcg@10": [
+            0.9077,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.75,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 15.04,
+          "n": 36,
+          "p50": 12.016,
+          "p95": 21.53,
+          "p99": 70.914
+        },
+        "failure_rate": 0.0,
+        "id": "B2",
+        "label": "Dense BGE only",
+        "latency_ms": {
+          "mean": 22.022,
+          "n": 36,
+          "p50": 18.738,
+          "p95": 28.686,
+          "p99": 77.944
+        },
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 45.41,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b2_dense",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.875,
+            1.0
+          ],
+          "ndcg@10": [
+            0.9077,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.75,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 20.854,
+          "n": 36,
+          "p50": 18.3,
+          "p95": 25.347,
+          "p99": 81.248
+        },
+        "failure_rate": 0.0,
+        "id": "B4",
+        "label": "Fixed dense+sparse uniform RRF",
+        "latency_ms": {
+          "mean": 25.412,
+          "n": 36,
+          "p50": 22.495,
+          "p95": 30.863,
+          "p99": 86.729
+        },
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 39.35,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b4_fixed_text_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.875,
+            1.0
+          ],
+          "ndcg@10": [
+            0.9077,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.75,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 17.417,
+          "n": 36,
+          "p50": 16.816,
+          "p95": 23.668,
+          "p99": 24.531
+        },
+        "failure_rate": 0.0,
+        "id": "B5",
+        "label": "Fixed multimodal uniform RRF",
+        "latency_ms": {
+          "mean": 21.636,
+          "n": 36,
+          "p50": 20.605,
+          "p95": 26.709,
+          "p99": 28.256
+        },
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 46.22,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b5_fixed_multimodal_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.875,
+            1.0
+          ],
+          "ndcg@10": [
+            0.9077,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.75,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 17.481,
+          "n": 36,
+          "p50": 16.578,
+          "p95": 27.318,
+          "p99": 33.029
+        },
+        "failure_rate": 0.0,
+        "id": "P1",
+        "label": "Adaptive weighted RRF + exact union",
+        "latency_ms": {
+          "mean": 21.608,
+          "n": 36,
+          "p50": 20.436,
+          "p95": 29.276,
+          "p99": 36.02
+        },
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 46.28,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p1_adaptive",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.875,
+            1.0
+          ],
+          "ndcg@10": [
+            0.9077,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.75,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 20.55,
+          "n": 36,
+          "p50": 16.528,
+          "p95": 31.615,
+          "p99": 88.553
+        },
+        "failure_rate": 0.0,
+        "id": "P2",
+        "label": "Adaptive + exact union + verification ranking",
+        "latency_ms": {
+          "mean": 24.5,
+          "n": 36,
+          "p50": 20.753,
+          "p95": 33.668,
+          "p99": 91.927
+        },
+        "metrics": {
+          "mrr@10": 0.9583,
+          "ndcg@10": 0.9692,
+          "precision@10": 0.1,
+          "recall@1": 0.9167,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 12,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 40.82,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p2_adaptive_verified",
+        "subset": "supported"
+      }
+    ],
+    "image": [
+      {
+        "ci": {
+          "mrr@10": [
+            0.3301,
+            0.7039
+          ],
+          "ndcg@10": [
+            0.3945,
+            0.7575
+          ],
+          "precision@10": [
+            0.0556,
+            0.0944
+          ],
+          "recall@1": [
+            0.1667,
+            0.6111
+          ],
+          "recall@10": [
+            0.5556,
+            0.9444
+          ],
+          "recall@20": [
+            0.5556,
+            0.9444
+          ],
+          "recall@5": [
+            0.5,
+            0.9444
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 16.852,
+          "n": 54,
+          "p50": 14.739,
+          "p95": 26.037,
+          "p99": 48.395
+        },
+        "failure_rate": 0.0,
+        "id": "B3",
+        "label": "CLIP image only",
+        "latency_ms": {
+          "mean": 41.659,
+          "n": 54,
+          "p50": 39.914,
+          "p95": 51.708,
+          "p99": 84.371
+        },
+        "metrics": {
+          "mrr@10": 0.5154,
+          "ndcg@10": 0.5796,
+          "precision@10": 0.0778,
+          "recall@1": 0.3889,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7222
+        },
+        "n_eligible": 18,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 24.0,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b3_image",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.3301,
+            0.7039
+          ],
+          "ndcg@10": [
+            0.3945,
+            0.7575
+          ],
+          "precision@10": [
+            0.0556,
+            0.0944
+          ],
+          "recall@1": [
+            0.1667,
+            0.6111
+          ],
+          "recall@10": [
+            0.5556,
+            0.9444
+          ],
+          "recall@20": [
+            0.5556,
+            0.9444
+          ],
+          "recall@5": [
+            0.5,
+            0.9444
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 13.625,
+          "n": 54,
+          "p50": 12.612,
+          "p95": 21.194,
+          "p99": 22.261
+        },
+        "failure_rate": 0.0,
+        "id": "B5",
+        "label": "Fixed multimodal uniform RRF",
+        "latency_ms": {
+          "mean": 36.792,
+          "n": 54,
+          "p50": 35.45,
+          "p95": 46.391,
+          "p99": 51.64
+        },
+        "metrics": {
+          "mrr@10": 0.5154,
+          "ndcg@10": 0.5796,
+          "precision@10": 0.0778,
+          "recall@1": 0.3889,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7222
+        },
+        "n_eligible": 18,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 27.18,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b5_fixed_multimodal_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.3301,
+            0.7039
+          ],
+          "ndcg@10": [
+            0.3945,
+            0.7575
+          ],
+          "precision@10": [
+            0.0556,
+            0.0944
+          ],
+          "recall@1": [
+            0.1667,
+            0.6111
+          ],
+          "recall@10": [
+            0.5556,
+            0.9444
+          ],
+          "recall@20": [
+            0.5556,
+            0.9444
+          ],
+          "recall@5": [
+            0.5,
+            0.9444
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 18.327,
+          "n": 54,
+          "p50": 14.601,
+          "p95": 27.161,
+          "p99": 96.636
+        },
+        "failure_rate": 0.0,
+        "id": "P1",
+        "label": "Adaptive weighted RRF + exact union",
+        "latency_ms": {
+          "mean": 41.43,
+          "n": 54,
+          "p50": 37.347,
+          "p95": 51.432,
+          "p99": 121.832
+        },
+        "metrics": {
+          "mrr@10": 0.5154,
+          "ndcg@10": 0.5796,
+          "precision@10": 0.0778,
+          "recall@1": 0.3889,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7222
+        },
+        "n_eligible": 18,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 24.14,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p1_adaptive",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.3301,
+            0.7039
+          ],
+          "ndcg@10": [
+            0.3945,
+            0.7575
+          ],
+          "precision@10": [
+            0.0556,
+            0.0944
+          ],
+          "recall@1": [
+            0.1667,
+            0.6111
+          ],
+          "recall@10": [
+            0.5556,
+            0.9444
+          ],
+          "recall@20": [
+            0.5556,
+            0.9444
+          ],
+          "recall@5": [
+            0.5,
+            0.9444
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 16.543,
+          "n": 54,
+          "p50": 13.733,
+          "p95": 24.488,
+          "p99": 64.75
+        },
+        "failure_rate": 0.0,
+        "id": "P2",
+        "label": "Adaptive + exact union + verification ranking",
+        "latency_ms": {
+          "mean": 39.301,
+          "n": 54,
+          "p50": 35.902,
+          "p95": 52.057,
+          "p99": 90.338
+        },
+        "metrics": {
+          "mrr@10": 0.5154,
+          "ndcg@10": 0.5796,
+          "precision@10": 0.0778,
+          "recall@1": 0.3889,
+          "recall@10": 0.7778,
+          "recall@20": 0.7778,
+          "recall@5": 0.7222
+        },
+        "n_eligible": 18,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 25.44,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p2_adaptive_verified",
+        "subset": "supported"
+      }
+    ],
+    "image+text": [
+      {
+        "ci": {
+          "mrr@10": [
+            0.7899,
+            1.0
+          ],
+          "ndcg@10": [
+            0.8389,
+            1.0
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.7059,
+            1.0
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            0.8235,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 14.237,
+          "n": 51,
+          "p50": 11.283,
+          "p95": 17.65,
+          "p99": 73.162
+        },
+        "failure_rate": 0.0,
+        "id": "B1",
+        "label": "Sparse BM25 only",
+        "latency_ms": {
+          "mean": 15.196,
+          "n": 51,
+          "p50": 12.169,
+          "p95": 18.653,
+          "p99": 74.651
+        },
+        "metrics": {
+          "mrr@10": 0.9202,
+          "ndcg@10": 0.9391,
+          "precision@10": 0.1,
+          "recall@1": 0.8824,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.9412
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 65.81,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b1_sparse",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.5686,
+            0.9216
+          ],
+          "ndcg@10": [
+            0.6047,
+            0.9412
+          ],
+          "precision@10": [
+            0.0706,
+            0.1
+          ],
+          "recall@1": [
+            0.4706,
+            0.8824
+          ],
+          "recall@10": [
+            0.7059,
+            1.0
+          ],
+          "recall@20": [
+            0.8235,
+            1.0
+          ],
+          "recall@5": [
+            0.6456,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 14.678,
+          "n": 51,
+          "p50": 11.757,
+          "p95": 21.537,
+          "p99": 64.933
+        },
+        "failure_rate": 0.0,
+        "id": "B2",
+        "label": "Dense BGE only",
+        "latency_ms": {
+          "mean": 21.411,
+          "n": 51,
+          "p50": 18.088,
+          "p95": 30.533,
+          "p99": 73.277
+        },
+        "metrics": {
+          "mrr@10": 0.7549,
+          "ndcg@10": 0.7857,
+          "precision@10": 0.0882,
+          "recall@1": 0.7059,
+          "recall@10": 0.8824,
+          "recall@20": 0.9412,
+          "recall@5": 0.8235
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 46.7,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b2_dense",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.3104,
+            0.67
+          ],
+          "ndcg@10": [
+            0.3843,
+            0.7213
+          ],
+          "precision@10": [
+            0.0588,
+            0.0941
+          ],
+          "recall@1": [
+            0.1176,
+            0.5882
+          ],
+          "recall@10": [
+            0.5882,
+            0.9412
+          ],
+          "recall@20": [
+            0.5882,
+            0.9412
+          ],
+          "recall@5": [
+            0.4706,
+            0.8824
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 18.961,
+          "n": 51,
+          "p50": 14.896,
+          "p95": 27.114,
+          "p99": 95.364
+        },
+        "failure_rate": 0.0,
+        "id": "B3",
+        "label": "CLIP image only",
+        "latency_ms": {
+          "mean": 44.152,
+          "n": 51,
+          "p50": 40.974,
+          "p95": 55.152,
+          "p99": 121.388
+        },
+        "metrics": {
+          "mrr@10": 0.4869,
+          "ndcg@10": 0.5548,
+          "precision@10": 0.0765,
+          "recall@1": 0.3529,
+          "recall@10": 0.7647,
+          "recall@20": 0.7647,
+          "recall@5": 0.7059
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 22.65,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b3_image",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.6882,
+            1.0
+          ],
+          "ndcg@10": [
+            0.7318,
+            1.0
+          ],
+          "precision@10": [
+            0.0824,
+            0.1
+          ],
+          "recall@1": [
+            0.6456,
+            1.0
+          ],
+          "recall@10": [
+            0.8235,
+            1.0
+          ],
+          "recall@20": [
+            0.8235,
+            1.0
+          ],
+          "recall@5": [
+            0.7059,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 18.096,
+          "n": 51,
+          "p50": 16.67,
+          "p95": 27.273,
+          "p99": 30.701
+        },
+        "failure_rate": 0.0,
+        "id": "B4",
+        "label": "Fixed dense+sparse uniform RRF",
+        "latency_ms": {
+          "mean": 22.479,
+          "n": 51,
+          "p50": 21.186,
+          "p95": 30.834,
+          "p99": 37.506
+        },
+        "metrics": {
+          "mrr@10": 0.8588,
+          "ndcg@10": 0.8776,
+          "precision@10": 0.0941,
+          "recall@1": 0.8235,
+          "recall@10": 0.9412,
+          "recall@20": 0.9412,
+          "recall@5": 0.8824
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 44.49,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b4_fixed_text_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.6468,
+            0.9216
+          ],
+          "ndcg@10": [
+            0.7321,
+            0.9412
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.4118,
+            0.8824
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            0.8235,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 28.932,
+          "n": 51,
+          "p50": 25.258,
+          "p95": 43.288,
+          "p99": 82.373
+        },
+        "failure_rate": 0.0,
+        "id": "B5",
+        "label": "Fixed multimodal uniform RRF",
+        "latency_ms": {
+          "mean": 45.972,
+          "n": 51,
+          "p50": 42.592,
+          "p95": 59.356,
+          "p99": 102.64
+        },
+        "metrics": {
+          "mrr@10": 0.7843,
+          "ndcg@10": 0.8382,
+          "precision@10": 0.1,
+          "recall@1": 0.6471,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.9412
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 21.75,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b5_fixed_multimodal_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.5413,
+            0.8725
+          ],
+          "ndcg@10": [
+            0.6517,
+            0.9033
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.3529,
+            0.8235
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            0.7059,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 25.741,
+          "n": 51,
+          "p50": 23.672,
+          "p95": 38.293,
+          "p99": 43.707
+        },
+        "failure_rate": 0.0,
+        "id": "P1",
+        "label": "Adaptive weighted RRF + exact union",
+        "latency_ms": {
+          "mean": 42.828,
+          "n": 51,
+          "p50": 40.738,
+          "p95": 55.196,
+          "p99": 63.768
+        },
+        "metrics": {
+          "mrr@10": 0.7094,
+          "ndcg@10": 0.7795,
+          "precision@10": 0.1,
+          "recall@1": 0.5882,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 0.8824
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 23.35,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p1_adaptive",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.5686,
+            0.8775
+          ],
+          "ndcg@10": [
+            0.6756,
+            0.9077
+          ],
+          "precision@10": [
+            0.1,
+            0.1
+          ],
+          "recall@1": [
+            0.3529,
+            0.8235
+          ],
+          "recall@10": [
+            1.0,
+            1.0
+          ],
+          "recall@20": [
+            1.0,
+            1.0
+          ],
+          "recall@5": [
+            1.0,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 25.675,
+          "n": 51,
+          "p50": 22.757,
+          "p95": 37.767,
+          "p99": 78.915
+        },
+        "failure_rate": 0.0,
+        "id": "P2",
+        "label": "Adaptive + exact union + verification ranking",
+        "latency_ms": {
+          "mean": 43.813,
+          "n": 51,
+          "p50": 39.848,
+          "p95": 56.704,
+          "p99": 114.533
+        },
+        "metrics": {
+          "mrr@10": 0.7304,
+          "ndcg@10": 0.7973,
+          "precision@10": 0.1,
+          "recall@1": 0.5882,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@5": 1.0
+        },
+        "n_eligible": 17,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 22.82,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p2_adaptive_verified",
+        "subset": "supported"
+      }
+    ],
+    "text": [
+      {
+        "ci": {
+          "mrr@10": [
+            0.8,
+            0.9833
+          ],
+          "ndcg@10": [
+            0.8157,
+            0.9877
+          ],
+          "precision@10": [
+            0.0848,
+            0.1
+          ],
+          "recall@1": [
+            0.7586,
+            0.9706
+          ],
+          "recall@10": [
+            0.8485,
+            1.0
+          ],
+          "recall@20": [
+            0.8485,
+            1.0
+          ],
+          "recall@5": [
+            0.8,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 10.89,
+          "n": 96,
+          "p50": 10.432,
+          "p95": 14.08,
+          "p99": 16.833
+        },
+        "failure_rate": 0.0,
+        "id": "B1",
+        "label": "Sparse BM25 only",
+        "latency_ms": {
+          "mean": 11.709,
+          "n": 96,
+          "p50": 11.326,
+          "p95": 15.746,
+          "p99": 17.623
+        },
+        "metrics": {
+          "mrr@10": 0.8951,
+          "ndcg@10": 0.9051,
+          "precision@10": 0.0938,
+          "recall@1": 0.875,
+          "recall@10": 0.9375,
+          "recall@20": 0.9375,
+          "recall@5": 0.9062
+        },
+        "n_eligible": 32,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 85.4,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b1_sparse",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.6589,
+            0.9081
+          ],
+          "ndcg@10": [
+            0.7134,
+            0.9274
+          ],
+          "precision@10": [
+            0.0839,
+            0.1
+          ],
+          "recall@1": [
+            0.5429,
+            0.875
+          ],
+          "recall@10": [
+            0.8387,
+            1.0
+          ],
+          "recall@20": [
+            0.9,
+            1.0
+          ],
+          "recall@5": [
+            0.7498,
+            0.9714
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 13.728,
+          "n": 96,
+          "p50": 12.058,
+          "p95": 19.467,
+          "p99": 26.348
+        },
+        "failure_rate": 0.0,
+        "id": "B2",
+        "label": "Dense BGE only",
+        "latency_ms": {
+          "mean": 20.486,
+          "n": 96,
+          "p50": 18.43,
+          "p95": 27.309,
+          "p99": 37.567
+        },
+        "metrics": {
+          "mrr@10": 0.7948,
+          "ndcg@10": 0.8293,
+          "precision@10": 0.0938,
+          "recall@1": 0.7188,
+          "recall@10": 0.9375,
+          "recall@20": 0.9688,
+          "recall@5": 0.875
+        },
+        "n_eligible": 32,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 48.81,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b2_dense",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.7634,
+            0.969
+          ],
+          "ndcg@10": [
+            0.7995,
+            0.9755
+          ],
+          "precision@10": [
+            0.09,
+            0.1
+          ],
+          "recall@1": [
+            0.7057,
+            0.9667
+          ],
+          "recall@10": [
+            0.9,
+            1.0
+          ],
+          "recall@20": [
+            0.9,
+            1.0
+          ],
+          "recall@5": [
+            0.8064,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 18.238,
+          "n": 96,
+          "p50": 17.623,
+          "p95": 23.621,
+          "p99": 28.523
+        },
+        "failure_rate": 0.0,
+        "id": "B4",
+        "label": "Fixed dense+sparse uniform RRF",
+        "latency_ms": {
+          "mean": 22.388,
+          "n": 96,
+          "p50": 21.588,
+          "p95": 27.359,
+          "p99": 37.5
+        },
+        "metrics": {
+          "mrr@10": 0.874,
+          "ndcg@10": 0.8957,
+          "precision@10": 0.0969,
+          "recall@1": 0.8438,
+          "recall@10": 0.9688,
+          "recall@20": 0.9688,
+          "recall@5": 0.9062
+        },
+        "n_eligible": 32,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 44.67,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b4_fixed_text_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.7634,
+            0.969
+          ],
+          "ndcg@10": [
+            0.7995,
+            0.9755
+          ],
+          "precision@10": [
+            0.09,
+            0.1
+          ],
+          "recall@1": [
+            0.7057,
+            0.9667
+          ],
+          "recall@10": [
+            0.9,
+            1.0
+          ],
+          "recall@20": [
+            0.9,
+            1.0
+          ],
+          "recall@5": [
+            0.8064,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 17.152,
+          "n": 96,
+          "p50": 16.567,
+          "p95": 22.756,
+          "p99": 27.332
+        },
+        "failure_rate": 0.0,
+        "id": "B5",
+        "label": "Fixed multimodal uniform RRF",
+        "latency_ms": {
+          "mean": 20.988,
+          "n": 96,
+          "p50": 20.136,
+          "p95": 25.916,
+          "p99": 30.847
+        },
+        "metrics": {
+          "mrr@10": 0.874,
+          "ndcg@10": 0.8957,
+          "precision@10": 0.0969,
+          "recall@1": 0.8438,
+          "recall@10": 0.9688,
+          "recall@20": 0.9688,
+          "recall@5": 0.9062
+        },
+        "n_eligible": 32,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 47.65,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "b5_fixed_multimodal_rrf",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.7312,
+            0.9556
+          ],
+          "ndcg@10": [
+            0.7643,
+            0.964
+          ],
+          "precision@10": [
+            0.0839,
+            0.1
+          ],
+          "recall@1": [
+            0.6562,
+            0.9394
+          ],
+          "recall@10": [
+            0.8387,
+            1.0
+          ],
+          "recall@20": [
+            0.9,
+            1.0
+          ],
+          "recall@5": [
+            0.8387,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 18.046,
+          "n": 96,
+          "p50": 16.302,
+          "p95": 23.965,
+          "p99": 35.924
+        },
+        "failure_rate": 0.0,
+        "id": "P1",
+        "label": "Adaptive weighted RRF + exact union",
+        "latency_ms": {
+          "mean": 21.939,
+          "n": 96,
+          "p50": 19.747,
+          "p95": 28.745,
+          "p99": 44.857
+        },
+        "metrics": {
+          "mrr@10": 0.8562,
+          "ndcg@10": 0.8761,
+          "precision@10": 0.0938,
+          "recall@1": 0.8125,
+          "recall@10": 0.9375,
+          "recall@20": 0.9688,
+          "recall@5": 0.9375
+        },
+        "n_eligible": 32,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 45.58,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p1_adaptive",
+        "subset": "supported"
+      },
+      {
+        "ci": {
+          "mrr@10": [
+            0.7257,
+            0.9546
+          ],
+          "ndcg@10": [
+            0.761,
+            0.962
+          ],
+          "precision@10": [
+            0.0839,
+            0.1
+          ],
+          "recall@1": [
+            0.6562,
+            0.9394
+          ],
+          "recall@10": [
+            0.8387,
+            1.0
+          ],
+          "recall@20": [
+            0.9,
+            1.0
+          ],
+          "recall@5": [
+            0.8,
+            1.0
+          ]
+        },
+        "db_latency_ms": {
+          "mean": 17.25,
+          "n": 96,
+          "p50": 16.046,
+          "p95": 22.006,
+          "p99": 29.176
+        },
+        "failure_rate": 0.0,
+        "id": "P2",
+        "label": "Adaptive + exact union + verification ranking",
+        "latency_ms": {
+          "mean": 20.832,
+          "n": 96,
+          "p50": 19.536,
+          "p95": 26.945,
+          "p99": 31.812
+        },
+        "metrics": {
+          "mrr@10": 0.8531,
+          "ndcg@10": 0.8731,
+          "precision@10": 0.0938,
+          "recall@1": 0.8125,
+          "recall@10": 0.9375,
+          "recall@20": 0.9688,
+          "recall@5": 0.9062
+        },
+        "n_eligible": 32,
+        "n_failed": 0,
+        "n_unsupported": 0,
+        "qps": 48.0,
+        "rankings_stable_across_repetitions": true,
+        "strategy": "p2_adaptive_verified",
+        "subset": "supported"
+      }
+    ]
+  },
+  "failures": 0,
+  "frozen_policy": {
+    "description_dense": [
+      60,
+      0.7
+    ],
+    "description_sparse": [
+      40,
+      0.3
+    ],
+    "exact_dense": [
+      20,
+      0.35
+    ],
+    "exact_sparse": [
+      30,
+      0.65
+    ],
+    "fixed_depth": 60,
+    "mixed_dense": [
+      40,
+      0.3
+    ],
+    "mixed_sparse": [
+      40,
+      0.25
+    ],
+    "mixed_vision": [
+      60,
+      0.45
+    ],
+    "photo_vision": [
+      80,
+      1.0
+    ],
+    "receipt_dense": [
+      40,
+      0.45
+    ],
+    "receipt_sparse": [
+      60,
+      0.55
+    ],
+    "widen_depth": 150
+  },
+  "headline": {
+    "B5_recall@10": 0.9375,
+    "P2_p95_ms": 46.534,
+    "P2_recall@10": 0.9375,
+    "queries": 96
+  },
+  "no_match": {
+    "P1": {
+      "any_criteria_matched_in_top10": 0.0,
+      "n": 11,
+      "share_results_insufficient_evidence": 0.1545,
+      "share_results_needs_verification": 0.8455
+    },
+    "P2": {
+      "any_criteria_matched_in_top10": 0.0,
+      "n": 11,
+      "share_results_insufficient_evidence": 0.0818,
+      "share_results_needs_verification": 0.9182
+    }
+  },
+  "paired_differences": [
+    {
+      "a": "P2",
+      "b": "B4",
+      "ci_high": 0.217,
+      "ci_low": 0.0947,
+      "groups": 24,
+      "mean_diff": 0.1562,
+      "metric": "recall@10"
+    },
+    {
+      "a": "P2",
+      "b": "B4",
+      "ci_high": 0.1708,
+      "ci_low": 0.0298,
+      "groups": 24,
+      "mean_diff": 0.0999,
+      "metric": "mrr@10"
+    },
+    {
+      "a": "P2",
+      "b": "B5",
+      "ci_high": 0.0283,
+      "ci_low": -0.033,
+      "groups": 24,
+      "mean_diff": 0.0,
+      "metric": "recall@10"
+    },
+    {
+      "a": "P2",
+      "b": "B5",
+      "ci_high": 0.0556,
+      "ci_low": -0.0235,
+      "groups": 24,
+      "mean_diff": 0.0165,
+      "metric": "mrr@10"
+    },
+    {
+      "a": "P1",
+      "b": "B5",
+      "ci_high": 0.0283,
+      "ci_low": -0.033,
+      "groups": 24,
+      "mean_diff": 0.0,
+      "metric": "recall@10"
+    },
+    {
+      "a": "P1",
+      "b": "B5",
+      "ci_high": 0.0537,
+      "ci_low": -0.0254,
+      "groups": 24,
+      "mean_diff": 0.0138,
+      "metric": "mrr@10"
+    },
+    {
+      "a": "P2",
+      "b": "P1",
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "groups": 24,
+      "mean_diff": 0.0,
+      "metric": "recall@10"
+    },
+    {
+      "a": "P2",
+      "b": "P1",
+      "ci_high": 0.0075,
+      "ci_low": -0.0014,
+      "groups": 24,
+      "mean_diff": 0.0027,
+      "metric": "mrr@10"
+    }
+  ],
+  "run_type": "retrieval",
+  "same_image": [
+    {
+      "id": "B3",
+      "n": 23,
+      "note": "Query image is the indexed image itself; reported separately and not used for main claims",
+      "recall@1": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "id": "P2",
+      "n": 23,
+      "note": "Query image is the indexed image itself; reported separately and not used for main claims",
+      "recall@1": 1.0,
+      "recall@10": 1.0
+    }
+  ],
+  "sample_counts": {
+    "by_class": {
+      "exact_model": 14,
+      "misspelling": 9,
+      "partial_model": 12,
+      "photo_only": 18,
+      "photo_text": 17,
+      "upc": 3,
+      "vague_description": 23
+    },
+    "by_modality": {
+      "identifier": 17,
+      "identifier+text": 12,
+      "image": 18,
+      "image+text": 17,
+      "text": 32
+    },
+    "eligibility_cases": 106,
+    "no_match_queries": 11,
+    "queries_total": 96,
+    "recall_groups": 24,
+    "repetitions": 3,
+    "same_image_queries": 23
+  },
+  "schema_version": 1,
+  "split": "test",
+  "strategies": [
+    {
+      "ci": {
+        "mrr@10": [
+          0.1279,
+          0.2245
+        ],
+        "ndcg@10": [
+          0.1279,
+          0.2245
+        ],
+        "precision@10": [
+          0.0136,
+          0.0262
+        ],
+        "recall@1": [
+          0.119,
+          0.21
+        ],
+        "recall@10": [
+          0.1279,
+          0.2245
+        ],
+        "recall@20": [
+          0.1279,
+          0.2245
+        ],
+        "recall@5": [
+          0.1279,
+          0.2245
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 4.622,
+        "n": 51,
+        "p50": 4.28,
+        "p95": 6.045,
+        "p99": 8.56
+      },
+      "failure_rate": 0.0,
+      "id": "B0",
+      "label": "Exact identifier lookup",
+      "latency_ms": {
+        "mean": 4.744,
+        "n": 51,
+        "p50": 4.396,
+        "p95": 6.219,
+        "p99": 8.748
+      },
+      "metrics": {
+        "mrr@10": 0.1771,
+        "ndcg@10": 0.1771,
+        "precision@10": 0.0198,
+        "recall@1": 0.1667,
+        "recall@10": 0.1771,
+        "recall@20": 0.1771,
+        "recall@5": 0.1771
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 79,
+      "qps": 210.79,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b0_exact",
+      "subset": "all_queries"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          1.0,
+          1.0
+        ],
+        "ndcg@10": [
+          1.0,
+          1.0
+        ],
+        "precision@10": [
+          0.1,
+          0.1294
+        ],
+        "recall@1": [
+          0.8529,
+          1.0
+        ],
+        "recall@10": [
+          1.0,
+          1.0
+        ],
+        "recall@20": [
+          1.0,
+          1.0
+        ],
+        "recall@5": [
+          1.0,
+          1.0
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 4.622,
+        "n": 51,
+        "p50": 4.28,
+        "p95": 6.045,
+        "p99": 8.56
+      },
+      "failure_rate": 0.0,
+      "id": "B0",
+      "label": "Exact identifier lookup",
+      "latency_ms": {
+        "mean": 4.744,
+        "n": 51,
+        "p50": 4.396,
+        "p95": 6.219,
+        "p99": 8.748
+      },
+      "metrics": {
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "precision@10": 0.1118,
+        "recall@1": 0.9412,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@5": 1.0
+      },
+      "n_eligible": 17,
+      "n_failed": 0,
+      "n_unsupported": 79,
+      "qps": 210.79,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b0_exact",
+      "subset": "supported"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.6753,
+          0.8118
+        ],
+        "ndcg@10": [
+          0.6945,
+          0.8133
+        ],
+        "precision@10": [
+          0.0745,
+          0.087
+        ],
+        "recall@1": [
+          0.6337,
+          0.7908
+        ],
+        "recall@10": [
+          0.7374,
+          0.8283
+        ],
+        "recall@20": [
+          0.7374,
+          0.8283
+        ],
+        "recall@5": [
+          0.6913,
+          0.8222
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 11.101,
+        "n": 234,
+        "p50": 10.411,
+        "p95": 15.116,
+        "p99": 23.665
+      },
+      "failure_rate": 0.0,
+      "id": "B1",
+      "label": "Sparse BM25 only",
+      "latency_ms": {
+        "mean": 11.885,
+        "n": 234,
+        "p50": 11.242,
+        "p95": 16.324,
+        "p99": 24.715
+      },
+      "metrics": {
+        "mrr@10": 0.7478,
+        "ndcg@10": 0.7558,
+        "precision@10": 0.0802,
+        "recall@1": 0.7188,
+        "recall@10": 0.7812,
+        "recall@20": 0.7812,
+        "recall@5": 0.7604
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 18,
+      "qps": 84.14,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b1_sparse",
+      "subset": "all_queries"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.8554,
+          0.9759
+        ],
+        "ndcg@10": [
+          0.8748,
+          0.9775
+        ],
+        "precision@10": [
+          0.0933,
+          0.1047
+        ],
+        "recall@1": [
+          0.7961,
+          0.9589
+        ],
+        "recall@10": [
+          0.9186,
+          1.0
+        ],
+        "recall@20": [
+          0.9186,
+          1.0
+        ],
+        "recall@5": [
+          0.8696,
+          0.9878
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 11.101,
+        "n": 234,
+        "p50": 10.411,
+        "p95": 15.116,
+        "p99": 23.665
+      },
+      "failure_rate": 0.0,
+      "id": "B1",
+      "label": "Sparse BM25 only",
+      "latency_ms": {
+        "mean": 11.885,
+        "n": 234,
+        "p50": 11.242,
+        "p95": 16.324,
+        "p99": 24.715
+      },
+      "metrics": {
+        "mrr@10": 0.9203,
+        "ndcg@10": 0.9302,
+        "precision@10": 0.0987,
+        "recall@1": 0.8846,
+        "recall@10": 0.9615,
+        "recall@20": 0.9615,
+        "recall@5": 0.9359
+      },
+      "n_eligible": 78,
+      "n_failed": 0,
+      "n_unsupported": 18,
+      "qps": 84.14,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b1_sparse",
+      "subset": "supported"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.463,
+          0.6547
+        ],
+        "ndcg@10": [
+          0.4929,
+          0.6692
+        ],
+        "precision@10": [
+          0.057,
+          0.0734
+        ],
+        "recall@1": [
+          0.396,
+          0.622
+        ],
+        "recall@10": [
+          0.57,
+          0.734
+        ],
+        "recall@20": [
+          0.6061,
+          0.7445
+        ],
+        "recall@5": [
+          0.5208,
+          0.6939
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 14.377,
+        "n": 234,
+        "p50": 11.862,
+        "p95": 20.565,
+        "p99": 97.382
+      },
+      "failure_rate": 0.0,
+      "id": "B2",
+      "label": "Dense BGE only",
+      "latency_ms": {
+        "mean": 21.196,
+        "n": 234,
+        "p50": 18.398,
+        "p95": 29.107,
+        "p99": 103.807
+      },
+      "metrics": {
+        "mrr@10": 0.5666,
+        "ndcg@10": 0.5882,
+        "precision@10": 0.0656,
+        "recall@1": 0.5208,
+        "recall@10": 0.6562,
+        "recall@20": 0.6771,
+        "recall@5": 0.6146
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 18,
+      "qps": 47.18,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b2_dense",
+      "subset": "all_queries"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.5838,
+          0.7999
+        ],
+        "ndcg@10": [
+          0.6213,
+          0.8196
+        ],
+        "precision@10": [
+          0.0709,
+          0.09
+        ],
+        "recall@1": [
+          0.5,
+          0.7595
+        ],
+        "recall@10": [
+          0.7093,
+          0.9
+        ],
+        "recall@20": [
+          0.75,
+          0.9167
+        ],
+        "recall@5": [
+          0.6377,
+          0.8519
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 14.377,
+        "n": 234,
+        "p50": 11.862,
+        "p95": 20.565,
+        "p99": 97.382
+      },
+      "failure_rate": 0.0,
+      "id": "B2",
+      "label": "Dense BGE only",
+      "latency_ms": {
+        "mean": 21.196,
+        "n": 234,
+        "p50": 18.398,
+        "p95": 29.107,
+        "p99": 103.807
+      },
+      "metrics": {
+        "mrr@10": 0.6973,
+        "ndcg@10": 0.724,
+        "precision@10": 0.0808,
+        "recall@1": 0.641,
+        "recall@10": 0.8077,
+        "recall@20": 0.8333,
+        "recall@5": 0.7564
+      },
+      "n_eligible": 78,
+      "n_failed": 0,
+      "n_unsupported": 18,
+      "qps": 47.18,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b2_dense",
+      "subset": "supported"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.1083,
+          0.2734
+        ],
+        "ndcg@10": [
+          0.1272,
+          0.2976
+        ],
+        "precision@10": [
+          0.018,
+          0.0382
+        ],
+        "recall@1": [
+          0.0602,
+          0.2299
+        ],
+        "recall@10": [
+          0.1803,
+          0.3824
+        ],
+        "recall@20": [
+          0.1803,
+          0.3824
+        ],
+        "recall@5": [
+          0.1546,
+          0.3548
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 17.877,
+        "n": 105,
+        "p50": 14.87,
+        "p95": 26.818,
+        "p99": 68.021
+      },
+      "failure_rate": 0.0,
+      "id": "B3",
+      "label": "CLIP image only",
+      "latency_ms": {
+        "mean": 42.87,
+        "n": 105,
+        "p50": 40.588,
+        "p95": 52.962,
+        "p99": 89.611
+      },
+      "metrics": {
+        "mrr@10": 0.1829,
+        "ndcg@10": 0.2069,
+        "precision@10": 0.0281,
+        "recall@1": 0.1354,
+        "recall@10": 0.2812,
+        "recall@20": 0.2812,
+        "recall@5": 0.2604
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 61,
+      "qps": 23.33,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b3_image",
+      "subset": "all_queries"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.3145,
+          0.708
+        ],
+        "ndcg@10": [
+          0.3834,
+          0.7607
+        ],
+        "precision@10": [
+          0.0543,
+          0.0944
+        ],
+        "recall@1": [
+          0.1429,
+          0.6111
+        ],
+        "recall@10": [
+          0.5429,
+          0.9444
+        ],
+        "recall@20": [
+          0.5429,
+          0.9444
+        ],
+        "recall@5": [
+          0.4857,
+          0.9394
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 17.877,
+        "n": 105,
+        "p50": 14.87,
+        "p95": 26.818,
+        "p99": 68.021
+      },
+      "failure_rate": 0.0,
+      "id": "B3",
+      "label": "CLIP image only",
+      "latency_ms": {
+        "mean": 42.87,
+        "n": 105,
+        "p50": 40.588,
+        "p95": 52.962,
+        "p99": 89.611
+      },
+      "metrics": {
+        "mrr@10": 0.5016,
+        "ndcg@10": 0.5675,
+        "precision@10": 0.0771,
+        "recall@1": 0.3714,
+        "recall@10": 0.7714,
+        "recall@20": 0.7714,
+        "recall@5": 0.7143
+      },
+      "n_eligible": 35,
+      "n_failed": 0,
+      "n_unsupported": 61,
+      "qps": 23.33,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b3_image",
+      "subset": "supported"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.6267,
+          0.782
+        ],
+        "ndcg@10": [
+          0.6504,
+          0.7902
+        ],
+        "precision@10": [
+          0.0727,
+          0.0875
+        ],
+        "recall@1": [
+          0.5645,
+          0.7376
+        ],
+        "recall@10": [
+          0.72,
+          0.8372
+        ],
+        "recall@20": [
+          0.72,
+          0.8372
+        ],
+        "recall@5": [
+          0.6699,
+          0.8193
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 18.63,
+        "n": 234,
+        "p50": 16.992,
+        "p95": 24.237,
+        "p99": 39.782
+      },
+      "failure_rate": 0.0,
+      "id": "B4",
+      "label": "Fixed dense+sparse uniform RRF",
+      "latency_ms": {
+        "mean": 23.413,
+        "n": 234,
+        "p50": 21.315,
+        "p95": 29.943,
+        "p99": 93.116
+      },
+      "metrics": {
+        "mrr@10": 0.7073,
+        "ndcg@10": 0.7225,
+        "precision@10": 0.0802,
+        "recall@1": 0.6562,
+        "recall@10": 0.7812,
+        "recall@20": 0.7812,
+        "recall@5": 0.75
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 18,
+      "qps": 42.71,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b4_fixed_text_rrf",
+      "subset": "all_queries"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.7873,
+          0.938
+        ],
+        "ndcg@10": [
+          0.8199,
+          0.9482
+        ],
+        "precision@10": [
+          0.092,
+          0.1051
+        ],
+        "recall@1": [
+          0.7058,
+          0.8973
+        ],
+        "recall@10": [
+          0.9024,
+          1.0
+        ],
+        "recall@20": [
+          0.9024,
+          1.0
+        ],
+        "recall@5": [
+          0.847,
+          0.9878
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 18.63,
+        "n": 234,
+        "p50": 16.992,
+        "p95": 24.237,
+        "p99": 39.782
+      },
+      "failure_rate": 0.0,
+      "id": "B4",
+      "label": "Fixed dense+sparse uniform RRF",
+      "latency_ms": {
+        "mean": 23.413,
+        "n": 234,
+        "p50": 21.315,
+        "p95": 29.943,
+        "p99": 93.116
+      },
+      "metrics": {
+        "mrr@10": 0.8705,
+        "ndcg@10": 0.8892,
+        "precision@10": 0.0987,
+        "recall@1": 0.8077,
+        "recall@10": 0.9615,
+        "recall@20": 0.9615,
+        "recall@5": 0.9231
+      },
+      "n_eligible": 78,
+      "n_failed": 0,
+      "n_unsupported": 18,
+      "qps": 42.71,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b4_fixed_text_rrf",
+      "subset": "supported"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.7221,
+          0.8606
+        ],
+        "ndcg@10": [
+          0.7651,
+          0.8827
+        ],
+        "precision@10": [
+          0.0908,
+          0.1011
+        ],
+        "recall@1": [
+          0.6034,
+          0.7895
+        ],
+        "recall@10": [
+          0.8979,
+          0.9762
+        ],
+        "recall@20": [
+          0.8979,
+          0.9762
+        ],
+        "recall@5": [
+          0.8352,
+          0.9524
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 19.304,
+        "n": 288,
+        "p50": 16.684,
+        "p95": 30.914,
+        "p99": 57.189
+      },
+      "failure_rate": 0.0,
+      "id": "B5",
+      "label": "Fixed multimodal uniform RRF",
+      "latency_ms": {
+        "mean": 29.209,
+        "n": 288,
+        "p50": 22.883,
+        "p95": 48.692,
+        "p99": 82.003
+      },
+      "metrics": {
+        "mrr@10": 0.7907,
+        "ndcg@10": 0.8242,
+        "precision@10": 0.0958,
+        "recall@1": 0.6979,
+        "recall@10": 0.9375,
+        "recall@20": 0.9375,
+        "recall@5": 0.8958
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 0,
+      "qps": 34.24,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b5_fixed_multimodal_rrf",
+      "subset": "all_queries"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.7221,
+          0.8606
+        ],
+        "ndcg@10": [
+          0.7651,
+          0.8827
+        ],
+        "precision@10": [
+          0.0908,
+          0.1011
+        ],
+        "recall@1": [
+          0.6034,
+          0.7895
+        ],
+        "recall@10": [
+          0.8979,
+          0.9762
+        ],
+        "recall@20": [
+          0.8979,
+          0.9762
+        ],
+        "recall@5": [
+          0.8352,
+          0.9524
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 19.304,
+        "n": 288,
+        "p50": 16.684,
+        "p95": 30.914,
+        "p99": 57.189
+      },
+      "failure_rate": 0.0,
+      "id": "B5",
+      "label": "Fixed multimodal uniform RRF",
+      "latency_ms": {
+        "mean": 29.209,
+        "n": 288,
+        "p50": 22.883,
+        "p95": 48.692,
+        "p99": 82.003
+      },
+      "metrics": {
+        "mrr@10": 0.7907,
+        "ndcg@10": 0.8242,
+        "precision@10": 0.0958,
+        "recall@1": 0.6979,
+        "recall@10": 0.9375,
+        "recall@20": 0.9375,
+        "recall@5": 0.8958
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 0,
+      "qps": 34.24,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "b5_fixed_multimodal_rrf",
+      "subset": "supported"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.7252,
+          0.8827
+        ],
+        "ndcg@10": [
+          0.7665,
+          0.9055
+        ],
+        "precision@10": [
+          0.0904,
+          0.1012
+        ],
+        "recall@1": [
+          0.6205,
+          0.8301
+        ],
+        "recall@10": [
+          0.8947,
+          0.9787
+        ],
+        "recall@20": [
+          0.9082,
+          0.9808
+        ],
+        "recall@5": [
+          0.8416,
+          0.9646
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 19.325,
+        "n": 288,
+        "p50": 16.832,
+        "p95": 30.071,
+        "p99": 50.874
+      },
+      "failure_rate": 0.0,
+      "id": "P1",
+      "label": "Adaptive weighted RRF + exact union",
+      "latency_ms": {
+        "mean": 28.737,
+        "n": 288,
+        "p50": 22.315,
+        "p95": 49.005,
+        "p99": 73.791
+      },
+      "metrics": {
+        "mrr@10": 0.8046,
+        "ndcg@10": 0.837,
+        "precision@10": 0.0958,
+        "recall@1": 0.7292,
+        "recall@10": 0.9375,
+        "recall@20": 0.9479,
+        "recall@5": 0.9062
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 0,
+      "qps": 34.8,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "p1_adaptive",
+      "subset": "all_queries"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.7252,
+          0.8827
+        ],
+        "ndcg@10": [
+          0.7665,
+          0.9055
+        ],
+        "precision@10": [
+          0.0904,
+          0.1012
+        ],
+        "recall@1": [
+          0.6205,
+          0.8301
+        ],
+        "recall@10": [
+          0.8947,
+          0.9787
+        ],
+        "recall@20": [
+          0.9082,
+          0.9808
+        ],
+        "recall@5": [
+          0.8416,
+          0.9646
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 19.325,
+        "n": 288,
+        "p50": 16.832,
+        "p95": 30.071,
+        "p99": 50.874
+      },
+      "failure_rate": 0.0,
+      "id": "P1",
+      "label": "Adaptive weighted RRF + exact union",
+      "latency_ms": {
+        "mean": 28.737,
+        "n": 288,
+        "p50": 22.315,
+        "p95": 49.005,
+        "p99": 73.791
+      },
+      "metrics": {
+        "mrr@10": 0.8046,
+        "ndcg@10": 0.837,
+        "precision@10": 0.0958,
+        "recall@1": 0.7292,
+        "recall@10": 0.9375,
+        "recall@20": 0.9479,
+        "recall@5": 0.9062
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 0,
+      "qps": 34.8,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "p1_adaptive",
+      "subset": "supported"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.7295,
+          0.8829
+        ],
+        "ndcg@10": [
+          0.77,
+          0.9046
+        ],
+        "precision@10": [
+          0.0904,
+          0.1012
+        ],
+        "recall@1": [
+          0.6205,
+          0.8301
+        ],
+        "recall@10": [
+          0.8947,
+          0.9787
+        ],
+        "recall@20": [
+          0.9082,
+          0.9808
+        ],
+        "recall@5": [
+          0.8645,
+          0.9615
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 18.915,
+        "n": 288,
+        "p50": 16.54,
+        "p95": 27.533,
+        "p99": 68.17
+      },
+      "failure_rate": 0.0,
+      "id": "P2",
+      "label": "Adaptive + exact union + verification ranking",
+      "latency_ms": {
+        "mean": 28.303,
+        "n": 288,
+        "p50": 21.717,
+        "p95": 46.534,
+        "p99": 102.419
+      },
+      "metrics": {
+        "mrr@10": 0.8072,
+        "ndcg@10": 0.8391,
+        "precision@10": 0.0958,
+        "recall@1": 0.7292,
+        "recall@10": 0.9375,
+        "recall@20": 0.9479,
+        "recall@5": 0.9167
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 0,
+      "qps": 35.33,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "p2_adaptive_verified",
+      "subset": "all_queries"
+    },
+    {
+      "ci": {
+        "mrr@10": [
+          0.7295,
+          0.8829
+        ],
+        "ndcg@10": [
+          0.77,
+          0.9046
+        ],
+        "precision@10": [
+          0.0904,
+          0.1012
+        ],
+        "recall@1": [
+          0.6205,
+          0.8301
+        ],
+        "recall@10": [
+          0.8947,
+          0.9787
+        ],
+        "recall@20": [
+          0.9082,
+          0.9808
+        ],
+        "recall@5": [
+          0.8645,
+          0.9615
+        ]
+      },
+      "db_latency_ms": {
+        "mean": 18.915,
+        "n": 288,
+        "p50": 16.54,
+        "p95": 27.533,
+        "p99": 68.17
+      },
+      "failure_rate": 0.0,
+      "id": "P2",
+      "label": "Adaptive + exact union + verification ranking",
+      "latency_ms": {
+        "mean": 28.303,
+        "n": 288,
+        "p50": 21.717,
+        "p95": 46.534,
+        "p99": 102.419
+      },
+      "metrics": {
+        "mrr@10": 0.8072,
+        "ndcg@10": 0.8391,
+        "precision@10": 0.0958,
+        "recall@1": 0.7292,
+        "recall@10": 0.9375,
+        "recall@20": 0.9479,
+        "recall@5": 0.9167
+      },
+      "n_eligible": 96,
+      "n_failed": 0,
+      "n_unsupported": 0,
+      "qps": 35.33,
+      "rankings_stable_across_repetitions": true,
+      "strategy": "p2_adaptive_verified",
+      "subset": "supported"
+    }
+  ],
+  "throughput": [
+    {
+      "concurrency": 1,
+      "failures": 0,
+      "latency_ms": {
+        "mean": 29.17,
+        "n": 96,
+        "p50": 22.04,
+        "p95": 44.478,
+        "p99": 58.378
+      },
+      "qps": 34.26,
+      "queries": 96,
+      "wall_s": 2.802
+    },
+    {
+      "concurrency": 4,
+      "failures": 0,
+      "latency_ms": {
+        "mean": 76.623,
+        "n": 96,
+        "p50": 68.52,
+        "p95": 115.873,
+        "p99": 170.28
+      },
+      "qps": 51.21,
+      "queries": 96,
+      "wall_s": 1.875
+    }
+  ],
+  "validation_sweep": [
+    {
+      "dense_weight": 0.5,
+      "n": 41,
+      "sparse_weight": 0.5,
+      "validation_recall@10": 1.0
+    },
+    {
+      "dense_weight": 0.6,
+      "n": 41,
+      "sparse_weight": 0.4,
+      "validation_recall@10": 1.0
+    },
+    {
+      "dense_weight": 0.7,
+      "n": 41,
+      "sparse_weight": 0.3,
+      "validation_recall@10": 1.0
+    },
+    {
+      "dense_weight": 0.8,
+      "n": 41,
+      "sparse_weight": 0.2,
+      "validation_recall@10": 1.0
+    }
+  ],
+  "verification": {
+    "cases": 106,
+    "naive_identifier_rule": {
+      "confusion": {
+        "CRITERIA_MATCHED": {
+          "CRITERIA_MATCHED": 14,
+          "NEEDS_VERIFICATION": 3
+        },
+        "NEEDS_VERIFICATION": {
+          "CRITERIA_MATCHED": 13,
+          "NEEDS_VERIFICATION": 47
+        }
+      },
+      "decisive_outputs": 27,
+      "f1": 0.6363636363636364,
+      "false_decisive": 13,
+      "false_decisive_rate": 0.4815,
+      "fn": 3,
+      "fp": 13,
+      "n": 77,
+      "precision": 0.5185185185185185,
+      "recall": 0.8235294117647058,
+      "tp": 14
+    },
+    "p2": {
+      "abstention_rate": 0.7792,
+      "confusion": {
+        "CRITERIA_MATCHED": {
+          "CRITERIA_MATCHED": 17,
+          "NEEDS_VERIFICATION": 0
+        },
+        "NEEDS_VERIFICATION": {
+          "CRITERIA_MATCHED": 0,
+          "NEEDS_VERIFICATION": 60
+        }
+      },
+      "decisive_outputs": 17,
+      "f1": 1.0,
+      "false_decisive": 0,
+      "false_decisive_rate": 0.0,
+      "fn": 0,
+      "fp": 0,
+      "n": 77,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 17
+    },
+    "retrieved": 77
+  }
+}

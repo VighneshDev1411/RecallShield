@@ -1,0 +1,20 @@
+{
+  "concurrency_levels": [
+    1,
+    4
+  ],
+  "dataset": "benchmark_v1",
+  "label": "full",
+  "protocol": "retrieval-v1",
+  "repetitions": 3,
+  "seed": 42,
+  "smoke": false,
+  "split": "test",
+  "validation_dense_weights": [
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "warmup_queries": 20
+}

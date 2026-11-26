@@ -1,0 +1,53 @@
+{
+  "budgets": [
+    10,
+    25,
+    50,
+    100,
+    200
+  ],
+  "code": {
+    "dirty": true,
+    "git_commit": "90c5b333948db0cfd192348e58fade01f460e277",
+    "source_hash": "376506882db637c3877058036efd4a5a9d92e6463da5200ec7fd82dfa78e6c99"
+  },
+  "completed_at": "2026-11-26T02:21:25.608427+00:00",
+  "corpus_fingerprint": "37ad06843e9c309f1ce6f5c4670babae6e9527e3825749d2a16ed4112e674ebc",
+  "created_at": "2026-11-26T02:20:48.209325+00:00",
+  "dataset_hash": "b15ea55e8711e243263cfbe7fe6d0018979b7c0b5ad44905251a92bb45a2cf65",
+  "hardware": {
+    "cpu": "Apple M4",
+    "cpu_count": 10,
+    "in_container": false,
+    "machine": "arm64",
+    "memory_gb": 17.2,
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "python": "3.12.12",
+    "summary": "Apple M4, 10 logical CPUs, 17.2 GB"
+  },
+  "inventory_sizes": [
+    1000,
+    10000
+  ],
+  "label": "full",
+  "libraries": {
+    "fastapi": "0.165.0",
+    "fastembed": "0.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "qdrant-client": "1.20.0",
+    "scikit-learn": "1.9.1",
+    "sentence-transformers": "6.3.0",
+    "sqlalchemy": "2.1.9",
+    "torch": "2.15.0",
+    "transformers": "5.24.1"
+  },
+  "protocol": "reverse-v1",
+  "run_id": "20261126T022048Z-reverse-full-c022b1",
+  "run_type": "reverse",
+  "schema_version": 1,
+  "seed": 42,
+  "smoke": false,
+  "source_snapshot_hash": "aa18abb2b5914e90a83614a8bb212bb90432df34abe10a0e808193dfa0cab89c",
+  "status": "completed"
+}

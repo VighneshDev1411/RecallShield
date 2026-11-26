@@ -1,0 +1,1 @@
+{"build_s": 900.72, "collection": "bench_ann_c9cfb2_real_only", "disk_kb": 8008, "ef_construct": 100, "hnsw_ready": false, "indexed_vectors": 0, "m": 16, "optimizer_status": "ok", "points": 1871, "qdrant_resident_delta_mb": -106.9, "qdrant_resident_mb_after": 329.8, "quantization": "none", "segments": 5, "status": "green", "tag": "real_only", "upload_s": 0.26}

@@ -1,0 +1,68 @@
+{
+  "run_id": "20261126T024606Z-full",
+  "profile": "full",
+  "finished_at": "2026-11-26T02:53:51.024591+00:00",
+  "notebooks": [
+    {
+      "notebook": "01_exploratory_data_analysis.ipynb",
+      "status": "succeeded",
+      "duration_s": 3.1,
+      "error": null
+    },
+    {
+      "notebook": "02_embedding_model_comparison.ipynb",
+      "status": "succeeded",
+      "duration_s": 60.6,
+      "error": null
+    },
+    {
+      "notebook": "03_similarity_metrics_comparison.ipynb",
+      "status": "succeeded",
+      "duration_s": 35.5,
+      "error": null
+    },
+    {
+      "notebook": "04_dense_vs_sparse_retrieval.ipynb",
+      "status": "succeeded",
+      "duration_s": 20.0,
+      "error": null
+    },
+    {
+      "notebook": "05_multimodal_retrieval.ipynb",
+      "status": "succeeded",
+      "duration_s": 16.2,
+      "error": null
+    },
+    {
+      "notebook": "06_hnsw_parameter_optimization.ipynb",
+      "status": "succeeded",
+      "duration_s": 143.7,
+      "error": null
+    },
+    {
+      "notebook": "07_quantization_experiments.ipynb",
+      "status": "succeeded",
+      "duration_s": 178.7,
+      "error": null
+    },
+    {
+      "notebook": "08_adaptive_retrieval_evaluation.ipynb",
+      "status": "succeeded",
+      "duration_s": 3.2,
+      "error": null
+    },
+    {
+      "notebook": "09_reverse_search_evaluation.ipynb",
+      "status": "succeeded",
+      "duration_s": 2.3,
+      "error": null
+    },
+    {
+      "notebook": "10_final_benchmark_analysis.ipynb",
+      "status": "succeeded",
+      "duration_s": 1.5,
+      "error": null
+    }
+  ],
+  "all_succeeded": true
+}

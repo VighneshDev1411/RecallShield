@@ -1,0 +1,48 @@
+{
+  "code": {
+    "dirty": null,
+    "git_commit": null,
+    "source_hash": "1ef3326bb8f467fd424c99904d2566f78abe9868e59726033ec82255d715cd36"
+  },
+  "completed_at": "2026-11-24T20:54:00.849861+00:00",
+  "corpus_fingerprint": "d923f452228544c197fbd22ffa3d85fb0afc195cc24794dbe7c37c6bdbcc4c7c",
+  "created_at": "2026-11-24T20:36:47.330275+00:00",
+  "dataset_hash": "b15ea55e8711e243263cfbe7fe6d0018979b7c0b5ad44905251a92bb45a2cf65",
+  "hardware": {
+    "cpu": "Apple M4",
+    "cpu_count": 10,
+    "in_container": false,
+    "machine": "arm64",
+    "memory_gb": 17.2,
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "python": "3.12.12",
+    "summary": "Apple M4, 10 logical CPUs, 17.2 GB"
+  },
+  "index_settings": {
+    "ef_construct": 100,
+    "hnsw_ef": 64,
+    "m": 16
+  },
+  "label": "full",
+  "libraries": {
+    "fastapi": "0.165.0",
+    "fastembed": "0.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "qdrant-client": "1.20.0",
+    "scikit-learn": "1.9.1",
+    "sentence-transformers": "6.3.0",
+    "sqlalchemy": "2.1.9",
+    "torch": "2.15.0",
+    "transformers": "5.24.1"
+  },
+  "protocol": "ann-v1",
+  "qdrant_url_kind": "local-docker",
+  "run_id": "20261124T203647Z-ann-full-faf11d",
+  "run_type": "ann",
+  "schema_version": 1,
+  "seed": 42,
+  "smoke": false,
+  "source_snapshot_hash": "aa18abb2b5914e90a83614a8bb212bb90432df34abe10a0e808193dfa0cab89c",
+  "status": "completed"
+}

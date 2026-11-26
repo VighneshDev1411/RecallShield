@@ -1,0 +1,101 @@
+{
+  "runs": {
+    "retrieval": "20261124T205442Z-retrieval-full-d27ca3",
+    "ann": "20261124T203647Z-ann-full-faf11d",
+    "reverse": "20261126T022048Z-reverse-full-c022b1"
+  },
+  "missing": [],
+  "claims": [
+    {
+      "claim": "P2 - B4 recall@10",
+      "estimate": 0.1562,
+      "ci": "[0.095, 0.217]",
+      "supported": true,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "P2 - B4 mrr@10",
+      "estimate": 0.0999,
+      "ci": "[0.030, 0.171]",
+      "supported": true,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "P2 - B5 recall@10",
+      "estimate": 0.0,
+      "ci": "[-0.033, 0.028]",
+      "supported": false,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "P2 - B5 mrr@10",
+      "estimate": 0.0165,
+      "ci": "[-0.024, 0.056]",
+      "supported": false,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "P1 - B5 recall@10",
+      "estimate": 0.0,
+      "ci": "[-0.033, 0.028]",
+      "supported": false,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "P1 - B5 mrr@10",
+      "estimate": 0.0138,
+      "ci": "[-0.025, 0.054]",
+      "supported": false,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "P2 - P1 recall@10",
+      "estimate": 0.0,
+      "ci": "[0.000, 0.000]",
+      "supported": false,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "P2 - P1 mrr@10",
+      "estimate": 0.0027,
+      "ci": "[-0.001, 0.007]",
+      "supported": false,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "False decisive rate: P2 vs naive identifier rule",
+      "estimate": "0.0 vs 0.4815",
+      "ci": "n/a (counts)",
+      "supported": true,
+      "run_id": "20261124T205442Z-retrieval-full-d27ca3"
+    },
+    {
+      "claim": "HNSW m=16 ef=64 ANN recall@10 (fidelity)",
+      "estimate": 0.982,
+      "ci": "n/a",
+      "supported": null,
+      "run_id": "20261124T203647Z-ann-full-faf11d"
+    },
+    {
+      "claim": "INT8 fastest setting fidelity",
+      "estimate": 0.9263,
+      "ci": "n/a",
+      "supported": null,
+      "run_id": "20261124T203647Z-ann-full-faf11d"
+    },
+    {
+      "claim": "Reverse coverage at budget 200 (1000 items)",
+      "estimate": 1.0,
+      "ci": "n/a",
+      "supported": null,
+      "run_id": "20261126T022048Z-reverse-full-c022b1"
+    },
+    {
+      "claim": "Reverse coverage at budget 200 (10000 items)",
+      "estimate": 1.0,
+      "ci": "n/a",
+      "supported": null,
+      "run_id": "20261126T022048Z-reverse-full-c022b1"
+    }
+  ]
+}

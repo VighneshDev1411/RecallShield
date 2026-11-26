@@ -247,7 +247,7 @@ async def channel_candidates(
     )
     hits = {"dense": [ChannelHit(str(p.id), float(p.score)) for p in dense_hits.points]}
     calls = 1
-    saturated = len(dense_hits.points) >= budget
+    filled = len(dense_hits.points) >= budget
     if sparse is not None and not sparse.is_empty:
         sparse_hits = await client.query_points(
             collection,
@@ -258,8 +258,8 @@ async def channel_candidates(
         )
         hits["sparse"] = [ChannelHit(str(p.id), float(p.score)) for p in sparse_hits.points]
         calls += 1
-        saturated = saturated or len(sparse_hits.points) >= budget
-    return hits, calls, saturated
+        filled = filled or len(sparse_hits.points) >= budget
+    return hits, calls, filled
 
 
 def evaluate_candidates(
@@ -361,7 +361,7 @@ async def run(config: dict[str, Any], label: str, smoke: bool) -> str:
                 for budget in budgets:
                     coverage_values, latency_values, fidelity_values = [], [], []
                     alert_tp = alert_fp = affected_total = affected_exact_total = calls_total = 0
-                    saturated_count = 0
+                    saturated_count = budget_filled_count = 0
                     for target in targets:
                         pid = str(target.product.id)
                         affected = {
@@ -372,7 +372,7 @@ async def run(config: dict[str, Any], label: str, smoke: bool) -> str:
                         affected_exact = {i for i in affected if by_id[i].role == "affected_exact_model"}
                         started = time.perf_counter()
                         vectors = product_vectors[pid]
-                        hits, calls, saturated = await channel_candidates(
+                        hits, calls, budget_filled = await channel_candidates(
                             client, name, vectors["dense"], vectors["sparse"], budget, exact=mode == "audit"
                         )
                         union = exact_union(target, items)
@@ -390,7 +390,9 @@ async def run(config: dict[str, Any], label: str, smoke: bool) -> str:
                                 fidelity_values.append(len(candidates & reference) / len(reference))
                         latency_values.append(elapsed)
                         calls_total += calls
+                        saturated = len(affected) > budget
                         saturated_count += int(saturated)
+                        budget_filled_count += int(budget_filled)
                         if affected:
                             coverage_values.append(len(candidates & affected) / len(affected))
                         alert_tp += len(outcome["alerts"] & affected)
@@ -409,6 +411,7 @@ async def run(config: dict[str, Any], label: str, smoke: bool) -> str:
                                     "candidates": len(candidates),
                                     "alerts": len(outcome["alerts"]),
                                     "saturated": saturated,
+                                    "budget_filled": budget_filled,
                                 }
                             )
                     lat = latency_summary(latency_values)
@@ -433,6 +436,7 @@ async def run(config: dict[str, Any], label: str, smoke: bool) -> str:
                             else None,
                             "false_alerts": alert_fp,
                             "saturated_notices": saturated_count,
+                            "budget_filled_notices": budget_filled_count,
                             "qdrant_calls": calls_total,
                             "p50_ms": lat.p50 if lat else None,
                             "p95_ms": lat.p95 if lat else None,
@@ -492,6 +496,8 @@ async def run(config: dict[str, Any], label: str, smoke: bool) -> str:
                 "No-model affected items cannot alert under the uncalibrated policy; see alert_recall_all_affected.",
                 "Audit mode is exact vector search at the same budget plus the identifier union.",
                 "The first withheld notice receives many affected copies to test candidate saturation.",
+                "saturated_notices counts notices whose opted-in affected items exceed the per-channel budget.",
+                "budget_filled_notices counts notices where a channel returned a full budget of candidates.",
             ],
             "headline": {"max_budget": budgets[-1], "rows": len(rows_out)},
         }

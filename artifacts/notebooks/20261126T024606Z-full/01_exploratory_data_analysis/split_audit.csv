@@ -1,0 +1,4 @@
+split,confusing_variant,exact_model,misspelling,no_match,partial_model,photo_only,photo_text,same_image,upc,vague_description
+test,0,14,9,11,12,18,17,23,3,23
+train,1,50,44,21,42,75,70,85,6,81
+validation,2,18,12,26,14,24,22,31,1,29

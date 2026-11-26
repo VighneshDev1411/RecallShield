@@ -1,0 +1,23 @@
+{
+  "budgets": [
+    10,
+    25,
+    50,
+    100,
+    200
+  ],
+  "dataset": "benchmark_v1",
+  "forward_sample": 100,
+  "inventory_sizes": [
+    1000,
+    10000
+  ],
+  "label": "full",
+  "max_affected_per_notice": 4,
+  "opt_out_rate": 0.05,
+  "protocol": "reverse-v1",
+  "saturation_affected": 150,
+  "seed": 42,
+  "smoke": false,
+  "withheld_notices": 30
+}

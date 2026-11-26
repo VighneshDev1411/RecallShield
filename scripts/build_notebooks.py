@@ -1,3 +1,4 @@
+import hashlib
 import sys
 from pathlib import Path
 
@@ -50,7 +51,11 @@ pd.set_option("display.max_colwidth", 80)"""
 
 def notebook(name: str, title: str, cells: list[tuple[str, str]]) -> nbformat.NotebookNode:
     nb = nbformat.v4.new_notebook()
-    nb.metadata["kernelspec"] = {"display_name": "RecallShield (Python 3.12)", "language": "python", "name": "python3"}
+    nb.metadata["kernelspec"] = {
+        "display_name": "RecallShield (Python 3.12)",
+        "language": "python",
+        "name": "recallshield",
+    }
     nb.metadata["language_info"] = {"name": "python", "version": "3.12"}
     nb.cells.append(nbformat.v4.new_markdown_cell(f"# {title}"))
     nb.cells.append(nbformat.v4.new_markdown_cell(SETUP_MD))
@@ -61,6 +66,8 @@ def notebook(name: str, title: str, cells: list[tuple[str, str]]) -> nbformat.No
             nb.cells.append(nbformat.v4.new_markdown_cell(source.strip()))
         else:
             nb.cells.append(nbformat.v4.new_code_cell(source.strip()))
+    for index, cell in enumerate(nb.cells):
+        cell["id"] = hashlib.sha256(f"{name}:{index}".encode()).hexdigest()[:8]
     return nb
 
 
@@ -79,7 +86,7 @@ Load the frozen snapshot through the production snapshot loader (checksums verif
     ),
     (
         "code",
-        """from sqlalchemy import func, select
+        """from sqlalchemy import func, literal_column, select
 
 from app.config import get_settings
 from app.db.models import Recall, RecallIdentifier, RecallImage, RecallProduct
@@ -142,6 +149,7 @@ summary""",
     (
         "code",
         """async def sql_counts():
+    error_code = func.split_part(RecallImage.fetch_error, literal_column("':'"), literal_column("1"))
     database = Database(settings)
     async with database.session() as session:
         counts = {
@@ -149,7 +157,7 @@ summary""",
             "active_products": (await session.execute(select(func.count()).where(RecallProduct.active.is_(True)))).scalar_one(),
             "identifiers_by_provenance": dict((await session.execute(select(RecallIdentifier.provenance, func.count()).group_by(RecallIdentifier.provenance))).all()),
             "images_by_fetch_status": dict((await session.execute(select(RecallImage.fetch_status, func.count()).group_by(RecallImage.fetch_status))).all()),
-            "fetch_errors": dict((await session.execute(select(func.split_part(RecallImage.fetch_error, ":", 1), func.count()).where(RecallImage.fetch_status == "failed").group_by(func.split_part(RecallImage.fetch_error, ":", 1)))).all()),
+            "fetch_errors": dict((await session.execute(select(error_code, func.count()).where(RecallImage.fetch_status == "failed").group_by(error_code))).all()),
         }
     await database.dispose()
     return counts
@@ -529,7 +537,7 @@ by_class = pd.DataFrame(by_class).pivot(index="query_class", columns="method", v
 nbs.save_table(ctx, by_class.reset_index(), "recall_by_class")
 fig, ax = plt.subplots(figsize=(7, 3.5))
 data = [[o.latency_ms for o in outcomes[m] if not o.unsupported and not o.failed] for m, _, _ in methods]
-ax.boxplot(data, labels=[m for m, _, _ in methods], showfliers=False)
+ax.boxplot(data, tick_labels=[m for m, _, _ in methods], showfliers=False)
 ax.set_ylabel("End-to-end latency (ms, in-process)")
 ax.set_title("Latency distribution by baseline")
 nbs.stamp(ax, ctx.notebook_run_id, sum(len(d) for d in data), "includes encoding, Qdrant/SQL, fusion, verification")
@@ -675,7 +683,9 @@ print("analysing", analysed["run_id"], analysed["manifest"]["status"], aggregate
         "code",
         """sweeps = pd.DataFrame(aggregate["sweeps"])
 builds = pd.DataFrame(aggregate["builds"])
-nbs.require(bool(builds["hnsw_ready"].all()), "A benchmark collection was not HNSW-indexed; refusing to report it as HNSW")
+hnsw_builds = builds[builds["tag"] != "real_only"]
+nbs.require(bool(hnsw_builds["hnsw_ready"].all()), "A benchmark collection was not HNSW-indexed; refusing to report it as HNSW")
+print("real-only collection (reported separately):", aggregate.get("real_only_index"))
 fig, ax = plt.subplots(figsize=(7, 4))
 for sweep, frame in sweeps[sweeps["sweep"].isin(["hnsw_m", "ef_construct", "hnsw_ef"])].groupby("sweep"):
     ax.plot(frame["p95_ms"], frame["ann_recall_at_10"], marker="o", label=sweep)
@@ -754,14 +764,14 @@ print(len(scaled.ids), "scaled points;", len(real_ids), "real points;", len(text
     ),
     (
         "code",
-        """async def experiment(corpus, tag):
+        """async def experiment(corpus, tag, timeout_s):
     rows = []
     float_name = f"nb07_{suffix}_{tag}_float"
     int8_name = f"nb07_{suffix}_{tag}_int8"
     before = await index_bench.qdrant_memory_bytes(settings.qdrant_url)
-    float_info = await index_bench.build_collection(client, float_name, corpus, m=16, ef_construct=100)
+    float_info = await index_bench.build_collection(client, float_name, corpus, m=16, ef_construct=100, timeout_s=timeout_s)
     middle = await index_bench.qdrant_memory_bytes(settings.qdrant_url)
-    int8_info = await index_bench.build_collection(client, int8_name, corpus, m=16, ef_construct=100, quantization={"quantile": 0.99, "always_ram": True, "vectors_on_disk": True})
+    int8_info = await index_bench.build_collection(client, int8_name, corpus, m=16, ef_construct=100, quantization={"quantile": 0.99, "always_ram": True, "vectors_on_disk": True}, timeout_s=timeout_s)
     after = await index_bench.qdrant_memory_bytes(settings.qdrant_url)
     configs = [("float32", float_name, None, None, None)] + [("int8", int8_name, o, r, models.QuantizationSearchParams(rescore=r, oversampling=o)) for o in (1.0, 2.0, 4.0) for r in (False, True)]
     for variant, name, oversampling, rescore, params in configs:
@@ -777,7 +787,7 @@ print(len(scaled.ids), "scaled points;", len(real_ids), "real points;", len(text
         await client.delete_collection(name)
     return rows
 
-results = pd.DataFrame(await experiment(scaled, "scaled") + await experiment(real_only, "real"))
+results = pd.DataFrame(await experiment(scaled, "scaled", 900) + await experiment(real_only, "real", 60))
 await client.close()
 runtime.shutdown()
 nbs.save_table(ctx, results, "quantization_results")
@@ -796,13 +806,14 @@ ax.set_ylabel("Recall@10 vs float32 exact search")
 ax.set_title("Quality-cost Pareto view (scaled corpus)")
 nbs.stamp(ax, ctx.notebook_run_id, len(text_queries), f"{len(scaled.ids)} points; disk/memory in table")
 nbs.save_figure(ctx, fig, "quantization_pareto")
-nbs.require(bool(results["hnsw_ready"].all()), "A quantization collection was not indexed; results would not be measured HNSW")
-results[["corpus", "variant", "oversampling", "rescore", "disk_kb", "resident_delta_mb"]]""",
+nbs.require(bool(results[results["corpus"] == "scaled"]["hnsw_ready"].all()), "A scaled quantization collection was not indexed; results would not be measured HNSW")
+results["search_path"] = np.where(results["hnsw_ready"], "hnsw", "full_scan_below_indexing_threshold")
+results[["corpus", "variant", "oversampling", "rescore", "search_path", "disk_kb", "resident_delta_mb"]]""",
     ),
     (
         "md",
         """## Interpretation and limitations
-Without rescoring, INT8 scores change ranking slightly; rescoring with the original vectors typically restores fidelity at a small latency cost. Disk can *increase* because original vectors are retained next to the quantized copy; the memory benefit appears only when originals move to disk, as configured here. Memory is a process-wide resident-set delta and is approximate. At this corpus size the differences are small; the configuration is therefore not enabled in production.""",
+Without rescoring, INT8 scores change ranking slightly; rescoring with the original vectors typically restores fidelity at a small latency cost. Disk can *increase* because original vectors are retained next to the quantized copy; the memory benefit appears only when originals move to disk, as configured here. Memory is a process-wide resident-set delta and is approximate. At this corpus size the differences are small; the configuration is therefore not enabled in production. The real-only collections stay below Qdrant's indexing threshold and are searched by full scan (`search_path` column), so their rows measure quantized scoring without HNSW.""",
     ),
 ]
 
@@ -941,7 +952,7 @@ axes[1].set_ylabel("Coverage")
 axes[1].legend(fontsize=7)
 nbs.stamp(axes[0], run["run_id"], len(aggregate["withheld_notices"]), "synthetic inventories")
 nbs.save_figure(ctx, fig, "reverse_coverage")
-reverse[["inventory_size", "mode", "budget", "coverage", "ann_fidelity_vs_exact", "alert_precision", "alert_recall_all_affected", "alert_recall_exact_model_affected", "false_alerts", "saturated_notices", "p95_ms"]]""",
+reverse[["inventory_size", "mode", "budget", "coverage", "ann_fidelity_vs_exact", "alert_precision", "alert_recall_all_affected", "alert_recall_exact_model_affected", "false_alerts", "saturated_notices", "budget_filled_notices", "p95_ms"]]""",
     ),
     (
         "code",
