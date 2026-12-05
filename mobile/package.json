@@ -46,7 +46,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "api:types": "cd ../frontend && npx openapi-typescript openapi.json -o ../mobile/lib/api-schema.ts"
+    "api:types": "curl -s http://127.0.0.1:8000/openapi.json -o openapi.json && ../frontend/node_modules/.bin/openapi-typescript openapi.json -o lib/api-schema.ts"
   },
   "private": true,
   "jest": {

@@ -1,0 +1,2786 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "RecallShield API",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/health/live": {
+            "get": {
+                "summary": "Live",
+                "operationId": "live_health_live_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "type": "object",
+                                    "title": "Response Live Health Live Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/health/ready": {
+            "get": {
+                "summary": "Ready",
+                "operationId": "ready_health_ready_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/recalls": {
+            "get": {
+                "summary": "Recall Feed",
+                "operationId": "recall_feed_api_v1_recalls_get",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 50,
+                            "minimum": 1,
+                            "default": 12,
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 10000,
+                            "minimum": 0,
+                            "default": 0,
+                            "title": "Offset"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecallFeed"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/recalls/{recall_id}": {
+            "get": {
+                "summary": "Recall Detail",
+                "operationId": "recall_detail_api_v1_recalls__recall_id__get",
+                "parameters": [
+                    {
+                        "name": "recall_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Recall Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecallDetail"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/system/status": {
+            "get": {
+                "summary": "System Status",
+                "operationId": "system_status_api_v1_system_status_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": true,
+                                    "type": "object",
+                                    "title": "Response System Status Api V1 System Status Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/research/runs": {
+            "get": {
+                "summary": "Research Runs",
+                "operationId": "research_runs_api_v1_research_runs_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": true,
+                                    "type": "object",
+                                    "title": "Response Research Runs Api V1 Research Runs Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/research/runs/{run_id}": {
+            "get": {
+                "summary": "Research Run",
+                "operationId": "research_run_api_v1_research_runs__run_id__get",
+                "parameters": [
+                    {
+                        "name": "run_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Run Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": true,
+                                    "title": "Response Research Run Api V1 Research Runs  Run Id  Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/research/runs/{run_id}/plots/{name}": {
+            "get": {
+                "summary": "Research Plot",
+                "operationId": "research_plot_api_v1_research_runs__run_id__plots__name__get",
+                "parameters": [
+                    {
+                        "name": "run_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Run Id"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Name"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/research/runs/{run_id}/report": {
+            "get": {
+                "summary": "Research Report",
+                "operationId": "research_report_api_v1_research_runs__run_id__report_get",
+                "parameters": [
+                    {
+                        "name": "run_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Run Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/search": {
+            "post": {
+                "summary": "Search",
+                "operationId": "search_api_v1_search_post",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Body_search_api_v1_search_post"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/ocr": {
+            "post": {
+                "summary": "Ocr",
+                "operationId": "ocr_api_v1_ocr_post",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Body_ocr_api_v1_ocr_post"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OcrResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/images/{image_id}": {
+            "get": {
+                "summary": "Official Image",
+                "operationId": "official_image_api_v1_images__image_id__get",
+                "parameters": [
+                    {
+                        "name": "image_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Image Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "summary": "Login",
+                "operationId": "login_api_v1_auth_login_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": true,
+                                    "type": "object",
+                                    "title": "Response Login Api V1 Auth Login Post"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/logout": {
+            "post": {
+                "summary": "Logout",
+                "operationId": "logout_api_v1_auth_logout_post",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {
+                                        "type": "boolean"
+                                    },
+                                    "type": "object",
+                                    "title": "Response Logout Api V1 Auth Logout Post"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/me": {
+            "get": {
+                "summary": "Me",
+                "operationId": "me_api_v1_me_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MeResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/inventory": {
+            "get": {
+                "summary": "List Inventory",
+                "operationId": "list_inventory_api_v1_inventory_get",
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Cursor"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "default": 20,
+                            "title": "Limit"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InventoryPage"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create Inventory",
+                "operationId": "create_inventory_api_v1_inventory_post",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Body_create_inventory_api_v1_inventory_post"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InventoryItemOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/inventory/{item_id}": {
+            "get": {
+                "summary": "Get Inventory",
+                "operationId": "get_inventory_api_v1_inventory__item_id__get",
+                "parameters": [
+                    {
+                        "name": "item_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Item Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InventoryItemOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "summary": "Patch Inventory",
+                "operationId": "patch_inventory_api_v1_inventory__item_id__patch",
+                "parameters": [
+                    {
+                        "name": "item_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Item Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InventoryItemOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete Inventory",
+                "operationId": "delete_inventory_api_v1_inventory__item_id__delete",
+                "parameters": [
+                    {
+                        "name": "item_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Item Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/inventory/{item_id}/image": {
+            "get": {
+                "summary": "Inventory Image",
+                "operationId": "inventory_image_api_v1_inventory__item_id__image_get",
+                "parameters": [
+                    {
+                        "name": "item_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Item Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/inventory/{item_id}/matches": {
+            "get": {
+                "summary": "Item Matches",
+                "operationId": "item_matches_api_v1_inventory__item_id__matches_get",
+                "parameters": [
+                    {
+                        "name": "item_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Item Id"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Cursor"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "default": 20,
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "include_superseded",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": true,
+                            "title": "Include Superseded"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MatchPage"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/notifications": {
+            "get": {
+                "summary": "Notifications",
+                "operationId": "notifications_api_v1_notifications_get",
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Cursor"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "default": 20,
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "unread",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Unread"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotificationPage"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/notifications/{notification_id}": {
+            "patch": {
+                "summary": "Patch Notification",
+                "operationId": "patch_notification_api_v1_notifications__notification_id__patch",
+                "parameters": [
+                    {
+                        "name": "notification_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Notification Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NotificationPatch"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": true,
+                                    "title": "Response Patch Notification Api V1 Notifications  Notification Id  Patch"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Body_create_inventory_api_v1_inventory_post": {
+                "properties": {
+                    "item": {
+                        "type": "string",
+                        "title": "Item"
+                    },
+                    "image": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "contentMediaType": "application/octet-stream"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Image"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "item"
+                ],
+                "title": "Body_create_inventory_api_v1_inventory_post"
+            },
+            "Body_ocr_api_v1_ocr_post": {
+                "properties": {
+                    "image": {
+                        "type": "string",
+                        "contentMediaType": "application/octet-stream",
+                        "title": "Image"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "image"
+                ],
+                "title": "Body_ocr_api_v1_ocr_post"
+            },
+            "Body_search_api_v1_search_post": {
+                "properties": {
+                    "metadata": {
+                        "type": "string",
+                        "title": "Metadata"
+                    },
+                    "image": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "contentMediaType": "application/octet-stream"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Image"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "metadata"
+                ],
+                "title": "Body_search_api_v1_search_post"
+            },
+            "ChannelReport": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "depth": {
+                        "type": "integer",
+                        "title": "Depth"
+                    },
+                    "weight": {
+                        "type": "number",
+                        "title": "Weight"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "hits": {
+                        "type": "integer",
+                        "title": "Hits"
+                    },
+                    "raw_hits": {
+                        "type": "integer",
+                        "title": "Raw Hits"
+                    },
+                    "stale_dropped": {
+                        "type": "integer",
+                        "title": "Stale Dropped"
+                    },
+                    "notice_expansions": {
+                        "type": "integer",
+                        "title": "Notice Expansions"
+                    },
+                    "latency_ms": {
+                        "type": "number",
+                        "title": "Latency Ms"
+                    },
+                    "widened": {
+                        "type": "boolean",
+                        "title": "Widened"
+                    },
+                    "error": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Error"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "name",
+                    "depth",
+                    "weight",
+                    "status",
+                    "hits",
+                    "raw_hits",
+                    "stale_dropped",
+                    "notice_expansions",
+                    "latency_ms",
+                    "widened",
+                    "error"
+                ],
+                "title": "ChannelReport"
+            },
+            "EvidenceItem": {
+                "properties": {
+                    "field": {
+                        "type": "string",
+                        "title": "Field"
+                    },
+                    "outcome": {
+                        "type": "string",
+                        "enum": [
+                            "TRUE",
+                            "FALSE",
+                            "UNKNOWN"
+                        ],
+                        "title": "Outcome"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "title": "Reason"
+                    },
+                    "user_value": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Value"
+                    },
+                    "source_criterion": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Source Criterion"
+                    },
+                    "rule_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Rule Id"
+                    },
+                    "group_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Group Id"
+                    },
+                    "review_status": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Review Status"
+                    },
+                    "source_excerpt": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Source Excerpt"
+                    },
+                    "action_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Action Url"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "field",
+                    "outcome",
+                    "reason"
+                ],
+                "title": "EvidenceItem"
+            },
+            "ExactEvidenceItem": {
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "title": "Kind"
+                    },
+                    "match_type": {
+                        "type": "string",
+                        "title": "Match Type"
+                    },
+                    "raw_value": {
+                        "type": "string",
+                        "title": "Raw Value"
+                    },
+                    "evidence_text": {
+                        "type": "string",
+                        "title": "Evidence Text"
+                    },
+                    "provenance": {
+                        "type": "string",
+                        "title": "Provenance"
+                    },
+                    "trust": {
+                        "type": "string",
+                        "title": "Trust"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "kind",
+                    "match_type",
+                    "raw_value",
+                    "evidence_text",
+                    "provenance",
+                    "trust"
+                ],
+                "title": "ExactEvidenceItem"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "IdentifierOut": {
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "title": "Kind"
+                    },
+                    "raw_value": {
+                        "type": "string",
+                        "title": "Raw Value"
+                    },
+                    "normalized_value": {
+                        "type": "string",
+                        "title": "Normalized Value"
+                    },
+                    "evidence_text": {
+                        "type": "string",
+                        "title": "Evidence Text"
+                    },
+                    "provenance": {
+                        "type": "string",
+                        "title": "Provenance"
+                    },
+                    "trust": {
+                        "type": "string",
+                        "title": "Trust"
+                    },
+                    "association": {
+                        "type": "string",
+                        "title": "Association"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "kind",
+                    "raw_value",
+                    "normalized_value",
+                    "evidence_text",
+                    "provenance",
+                    "trust",
+                    "association"
+                ],
+                "title": "IdentifierOut"
+            },
+            "InventoryItemOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description"
+                    },
+                    "brand": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Brand"
+                    },
+                    "model": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Model"
+                    },
+                    "upc": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Upc"
+                    },
+                    "upc_valid": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Upc Valid"
+                    },
+                    "serial_masked": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Serial Masked"
+                    },
+                    "has_serial": {
+                        "type": "boolean",
+                        "title": "Has Serial"
+                    },
+                    "purchase_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Purchase Date"
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Category"
+                    },
+                    "has_image": {
+                        "type": "boolean",
+                        "title": "Has Image"
+                    },
+                    "image_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Image Url"
+                    },
+                    "opt_in": {
+                        "type": "boolean",
+                        "title": "Opt In"
+                    },
+                    "is_synthetic": {
+                        "type": "boolean",
+                        "title": "Is Synthetic"
+                    },
+                    "revision": {
+                        "type": "integer",
+                        "title": "Revision"
+                    },
+                    "index_status": {
+                        "type": "string",
+                        "title": "Index Status"
+                    },
+                    "indexed_revision": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Indexed Revision"
+                    },
+                    "active_matches": {
+                        "type": "integer",
+                        "title": "Active Matches"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "description",
+                    "brand",
+                    "model",
+                    "upc",
+                    "upc_valid",
+                    "serial_masked",
+                    "has_serial",
+                    "purchase_date",
+                    "category",
+                    "has_image",
+                    "image_url",
+                    "opt_in",
+                    "is_synthetic",
+                    "revision",
+                    "index_status",
+                    "indexed_revision",
+                    "active_matches",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "InventoryItemOut"
+            },
+            "InventoryPage": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/InventoryItemOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "next_cursor": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Next Cursor"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "items",
+                    "next_cursor"
+                ],
+                "title": "InventoryPage"
+            },
+            "LoginRequest": {
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "maxLength": 320,
+                        "minLength": 3,
+                        "title": "Email"
+                    },
+                    "password": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "title": "Password"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "title": "LoginRequest"
+            },
+            "MatchOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "recall_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Recall Id"
+                    },
+                    "product_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Product Id"
+                    },
+                    "recall_title": {
+                        "type": "string",
+                        "title": "Recall Title"
+                    },
+                    "product_name": {
+                        "type": "string",
+                        "title": "Product Name"
+                    },
+                    "source_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Source Url"
+                    },
+                    "recall_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Date"
+                    },
+                    "recall_revision": {
+                        "type": "integer",
+                        "title": "Recall Revision"
+                    },
+                    "item_revision": {
+                        "type": "integer",
+                        "title": "Item Revision"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "direction": {
+                        "type": "string",
+                        "title": "Direction"
+                    },
+                    "candidate_strength": {
+                        "type": "string",
+                        "title": "Candidate Strength"
+                    },
+                    "evidence": {
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "array",
+                        "title": "Evidence"
+                    },
+                    "trace": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Trace"
+                    },
+                    "superseded": {
+                        "type": "boolean",
+                        "title": "Superseded"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "recall_id",
+                    "product_id",
+                    "recall_title",
+                    "product_name",
+                    "source_url",
+                    "recall_date",
+                    "recall_revision",
+                    "item_revision",
+                    "status",
+                    "direction",
+                    "candidate_strength",
+                    "evidence",
+                    "trace",
+                    "superseded",
+                    "created_at"
+                ],
+                "title": "MatchOut"
+            },
+            "MatchPage": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/MatchOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "next_cursor": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Next Cursor"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "items",
+                    "next_cursor"
+                ],
+                "title": "MatchPage"
+            },
+            "MeResponse": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "email": {
+                        "type": "string",
+                        "title": "Email"
+                    },
+                    "is_demo": {
+                        "type": "boolean",
+                        "title": "Is Demo"
+                    },
+                    "inventory_count": {
+                        "type": "integer",
+                        "title": "Inventory Count"
+                    },
+                    "unread_notifications": {
+                        "type": "integer",
+                        "title": "Unread Notifications"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "email",
+                    "is_demo",
+                    "inventory_count",
+                    "unread_notifications"
+                ],
+                "title": "MeResponse"
+            },
+            "NotificationOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "read": {
+                        "type": "boolean",
+                        "title": "Read"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "superseded": {
+                        "type": "boolean",
+                        "title": "Superseded"
+                    },
+                    "item_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Item Id"
+                    },
+                    "item_name": {
+                        "type": "string",
+                        "title": "Item Name"
+                    },
+                    "item_is_synthetic": {
+                        "type": "boolean",
+                        "title": "Item Is Synthetic"
+                    },
+                    "recall_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Recall Id"
+                    },
+                    "recall_title": {
+                        "type": "string",
+                        "title": "Recall Title"
+                    },
+                    "recall_number": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Number"
+                    },
+                    "source_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Source Url"
+                    },
+                    "recall_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Date"
+                    },
+                    "product_name": {
+                        "type": "string",
+                        "title": "Product Name"
+                    },
+                    "candidate_strength": {
+                        "type": "string",
+                        "title": "Candidate Strength"
+                    },
+                    "evidence": {
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "array",
+                        "title": "Evidence"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "status",
+                    "read",
+                    "created_at",
+                    "superseded",
+                    "item_id",
+                    "item_name",
+                    "item_is_synthetic",
+                    "recall_id",
+                    "recall_title",
+                    "recall_number",
+                    "source_url",
+                    "recall_date",
+                    "product_name",
+                    "candidate_strength",
+                    "evidence"
+                ],
+                "title": "NotificationOut"
+            },
+            "NotificationPage": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/NotificationOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "next_cursor": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Next Cursor"
+                    },
+                    "unread_count": {
+                        "type": "integer",
+                        "title": "Unread Count"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "items",
+                    "next_cursor",
+                    "unread_count"
+                ],
+                "title": "NotificationPage"
+            },
+            "NotificationPatch": {
+                "properties": {
+                    "read": {
+                        "type": "boolean",
+                        "title": "Read"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "read"
+                ],
+                "title": "NotificationPatch"
+            },
+            "OcrResponse": {
+                "properties": {
+                    "available": {
+                        "type": "boolean",
+                        "title": "Available"
+                    },
+                    "lines": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Lines"
+                    },
+                    "suggestions": {
+                        "items": {
+                            "$ref": "#/components/schemas/OcrSuggestion"
+                        },
+                        "type": "array",
+                        "title": "Suggestions"
+                    },
+                    "note": {
+                        "type": "string",
+                        "title": "Note"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "available",
+                    "lines",
+                    "suggestions",
+                    "note"
+                ],
+                "title": "OcrResponse"
+            },
+            "OcrSuggestion": {
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "title": "Kind"
+                    },
+                    "value": {
+                        "type": "string",
+                        "title": "Value"
+                    },
+                    "evidence": {
+                        "type": "string",
+                        "title": "Evidence"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "kind",
+                    "value",
+                    "evidence"
+                ],
+                "title": "OcrSuggestion"
+            },
+            "ProductOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description"
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Category"
+                    },
+                    "brand": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Brand"
+                    },
+                    "model_text": {
+                        "type": "string",
+                        "title": "Model Text"
+                    },
+                    "units": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Units"
+                    },
+                    "is_notice_fallback": {
+                        "type": "boolean",
+                        "title": "Is Notice Fallback"
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "title": "Active"
+                    },
+                    "identifiers": {
+                        "items": {
+                            "$ref": "#/components/schemas/IdentifierOut"
+                        },
+                        "type": "array",
+                        "title": "Identifiers"
+                    },
+                    "rules": {
+                        "items": {
+                            "$ref": "#/components/schemas/RuleOut"
+                        },
+                        "type": "array",
+                        "title": "Rules"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "description",
+                    "category",
+                    "brand",
+                    "model_text",
+                    "units",
+                    "is_notice_fallback",
+                    "active",
+                    "identifiers",
+                    "rules"
+                ],
+                "title": "ProductOut"
+            },
+            "RecallDetail": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "source": {
+                        "type": "string",
+                        "title": "Source"
+                    },
+                    "source_id": {
+                        "type": "string",
+                        "title": "Source Id"
+                    },
+                    "recall_number": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Number"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description"
+                    },
+                    "source_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Source Url"
+                    },
+                    "recall_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Date"
+                    },
+                    "last_publish_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Last Publish Date"
+                    },
+                    "hazard_summary": {
+                        "type": "string",
+                        "title": "Hazard Summary"
+                    },
+                    "remedy_summary": {
+                        "type": "string",
+                        "title": "Remedy Summary"
+                    },
+                    "details": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Details"
+                    },
+                    "revision": {
+                        "type": "integer",
+                        "title": "Revision"
+                    },
+                    "indexed_revision": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Indexed Revision"
+                    },
+                    "products": {
+                        "items": {
+                            "$ref": "#/components/schemas/ProductOut"
+                        },
+                        "type": "array",
+                        "title": "Products"
+                    },
+                    "images": {
+                        "items": {
+                            "$ref": "#/components/schemas/RecallImageOut"
+                        },
+                        "type": "array",
+                        "title": "Images"
+                    },
+                    "last_synced_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Last Synced At"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "source",
+                    "source_id",
+                    "recall_number",
+                    "title",
+                    "description",
+                    "source_url",
+                    "recall_date",
+                    "last_publish_date",
+                    "hazard_summary",
+                    "remedy_summary",
+                    "details",
+                    "revision",
+                    "indexed_revision",
+                    "products",
+                    "images",
+                    "last_synced_at"
+                ],
+                "title": "RecallDetail"
+            },
+            "RecallFeed": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/RecallSummary"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "next_offset": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Next Offset"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "items",
+                    "next_offset",
+                    "total"
+                ],
+                "title": "RecallFeed"
+            },
+            "RecallImageOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Url"
+                    },
+                    "source_url": {
+                        "type": "string",
+                        "title": "Source Url"
+                    },
+                    "caption": {
+                        "type": "string",
+                        "title": "Caption"
+                    },
+                    "association_status": {
+                        "type": "string",
+                        "title": "Association Status"
+                    },
+                    "fetch_status": {
+                        "type": "string",
+                        "title": "Fetch Status"
+                    },
+                    "product_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Product Id"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "url",
+                    "source_url",
+                    "caption",
+                    "association_status",
+                    "fetch_status",
+                    "product_id"
+                ],
+                "title": "RecallImageOut"
+            },
+            "RecallSummary": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "source_id": {
+                        "type": "string",
+                        "title": "Source Id"
+                    },
+                    "recall_number": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Number"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "recall_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Date"
+                    },
+                    "hazard_summary": {
+                        "type": "string",
+                        "title": "Hazard Summary"
+                    },
+                    "image_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Image Url"
+                    },
+                    "product_count": {
+                        "type": "integer",
+                        "title": "Product Count"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "source_id",
+                    "recall_number",
+                    "title",
+                    "recall_date",
+                    "hazard_summary",
+                    "image_url",
+                    "product_count"
+                ],
+                "title": "RecallSummary"
+            },
+            "RuleOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "group_id": {
+                        "type": "string",
+                        "title": "Group Id"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "title": "Kind"
+                    },
+                    "operator": {
+                        "type": "string",
+                        "title": "Operator"
+                    },
+                    "value": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Value"
+                    },
+                    "required": {
+                        "type": "boolean",
+                        "title": "Required"
+                    },
+                    "source_excerpt": {
+                        "type": "string",
+                        "title": "Source Excerpt"
+                    },
+                    "provenance": {
+                        "type": "string",
+                        "title": "Provenance"
+                    },
+                    "review_status": {
+                        "type": "string",
+                        "title": "Review Status"
+                    },
+                    "coverage_complete": {
+                        "type": "boolean",
+                        "title": "Coverage Complete"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "id",
+                    "group_id",
+                    "kind",
+                    "operator",
+                    "value",
+                    "required",
+                    "source_excerpt",
+                    "provenance",
+                    "review_status",
+                    "coverage_complete"
+                ],
+                "title": "RuleOut"
+            },
+            "SearchResponse": {
+                "properties": {
+                    "trace_id": {
+                        "type": "string",
+                        "title": "Trace Id"
+                    },
+                    "strategy": {
+                        "type": "string",
+                        "title": "Strategy"
+                    },
+                    "planner_branch": {
+                        "type": "string",
+                        "title": "Planner Branch"
+                    },
+                    "channels": {
+                        "items": {
+                            "$ref": "#/components/schemas/ChannelReport"
+                        },
+                        "type": "array",
+                        "title": "Channels"
+                    },
+                    "normalized_weights": {
+                        "additionalProperties": {
+                            "type": "number"
+                        },
+                        "type": "object",
+                        "title": "Normalized Weights"
+                    },
+                    "filters_applied": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Filters Applied"
+                    },
+                    "timings_ms": {
+                        "additionalProperties": {
+                            "type": "number"
+                        },
+                        "type": "object",
+                        "title": "Timings Ms"
+                    },
+                    "partial": {
+                        "type": "boolean",
+                        "title": "Partial"
+                    },
+                    "truncated": {
+                        "type": "boolean",
+                        "title": "Truncated"
+                    },
+                    "warnings": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Warnings"
+                    },
+                    "widening": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Widening"
+                    },
+                    "exact": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Exact"
+                    },
+                    "stale_discarded": {
+                        "type": "integer",
+                        "title": "Stale Discarded"
+                    },
+                    "source_snapshot": {
+                        "$ref": "#/components/schemas/SourceSnapshot"
+                    },
+                    "facts_used": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Facts Used"
+                    },
+                    "results": {
+                        "items": {
+                            "$ref": "#/components/schemas/SearchResult"
+                        },
+                        "type": "array",
+                        "title": "Results"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "trace_id",
+                    "strategy",
+                    "planner_branch",
+                    "channels",
+                    "normalized_weights",
+                    "filters_applied",
+                    "timings_ms",
+                    "partial",
+                    "truncated",
+                    "warnings",
+                    "widening",
+                    "exact",
+                    "stale_discarded",
+                    "source_snapshot",
+                    "facts_used",
+                    "results"
+                ],
+                "title": "SearchResponse"
+            },
+            "SearchResult": {
+                "properties": {
+                    "recall_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Recall Id"
+                    },
+                    "product_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Product Id"
+                    },
+                    "recall_number": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Number"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "notice_title": {
+                        "type": "string",
+                        "title": "Notice Title"
+                    },
+                    "brand": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Brand"
+                    },
+                    "model_display": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Model Display"
+                    },
+                    "image_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Image Url"
+                    },
+                    "image_association": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Image Association"
+                    },
+                    "image_expanded_from_notice": {
+                        "type": "boolean",
+                        "title": "Image Expanded From Notice"
+                    },
+                    "source_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Source Url"
+                    },
+                    "recall_date": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recall Date"
+                    },
+                    "hazard_summary": {
+                        "type": "string",
+                        "title": "Hazard Summary"
+                    },
+                    "remedy_summary": {
+                        "type": "string",
+                        "title": "Remedy Summary"
+                    },
+                    "fusion_score": {
+                        "type": "number",
+                        "title": "Fusion Score"
+                    },
+                    "channel_ranks": {
+                        "additionalProperties": {
+                            "type": "integer"
+                        },
+                        "type": "object",
+                        "title": "Channel Ranks"
+                    },
+                    "channel_scores": {
+                        "additionalProperties": {
+                            "type": "number"
+                        },
+                        "type": "object",
+                        "title": "Channel Scores"
+                    },
+                    "exact_match": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Exact Match"
+                    },
+                    "exact_evidence": {
+                        "items": {
+                            "$ref": "#/components/schemas/ExactEvidenceItem"
+                        },
+                        "type": "array",
+                        "title": "Exact Evidence"
+                    },
+                    "match_status": {
+                        "type": "string",
+                        "title": "Match Status"
+                    },
+                    "candidate_strength": {
+                        "type": "string",
+                        "title": "Candidate Strength"
+                    },
+                    "evidence": {
+                        "items": {
+                            "$ref": "#/components/schemas/EvidenceItem"
+                        },
+                        "type": "array",
+                        "title": "Evidence"
+                    },
+                    "missing_fields": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Missing Fields"
+                    },
+                    "tier": {
+                        "type": "integer",
+                        "title": "Tier"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "recall_id",
+                    "product_id",
+                    "recall_number",
+                    "title",
+                    "notice_title",
+                    "brand",
+                    "model_display",
+                    "image_url",
+                    "image_association",
+                    "image_expanded_from_notice",
+                    "source_url",
+                    "recall_date",
+                    "hazard_summary",
+                    "remedy_summary",
+                    "fusion_score",
+                    "channel_ranks",
+                    "channel_scores",
+                    "exact_match",
+                    "exact_evidence",
+                    "match_status",
+                    "candidate_strength",
+                    "evidence",
+                    "missing_fields",
+                    "tier"
+                ],
+                "title": "SearchResult"
+            },
+            "SourceSnapshot": {
+                "properties": {
+                    "snapshot_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Snapshot Id"
+                    },
+                    "snapshot_hash": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Snapshot Hash"
+                    },
+                    "last_ingested_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Last Ingested At"
+                    },
+                    "coverage": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": true,
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Coverage"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "snapshot_id",
+                    "snapshot_hash",
+                    "last_ingested_at",
+                    "coverage"
+                ],
+                "title": "SourceSnapshot"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    },
+                    "input": {
+                        "title": "Input"
+                    },
+                    "ctx": {
+                        "type": "object",
+                        "title": "Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        }
+    }
+}

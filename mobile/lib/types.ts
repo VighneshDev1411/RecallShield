@@ -72,3 +72,6 @@ export type RunSummary = {
   created_at: string;
   headline: Record<string, unknown> | null;
 };
+
+export type RecallSummary = Schemas["RecallSummary"];
+export type RecallFeed = Schemas["RecallFeed"];
