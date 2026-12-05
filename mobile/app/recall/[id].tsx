@@ -1,10 +1,18 @@
 import { BlurView } from "expo-blur";
 import { Image } from "expo-image";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
-import { FlatList, ScrollView, Share, StyleSheet, View, useWindowDimensions } from "react-native";
-import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
+import { FlatList, Share, StyleSheet, View, useWindowDimensions } from "react-native";
+import Animated, {
+  Extrapolation,
+  FadeIn,
+  FadeInDown,
+  interpolate,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useSharedValue,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
@@ -32,6 +40,22 @@ export default function RecallScreen() {
   const [expanded, setExpanded] = useState(false);
   const recall = useResource(() => apiRequest<RecallDetail>(`/api/v1/recalls/${id}`), [id]);
   const searchResult = product ? response?.results.find((r) => r.product_id === product) : undefined;
+  const scrollY = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scrollY.set(event.contentOffset.y);
+  });
+  const heroStyle = useAnimatedStyle(() => {
+    const y = scrollY.get();
+    return {
+      transform: [
+        { translateY: interpolate(y, [-HERO, 0, HERO], [-HERO / 2, 0, HERO * 0.45], Extrapolation.CLAMP) },
+        { scale: interpolate(y, [-HERO, 0], [1.9, 1], Extrapolation.CLAMP) },
+      ],
+    };
+  });
+  const barStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.get(), [HERO - 160, HERO - 70], [0, 1], Extrapolation.CLAMP),
+  }));
 
   if (recall.loading) {
     return (
@@ -62,8 +86,13 @@ export default function RecallScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 140 + insets.bottom }} showsVerticalScrollIndicator={false}>
-        <View style={{ height: HERO + insets.top, backgroundColor: "#FFFFFF" }}>
+      <Animated.ScrollView
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingBottom: 140 + insets.bottom }}
+        showsVerticalScrollIndicator={false}
+      >
+        <Animated.View style={[{ height: HERO + insets.top, backgroundColor: "#FFFFFF" }, heroStyle]}>
           {images.length ? (
             <FlatList
               data={images}
@@ -93,7 +122,7 @@ export default function RecallScreen() {
               ))}
             </View>
           ) : null}
-        </View>
+        </Animated.View>
 
         <Animated.View entering={FadeInDown.duration(380)} style={[styles.sheet, { backgroundColor: colors.bg }]}>
           {searchResult ? <StatusPill status={searchResult.match_status} /> : null}
@@ -143,7 +172,23 @@ export default function RecallScreen() {
             </Text>
           </View>
         </Animated.View>
-      </ScrollView>
+      </Animated.ScrollView>
+
+      <View style={[styles.topBar, { paddingTop: insets.top + 6 }]} pointerEvents="box-none">
+        <Animated.View style={[StyleSheet.absoluteFill, barStyle]} pointerEvents="none">
+          <BlurView intensity={70} tint={dark ? "dark" : "light"} style={StyleSheet.absoluteFill} />
+          <View style={[StyleSheet.absoluteFill, styles.topBarLine, { borderBottomColor: colors.hairline }]} />
+        </Animated.View>
+        <Tap onPress={() => router.back()} haptic="selection" accessibilityLabel="Back" style={[styles.round, { backgroundColor: colors.surface }]}>
+          <Icon name="chevron.left" size={15} color={colors.ink} weight="bold" />
+        </Tap>
+        <Animated.View style={[styles.topTitle, barStyle]} pointerEvents="none">
+          <Text variant="headline" numberOfLines={1}>
+            {data.title}
+          </Text>
+        </Animated.View>
+        <View style={styles.round} />
+      </View>
 
       <Animated.View entering={FadeIn.delay(200)} style={styles.barWrap}>
         <BlurView intensity={60} tint={dark ? "dark" : "light"} style={[styles.bar, { paddingBottom: insets.bottom + space.md, borderTopColor: colors.hairline }]}>
@@ -291,6 +336,21 @@ const styles = StyleSheet.create({
   mono: { fontFamily: "Menlo" },
   rules: { gap: space.sm, marginTop: 4 },
   rule: { borderLeftWidth: 3, paddingLeft: space.md, gap: 2 },
+  topBar: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: space.md,
+    paddingHorizontal: space.lg,
+    paddingBottom: 8,
+    overflow: "hidden",
+  },
+  topBarLine: { borderBottomWidth: StyleSheet.hairlineWidth },
+  topTitle: { flex: 1, alignItems: "center" },
+  round: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
   barWrap: { position: "absolute", left: 0, right: 0, bottom: 0 },
   bar: {
     flexDirection: "row",
