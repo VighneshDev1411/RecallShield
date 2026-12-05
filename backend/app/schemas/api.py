@@ -218,6 +218,23 @@ class RecallDetail(ApiModel):
     last_synced_at: datetime | None
 
 
+class RecallSummary(ApiModel):
+    id: uuid.UUID
+    source_id: str
+    recall_number: str | None
+    title: str
+    recall_date: date | None
+    hazard_summary: str
+    image_url: str | None
+    product_count: int
+
+
+class RecallFeed(ApiModel):
+    items: list[RecallSummary]
+    next_offset: int | None
+    total: int
+
+
 class LoginRequest(ApiModel):
     email: str = Field(min_length=3, max_length=320)
     password: str = Field(min_length=1, max_length=256)

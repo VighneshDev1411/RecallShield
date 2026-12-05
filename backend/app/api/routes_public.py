@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -16,7 +16,7 @@ from app.api.routes_search import snapshot_info
 from app.db.models import IngestionRun, Recall, RecallIdentifier, RecallImage, RecallProduct, RecallRule
 from app.jobs.queue import queue_stats
 from app.observability.metrics import METRICS
-from app.schemas.api import RecallDetail
+from app.schemas.api import RecallDetail, RecallFeed, RecallSummary
 
 router = APIRouter()
 STALE_AFTER_HOURS = 24 * 7
@@ -64,6 +64,61 @@ async def ready(request: Request) -> JSONResponse:
     return JSONResponse(
         status_code=200 if ok else 503, content={"status": "ready" if ok else "not_ready", "checks": checks}
     )
+
+
+@router.get("/api/v1/recalls", response_model=RecallFeed)
+async def recall_feed(
+    limit: int = Query(default=12, ge=1, le=50),
+    offset: int = Query(default=0, ge=0, le=10000),
+    session: AsyncSession = Depends(db_session),
+) -> RecallFeed:
+    active = Recall.status == "active"
+    total = (await session.execute(select(func.count()).select_from(Recall).where(active))).scalar_one()
+    recalls = (
+        (
+            await session.execute(
+                select(Recall)
+                .where(active)
+                .order_by(Recall.recall_date.desc().nulls_last(), Recall.source_id.desc())
+                .offset(offset)
+                .limit(limit)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    ids = [recall.id for recall in recalls]
+    covers: dict[uuid.UUID, uuid.UUID] = {}
+    counts: dict[uuid.UUID, int] = {}
+    if ids:
+        image_rows = await session.execute(
+            select(RecallImage.recall_id, RecallImage.id)
+            .where(RecallImage.recall_id.in_(ids), RecallImage.fetch_status == "fetched", RecallImage.active.is_(True))
+            .order_by(RecallImage.recall_id, RecallImage.position)
+        )
+        for recall_id, image_id in image_rows.all():
+            covers.setdefault(recall_id, image_id)
+        count_rows = await session.execute(
+            select(RecallProduct.recall_id, func.count())
+            .where(RecallProduct.recall_id.in_(ids), RecallProduct.active.is_(True))
+            .group_by(RecallProduct.recall_id)
+        )
+        counts = {recall_id: count for recall_id, count in count_rows.all()}
+    items = [
+        RecallSummary(
+            id=recall.id,
+            source_id=recall.source_id,
+            recall_number=recall.recall_number,
+            title=recall.title,
+            recall_date=recall.recall_date,
+            hazard_summary=recall.hazard_summary,
+            image_url=f"/api/v1/images/{covers[recall.id]}" if recall.id in covers else None,
+            product_count=counts.get(recall.id, 0),
+        )
+        for recall in recalls
+    ]
+    next_offset = offset + len(items) if offset + len(items) < total else None
+    return RecallFeed(items=items, next_offset=next_offset, total=total)
 
 
 @router.get("/api/v1/recalls/{recall_id}", response_model=RecallDetail)

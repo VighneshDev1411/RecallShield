@@ -196,6 +196,7 @@ Alert policy (threshold not calibrated, so strict by design): alert only for opt
 | `GET /health/live`, `GET /health/ready` | liveness; readiness (503 when a dependency, encoder or index revision is not ready) |
 | `POST /api/v1/search` | multipart `metadata` JSON + optional `image`; `SearchResponse` with trace, channels, timings, partial/truncated flags, warnings, snapshot and results |
 | `POST /api/v1/ocr` | optional Tesseract OCR; returns suggestions that must be confirmed by the user; nothing stored |
+| `GET /api/v1/recalls?limit=&offset=` | newest active notices first, with a cover image and product count (feeds the iOS app's "Latest recalls" carousel) |
 | `GET /api/v1/recalls/{id}` | notice, products, identifiers with provenance/trust, rules with review status, images |
 | `GET /api/v1/images/{id}` | cached official image |
 | `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/me` | session cookie auth |

@@ -478,3 +478,22 @@ async def test_failed_image_fetch_does_not_block_text_indexing(container, fixtur
     assert "failed" in statuses
     assert indexed == 1
     assert (await container.qdrant.get_collection(RECALL_IMAGES)).points_count == 0
+
+
+async def test_recall_feed_is_newest_first_and_pages(container, fixture_records, test_settings):
+    await ingest(container, fixture_records)
+    app = create_app(test_settings, runtime=container.runtime, load_encoders=False)
+    async with app.router.lifespan_context(app):
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            first = (await client.get("/api/v1/recalls", params={"limit": 5})).json()
+            assert first["total"] == len({record["RecallID"] for record in fixture_records})
+            dates = [item["recall_date"] for item in first["items"]]
+            assert dates == sorted(dates, reverse=True)
+            assert all(item["product_count"] >= 1 for item in first["items"])
+            assert first["next_offset"] == 5
+            rest = (await client.get("/api/v1/recalls", params={"limit": 50, "offset": 5})).json()
+            assert rest["next_offset"] is None
+            ids = [item["id"] for item in first["items"] + rest["items"]]
+            assert len(ids) == len(set(ids)) == first["total"]
+            assert (await client.get("/api/v1/recalls", params={"limit": 0})).status_code == 422
