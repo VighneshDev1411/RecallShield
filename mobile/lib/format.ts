@@ -168,3 +168,15 @@ export function initials(email: string | null | undefined): string {
   const letters = parts.length > 1 ? `${parts[0]![0]}${parts[1]![0]}` : name.slice(0, 2);
   return letters.toUpperCase() || "?";
 }
+
+export function isRecent(recallDate: string | null | undefined, now: number, days = 14): boolean {
+  if (!recallDate) return false;
+  const time = new Date(`${recallDate}T00:00:00Z`).getTime();
+  return !Number.isNaN(time) && now - time < days * 86400000;
+}
+
+export function secondsAgo(since: Date | null, now: number): string {
+  if (!since) return "connecting…";
+  const seconds = Math.max(0, Math.round((now - since.getTime()) / 1000));
+  return seconds < 2 ? "just now" : `${seconds}s ago`;
+}

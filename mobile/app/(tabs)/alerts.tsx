@@ -1,8 +1,9 @@
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, LinearTransition } from "react-native-reanimated";
 import { Icon } from "@/components/Icon";
+import { LiveIndicator } from "@/components/LiveIndicator";
 import { SignedOut } from "@/components/SignedOut";
 import { Banner, EmptyState, Segmented, Skeleton } from "@/components/Surfaces";
 import { Tap } from "@/components/Tap";
@@ -26,7 +27,7 @@ export default function AlertsScreen() {
 
 function AlertsList() {
   const { colors } = useTheme();
-  const { me, setUnread } = useSession();
+  const { me, setUnread, alertsVersion, lastChecked } = useSession();
   const [filter, setFilter] = useState<Filter>("all");
   const feed = useResource(async () => {
     const page = await apiRequest<NotificationPage>(`/api/v1/notifications?limit=50${filter === "unread" ? "&unread=true" : ""}`);
@@ -35,6 +36,12 @@ function AlertsList() {
   }, [filter, me?.id]);
 
   const { refresh: refreshOnFocus } = feed;
+  const seenVersion = useRef(alertsVersion);
+  useEffect(() => {
+    if (seenVersion.current === alertsVersion) return;
+    seenVersion.current = alertsVersion;
+    void refreshOnFocus();
+  }, [alertsVersion, refreshOnFocus]);
   useFocusEffect(
     useCallback(() => {
       void refreshOnFocus();
@@ -64,6 +71,7 @@ function AlertsList() {
       ListHeaderComponent={
         <View style={styles.header}>
           <Text variant="display">Alerts</Text>
+          <LiveIndicator label="Live" since={lastChecked} />
           <Text variant="callout" tint="soft">
             {feed.data ? (feed.data.unread_count ? `${feed.data.unread_count} unread` : "You're all caught up") : "Matches for your opted-in items"}
           </Text>

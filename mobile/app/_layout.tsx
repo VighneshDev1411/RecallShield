@@ -2,6 +2,7 @@ import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
 import { Stack } from "expo-router/stack";
 import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { AlertToast } from "@/components/AlertToast";
 import { SearchProvider } from "@/lib/search";
 import { SessionProvider } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
@@ -35,16 +36,7 @@ export default function RootLayout() {
             <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.bg } }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="results" />
-              <Stack.Screen
-                name="recall/[id]"
-                options={{
-                  headerShown: true,
-                  headerTransparent: true,
-                  title: "",
-                  headerBackButtonDisplayMode: "minimal",
-                  headerTintColor: theme.colors.ink,
-                }}
-              />
+              <Stack.Screen name="recall/[id]" />
               <Stack.Screen name="why/[productId]" options={{ ...sheet, sheetAllowedDetents: [0.65, 1] }} />
               <Stack.Screen name="login" options={{ ...sheet, sheetAllowedDetents: [0.72, 1] }} />
               <Stack.Screen name="item/new" options={{ presentation: "modal", contentStyle: { backgroundColor: theme.colors.bg } }} />
@@ -63,6 +55,7 @@ export default function RootLayout() {
                 }}
               />
             </Stack>
+            <AlertToast />
           </ThemeProvider>
         </SearchProvider>
       </SessionProvider>
