@@ -6,11 +6,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { ResultCard } from "@/components/ResultCard";
+import { SearchProgress, SearchTrace } from "@/components/SearchPipeline";
 import { Banner, EmptyState, ResultSkeleton } from "@/components/Surfaces";
 import { Tap } from "@/components/Tap";
 import { Text } from "@/components/Text";
 import { groupByRecall } from "@/lib/format";
 import { describeDraft, useSearch } from "@/lib/search";
+import { expectedChannels } from "@/lib/trace";
 import { radius, space, useTheme } from "@/lib/theme";
 
 const BRANCH_COPY: Record<string, string> = {
@@ -28,11 +30,21 @@ export default function ResultsScreen() {
   const { response, loading, error, submitted, run, cancel } = useSearch();
   const groups = response ? groupByRecall(response.results) : [];
   const degraded = response?.channels.filter((c) => c.status !== "ok") ?? [];
+  const pending = submitted
+    ? expectedChannels(
+        submitted.mode,
+        Boolean(submitted.image),
+        Boolean(submitted.refinement.model.trim() || submitted.refinement.upc.trim()),
+      )
+    : ["dense", "sparse"];
 
   const header = (
     <View style={styles.listHeader}>
       {loading ? (
-        <Text variant="title">Searching notices…</Text>
+        <>
+          <Text variant="title">Searching notices…</Text>
+          <SearchProgress channels={pending} />
+        </>
       ) : response ? (
         <Animated.View entering={FadeIn} style={styles.summary}>
           <Text variant="title">
@@ -44,6 +56,7 @@ export default function ResultsScreen() {
           </Text>
         </Animated.View>
       ) : null}
+      {response && !loading ? <SearchTrace response={response} notices={groups.length} /> : null}
       {response?.partial ? (
         <Banner tone="verify" icon="exclamationmark.triangle.fill" title="Partial results">
           {`Some channels were unavailable (${degraded.map((c) => `${c.name}: ${c.status}`).join(", ") || "time budget"}). Candidates may be missing.`}
@@ -57,6 +70,12 @@ export default function ResultsScreen() {
       {response?.warnings.includes("upc_invalid_used_as_text_only") ? (
         <Banner tone="conflict" icon="barcode.viewfinder">
           That UPC fails the check-digit test, so it was used only as search text.
+        </Banner>
+      ) : null}
+      {response?.warnings.includes("only_relaxed_identifier_matches") ? (
+        <Banner tone="verify" icon="number" title="Check how the model is printed">
+          A notice lists a model that matches yours only when spaces or dashes are ignored. Near-identical models are not
+          treated as the same product — retype the model exactly as it appears on the label.
         </Banner>
       ) : null}
     </View>
@@ -99,7 +118,6 @@ export default function ResultsScreen() {
           ListEmptyComponent={
             loading ? (
               <View style={styles.skeletons}>
-                <ResultSkeleton />
                 <ResultSkeleton />
                 <Button label="Cancel" variant="ghost" size="md" onPress={() => { cancel(); router.back(); }} />
               </View>

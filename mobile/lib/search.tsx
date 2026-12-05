@@ -19,6 +19,8 @@ export type SearchDraft = {
   suggestedModel: string | null;
 };
 
+export const MIN_PROGRESS_MS = 700;
+
 export const EMPTY_REFINEMENT: Refinement = { brand: "", model: "", upc: "", serial: "", purchaseDate: "", region: "US" };
 
 export const EMPTY_DRAFT: SearchDraft = {
@@ -124,11 +126,10 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     form.append("metadata", JSON.stringify(buildMetadata(effective)));
     if (effective.mode === "photo" && effective.image) appendImage(form, "image", effective.image);
     try {
-      const result = await apiRequest<SearchResponse>("/api/v1/search", {
-        method: "POST",
-        form,
-        signal: controller.signal,
-      });
+      const [result] = await Promise.all([
+        apiRequest<SearchResponse>("/api/v1/search", { method: "POST", form, signal: controller.signal }),
+        new Promise((resolve) => setTimeout(resolve, MIN_PROGRESS_MS)),
+      ]);
       if (controllerRef.current !== controller) return true;
       setResponse(result);
       const label = effective.text.trim() || effective.refinement.model.trim() || effective.refinement.upc.trim();
