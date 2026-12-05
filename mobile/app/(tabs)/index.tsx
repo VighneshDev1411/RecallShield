@@ -1,12 +1,14 @@
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Keyboard, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition } from "react-native-reanimated";
 import { Button } from "@/components/Button";
 import { Field } from "@/components/Field";
 import { Icon } from "@/components/Icon";
+import { LatestRecalls } from "@/components/LatestRecalls";
+import { LiveIndicator } from "@/components/LiveIndicator";
 import { Avatar, Banner, Card } from "@/components/Surfaces";
 import { Tap, haptic } from "@/components/Tap";
 import { Text } from "@/components/Text";
@@ -17,6 +19,7 @@ import { useSearch, type Refinement } from "@/lib/search";
 import { useSession } from "@/lib/session";
 import { radius, space, useTheme } from "@/lib/theme";
 import type { OcrResponse, SearchMode, SystemStatus } from "@/lib/types";
+import { useCountUp } from "@/lib/useCountUp";
 import { useResource } from "@/lib/useResource";
 
 const MODES: { id: SearchMode; label: string; icon: string; hint: string }[] = [
@@ -27,6 +30,8 @@ const MODES: { id: SearchMode; label: string; icon: string; hint: string }[] = [
 ];
 
 const SUGGESTIONS = ["portable charger", "baby walker", "space heater", "A1263", "kids bike helmet"];
+
+const STATUS_POLL_MS = 15000;
 
 const LAYOUT = LinearTransition.springify().damping(20).stiffness(180);
 
@@ -39,7 +44,17 @@ export default function SearchScreen() {
   const [ocrBusy, setOcrBusy] = useState(false);
   const [showDate, setShowDate] = useState(false);
   const [validation, setValidation] = useState<string | null>(null);
-  const status = useResource(() => apiRequest<SystemStatus>("/api/v1/system/status"), []);
+  const [statusAt, setStatusAt] = useState<Date | null>(null);
+  const status = useResource(async () => {
+    const current = await apiRequest<SystemStatus>("/api/v1/system/status");
+    setStatusAt(new Date());
+    return current;
+  }, []);
+  const { refresh: refreshStatus } = status;
+  useEffect(() => {
+    const timer = setInterval(() => void refreshStatus(), STATUS_POLL_MS);
+    return () => clearInterval(timer);
+  }, [refreshStatus]);
 
   const mode = MODES.find((m) => m.id === draft.mode) ?? MODES[0]!;
   const setRefinement = (patch: Partial<Refinement>) => setDraft((d) => ({ ...d, refinement: { ...d.refinement, ...patch } }));
@@ -316,6 +331,14 @@ export default function SearchScreen() {
         <Button testID="search-submit" label="Search recalls" icon="magnifyingglass" onPress={() => void submit()} />
       </Animated.View>
 
+      <Animated.View layout={LAYOUT} style={[styles.section, styles.latest]}>
+        <View style={styles.sectionHead}>
+          <Text variant="heading">Latest recalls</Text>
+          <LiveIndicator label="Live" since={statusAt} healthy={!status.error} />
+        </View>
+        <LatestRecalls refreshKey={String(corpus?.recalls ?? 0)} />
+      </Animated.View>
+
       <Animated.View layout={LAYOUT} style={styles.section}>
         <Text variant="heading">{recent.length ? "Recent" : "Try searching"}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} style={styles.chipScroll}>
@@ -362,9 +385,9 @@ export default function SearchScreen() {
               </View>
             </View>
             <View style={styles.stats}>
-              <Stat value={formatCount(corpus.recalls)} label="Notices" />
-              <Stat value={formatCount(corpus.active_products)} label="Products" />
-              <Stat value={formatCount(corpus.products_with_reviewed_rules)} label="With rules" />
+              <Stat value={corpus.recalls} label="Notices" />
+              <Stat value={corpus.active_products} label="Products" />
+              <Stat value={corpus.products_with_reviewed_rules} label="With rules" />
             </View>
             <Text variant="caption" tint="muted">
               A missing result never means a product is safe. Always confirm with the official notice.
@@ -376,10 +399,13 @@ export default function SearchScreen() {
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label }: { value: number; label: string }) {
+  const shown = useCountUp(value);
   return (
     <View style={styles.stat}>
-      <Text variant="title">{value}</Text>
+      <Text variant="title" style={styles.tabular}>
+        {formatCount(shown)}
+      </Text>
       <Text variant="caption" tint="muted">
         {label}
       </Text>
@@ -454,6 +480,9 @@ const styles = StyleSheet.create({
   },
   submit: { gap: space.sm },
   section: { marginTop: space.sm },
+  latest: { gap: space.md },
+  sectionHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  tabular: { fontVariant: ["tabular-nums"] },
   fresh: { gap: space.lg },
   freshHead: { flexDirection: "row", alignItems: "center", gap: space.md },
   freshIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
