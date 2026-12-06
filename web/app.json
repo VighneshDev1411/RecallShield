@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "RecallShield",
+    "slug": "recallshield",
+    "version": "1.0.0",
+    "platforms": [
+      "web"
+    ],
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "RecallShield",
+      "shortName": "RecallShield"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-web-browser",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

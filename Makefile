@@ -10,7 +10,7 @@ NB_PROFILE ?= smoke
 .PHONY: setup up down reset-data acquire ingest seed-demo replay-demo reset-replay process-jobs status logs \
 	test test-integration test-frontend lint typecheck benchmark benchmark-index benchmark-reverse \
 	notebooks-setup notebooks-smoke notebooks-run notebooks-report models validate-curated host-venv \
-	mobile-setup mobile-ios mobile-web mobile-web-build
+	web-setup web-dev web-build web-demo
 
 setup:
 	@command -v docker >/dev/null || { echo "Docker is required"; exit 1; }
@@ -66,18 +66,18 @@ lint:
 	$(BACKEND) ruff check app tests research
 	$(BACKEND) ruff format --check app tests research
 	cd frontend && npm run lint
-	cd mobile && npm run lint
+	cd web && npm run lint
 	python3 scripts/check_no_comments.py
 
 typecheck:
 	$(BACKEND) mypy
 	cd frontend && npm run typecheck
-	cd mobile && npm run typecheck
+	cd web && npm run typecheck
 
 test:
 	$(BACKEND) pytest -q
 	cd frontend && npm run test
-	cd mobile && npm test
+	cd web && npm test
 
 test-integration:
 	$(COMPOSE) --profile test up -d postgres qdrant-test
@@ -111,15 +111,19 @@ notebooks-run:
 notebooks-report:
 	./scripts/run_notebooks.sh report
 
-mobile-setup:
-	cd mobile && npm ci
+web-setup:
+	cd web && npm ci
 
-mobile-ios:
-	cd mobile && npx expo start --ios
+web-dev:
+	cd web && EXPO_PUBLIC_API_URL=http://localhost:8000 npx expo start --web --port 8090
 
-mobile-web:
-	cd mobile && EXPO_PUBLIC_API_URL=http://localhost:8000 npx expo start --web --port 8090
+web-build:
+	cd web && rm -rf dist && EXPO_PUBLIC_API_URL=http://localhost:8000 npx expo export --platform web --output-dir dist
+	cd web && node scripts/serve-web.mjs dist 8090
 
-mobile-web-build:
-	cd mobile && rm -rf dist && EXPO_PUBLIC_API_URL=http://localhost:8000 npx expo export --platform web --output-dir dist
-	cd mobile && node scripts/serve-web.mjs dist 8090
+web-demo:
+	@set -a; . ./.env; set +a; \
+	cd web && rm -rf dist && EXPO_PUBLIC_API_URL=http://localhost:8000 \
+	EXPO_PUBLIC_DEMO_EMAIL="$$DEMO_USER_EMAIL" EXPO_PUBLIC_DEMO_PASSWORD="$$DEMO_USER_PASSWORD" \
+	npx expo export --platform web --output-dir dist
+	cd web && node scripts/serve-web.mjs dist 8090
