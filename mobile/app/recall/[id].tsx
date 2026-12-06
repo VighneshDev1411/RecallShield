@@ -1,9 +1,9 @@
 import { BlurView } from "expo-blur";
 import { Image } from "expo-image";
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
-import { FlatList, Share, StyleSheet, View, useWindowDimensions } from "react-native";
+import { FlatList, Platform, Share, StyleSheet, View, useWindowDimensions, type ViewStyle } from "react-native";
 import Animated, {
   Extrapolation,
   FadeIn,
@@ -23,21 +23,28 @@ import { Text } from "@/components/Text";
 import { apiRequest, getApiBaseUrl } from "@/lib/api";
 import { absoluteUrl } from "@/lib/config";
 import { formatDate, formatRelative } from "@/lib/format";
+import { CONTENT_MAX, PAGE_PADDING, useLayout } from "@/lib/layout";
 import { useSearch } from "@/lib/search";
 import { radius, space, useTheme } from "@/lib/theme";
 import type { ProductOut, RecallDetail } from "@/lib/types";
 import { useResource } from "@/lib/useResource";
+import { goBack } from "@/lib/navigation";
 
 const HERO = 340;
+const GALLERY_WIDTH = 480;
+
+const stickyTop = { position: "sticky", top: 24 } as unknown as ViewStyle;
 
 export default function RecallScreen() {
   const { id, product } = useLocalSearchParams<{ id: string; product?: string }>();
-  const { colors, dark } = useTheme();
+  const { colors, dark, shadow } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { response } = useSearch();
   const [page, setPage] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const { isWide } = useLayout();
   const recall = useResource(() => apiRequest<RecallDetail>(`/api/v1/recalls/${id}`), [id]);
   const searchResult = product ? response?.results.find((r) => r.product_id === product) : undefined;
   const scrollY = useSharedValue(0);
@@ -84,6 +91,124 @@ export default function RecallScreen() {
   const products = [...data.products].sort((a, b) => Number(b.id === product) - Number(a.id === product));
   const sourceUrl = data.source_url;
 
+  const detailsBody = (
+    <>
+      {searchResult ? <StatusPill status={searchResult.match_status} /> : null}
+      <Text variant="title">{data.title}</Text>
+      <View style={styles.metaRow}>
+        <Meta icon="calendar" text={formatDate(data.recall_date)} />
+        {data.recall_number ? <Meta icon="number" text={data.recall_number} /> : null}
+        <Meta icon="server.rack" text={`${data.source.toUpperCase()} ${data.source_id}`} />
+      </View>
+
+      <View style={styles.highlights}>
+        <Highlight icon="bolt.fill" title="Hazard" body={data.hazard_summary || "Not stated in the notice."} tone="matched" />
+        <Highlight icon="checkmark.circle.fill" title="Remedy" body={data.remedy_summary || "Not stated in the notice."} tone="success" />
+      </View>
+
+      {data.description ? (
+        <View style={[styles.section, { borderTopColor: colors.hairline }]}>
+          <Text variant="heading">About this notice</Text>
+          <Text variant="body" tint="soft" numberOfLines={expanded ? undefined : 5}>
+            {data.description}
+          </Text>
+          <Tap onPress={() => setExpanded((v) => !v)} haptic="selection" style={styles.more}>
+            <Text variant="headline" style={styles.underline}>
+              {expanded ? "Show less" : "Show more"}
+            </Text>
+            <Icon name={expanded ? "chevron.up" : "chevron.right"} size={12} color={colors.ink} weight="bold" />
+          </Tap>
+        </View>
+      ) : null}
+
+      <View style={[styles.section, { borderTopColor: colors.hairline }]}>
+        <Text variant="heading">
+          {products.length} product{products.length === 1 ? "" : "s"} in this notice
+        </Text>
+        {products.map((item) => (
+          <ProductBlock key={item.id} product={item} highlighted={item.id === product} />
+        ))}
+      </View>
+
+      <View style={[styles.section, { borderTopColor: colors.hairline }]}>
+        <Text variant="heading">Provenance</Text>
+        <Text variant="caption" tint="muted">
+          Revision {data.revision} · indexed revision {data.indexed_revision ?? "pending"} · synced {formatRelative(data.last_synced_at)}
+        </Text>
+        <Text variant="caption" tint="muted">
+          RecallShield summarises the official notice. The notice itself is the authority.
+        </Text>
+      </View>
+    </>
+  );
+
+  const shareNotice = () => {
+    if (!sourceUrl) return;
+    if (Platform.OS === "web") {
+      const clipboard = (globalThis as unknown as { navigator?: { clipboard?: { writeText: (text: string) => Promise<void> } } }).navigator?.clipboard;
+      void clipboard?.writeText(sourceUrl).then(() => setCopied(true));
+      return;
+    }
+    void Share.share({ message: `${data.title} — ${sourceUrl}`, url: sourceUrl });
+  };
+
+  if (isWide) {
+    const current = images[Math.min(page, Math.max(0, images.length - 1))];
+    return (
+      <Animated.ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.wideContent}>
+        <View style={styles.widePage}>
+          <Tap onPress={() => goBack()} haptic="selection" accessibilityLabel="Back" style={[styles.round, styles.backWide, shadow, { backgroundColor: colors.surface }]}>
+            <Icon name="chevron.left" size={15} color={colors.ink} weight="bold" />
+          </Tap>
+          <View style={styles.wideRow}>
+            <View style={[styles.wideSide, stickyTop]}>
+              <View style={[styles.galleryWide, shadow, { backgroundColor: "#FFFFFF" }]}>
+                {current ? (
+                  <Image source={{ uri: current.uri! }} contentFit="contain" transition={200} style={styles.flex} accessibilityLabel={current.caption || "Official recall photo"} />
+                ) : (
+                  <View style={[styles.center, styles.flex, { backgroundColor: colors.surfaceAlt }]}>
+                    <Icon name="photo" size={34} color={colors.inkMuted} />
+                    <Text variant="caption" tint="muted">
+                      No official images
+                    </Text>
+                  </View>
+                )}
+                {images.length > 1 ? (
+                  <>
+                    <Tap onPress={() => setPage((p) => (p - 1 + images.length) % images.length)} accessibilityLabel="Previous photo" style={[styles.galleryArrow, styles.galleryPrev, shadow, { backgroundColor: colors.surface }]}>
+                      <Icon name="chevron.left" size={16} color={colors.ink} />
+                    </Tap>
+                    <Tap onPress={() => setPage((p) => (p + 1) % images.length)} accessibilityLabel="Next photo" style={[styles.galleryArrow, styles.galleryNext, shadow, { backgroundColor: colors.surface }]}>
+                      <Icon name="chevron.right" size={16} color={colors.ink} />
+                    </Tap>
+                    <View style={styles.dotsWide}>
+                      {images.map((image, index) => (
+                        <View key={image.id} style={[styles.dotItem, { backgroundColor: index === page ? "#141414" : "rgba(20,20,20,0.25)", width: index === page ? 18 : 6 }]} />
+                      ))}
+                    </View>
+                  </>
+                ) : null}
+              </View>
+              <Card style={styles.actionsWide}>
+                <View>
+                  <Text variant="headline">Official notice</Text>
+                  <Text variant="caption" tint="muted">
+                    {sourceUrl ? "The notice on cpsc.gov is the authority." : "Link unavailable"}
+                  </Text>
+                </View>
+                <Button label="Review notice" icon="safari" size="md" disabled={!sourceUrl} onPress={() => sourceUrl && void WebBrowser.openBrowserAsync(sourceUrl)} />
+                {sourceUrl ? <Button label={copied ? "Link copied" : "Copy link"} icon={copied ? "checkmark" : "link"} size="md" variant="secondary" onPress={shareNotice} /> : null}
+              </Card>
+            </View>
+            <Animated.View entering={FadeInDown.duration(320)} style={styles.wideMain}>
+              {detailsBody}
+            </Animated.View>
+          </View>
+        </View>
+      </Animated.ScrollView>
+    );
+  }
+
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
       <Animated.ScrollView
@@ -125,52 +250,7 @@ export default function RecallScreen() {
         </Animated.View>
 
         <Animated.View entering={FadeInDown.duration(380)} style={[styles.sheet, { backgroundColor: colors.bg }]}>
-          {searchResult ? <StatusPill status={searchResult.match_status} /> : null}
-          <Text variant="title">{data.title}</Text>
-          <View style={styles.metaRow}>
-            <Meta icon="calendar" text={formatDate(data.recall_date)} />
-            {data.recall_number ? <Meta icon="number" text={data.recall_number} /> : null}
-            <Meta icon="server.rack" text={`${data.source.toUpperCase()} ${data.source_id}`} />
-          </View>
-
-          <View style={styles.highlights}>
-            <Highlight icon="bolt.fill" title="Hazard" body={data.hazard_summary || "Not stated in the notice."} tone="matched" />
-            <Highlight icon="checkmark.circle.fill" title="Remedy" body={data.remedy_summary || "Not stated in the notice."} tone="success" />
-          </View>
-
-          {data.description ? (
-            <View style={[styles.section, { borderTopColor: colors.hairline }]}>
-              <Text variant="heading">About this notice</Text>
-              <Text variant="body" tint="soft" numberOfLines={expanded ? undefined : 5}>
-                {data.description}
-              </Text>
-              <Tap onPress={() => setExpanded((v) => !v)} haptic="selection" style={styles.more}>
-                <Text variant="headline" style={styles.underline}>
-                  {expanded ? "Show less" : "Show more"}
-                </Text>
-                <Icon name={expanded ? "chevron.up" : "chevron.right"} size={12} color={colors.ink} weight="bold" />
-              </Tap>
-            </View>
-          ) : null}
-
-          <View style={[styles.section, { borderTopColor: colors.hairline }]}>
-            <Text variant="heading">
-              {products.length} product{products.length === 1 ? "" : "s"} in this notice
-            </Text>
-            {products.map((item) => (
-              <ProductBlock key={item.id} product={item} highlighted={item.id === product} />
-            ))}
-          </View>
-
-          <View style={[styles.section, { borderTopColor: colors.hairline }]}>
-            <Text variant="heading">Provenance</Text>
-            <Text variant="caption" tint="muted">
-              Revision {data.revision} · indexed revision {data.indexed_revision ?? "pending"} · synced {formatRelative(data.last_synced_at)}
-            </Text>
-            <Text variant="caption" tint="muted">
-              RecallShield summarises the official notice. The notice itself is the authority.
-            </Text>
-          </View>
+          {detailsBody}
         </Animated.View>
       </Animated.ScrollView>
 
@@ -179,7 +259,7 @@ export default function RecallScreen() {
           <BlurView intensity={70} tint={dark ? "dark" : "light"} style={StyleSheet.absoluteFill} />
           <View style={[StyleSheet.absoluteFill, styles.topBarLine, { borderBottomColor: colors.hairline }]} />
         </Animated.View>
-        <Tap onPress={() => router.back()} haptic="selection" accessibilityLabel="Back" style={[styles.round, { backgroundColor: colors.surface }]}>
+        <Tap onPress={() => goBack()} haptic="selection" accessibilityLabel="Back" style={[styles.round, { backgroundColor: colors.surface }]}>
           <Icon name="chevron.left" size={15} color={colors.ink} weight="bold" />
         </Tap>
         <Animated.View style={[styles.topTitle, barStyle]} pointerEvents="none">
@@ -202,7 +282,7 @@ export default function RecallScreen() {
           </View>
           {sourceUrl ? (
             <Tap
-              onPress={() => void Share.share({ message: `${data.title} — ${sourceUrl}`, url: sourceUrl })}
+              onPress={shareNotice}
               haptic="light"
               accessibilityLabel="Share notice"
               style={[styles.share, { borderColor: colors.hairline, backgroundColor: colors.surface }]}
@@ -308,6 +388,18 @@ function ProductBlock({ product, highlighted }: { product: ProductOut; highlight
 }
 
 const styles = StyleSheet.create({
+  wideContent: { paddingHorizontal: PAGE_PADDING, paddingTop: 32, paddingBottom: 64 },
+  widePage: { width: "100%", maxWidth: CONTENT_MAX, alignSelf: "center", gap: space.xl },
+  backWide: { alignSelf: "flex-start" },
+  wideRow: { flexDirection: "row", gap: space.xxxl + space.md, alignItems: "flex-start" },
+  wideSide: { width: GALLERY_WIDTH, gap: space.lg },
+  wideMain: { flex: 1, minWidth: 0, gap: space.md },
+  galleryWide: { height: 420, borderRadius: radius.xl, overflow: "hidden", padding: space.xxl },
+  galleryArrow: { position: "absolute", top: "50%", marginTop: -20, width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  galleryPrev: { left: space.md },
+  galleryNext: { right: space.md },
+  dotsWide: { position: "absolute", bottom: space.lg, alignSelf: "center", flexDirection: "row", gap: 5 },
+  actionsWide: { gap: space.md },
   screen: { flex: 1 },
   flex: { flex: 1 },
   center: { alignItems: "center", justifyContent: "center", gap: space.sm },

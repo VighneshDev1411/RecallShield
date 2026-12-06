@@ -11,6 +11,7 @@ import { Tap, haptic } from "@/components/Tap";
 import { Text } from "@/components/Text";
 import { apiRequest, describeError, getApiBaseUrl } from "@/lib/api";
 import { absoluteUrl } from "@/lib/config";
+import { WIDE_PAGE, itemWidth, useLayout } from "@/lib/layout";
 import { useSession } from "@/lib/session";
 import { radius, space, useTheme } from "@/lib/theme";
 import type { InventoryItem, InventoryPage } from "@/lib/types";
@@ -26,6 +27,8 @@ export default function ItemsScreen() {
 
 function ItemsList() {
   const { colors } = useTheme();
+  const { isWide, contentWidth } = useLayout();
+  const cell = itemWidth(contentWidth, 2, space.xl);
   const { me, refresh: refreshMe } = useSession();
   const [toggleError, setToggleError] = useState<string | null>(null);
   const items = useResource(() => apiRequest<InventoryPage>("/api/v1/inventory?limit=50"), [me?.id]);
@@ -63,9 +66,12 @@ function ItemsList() {
       keyExtractor={(item) => item.id}
       contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={styles.content}
+      key={isWide ? "wide" : "narrow"}
+      numColumns={isWide ? 2 : 1}
+      columnWrapperStyle={isWide ? styles.columns : undefined}
+      contentContainerStyle={isWide ? WIDE_PAGE : styles.content}
       refreshControl={<RefreshControl refreshing={items.refreshing} onRefresh={() => void items.refresh()} tintColor={colors.inkMuted} />}
-      ItemSeparatorComponent={() => <View style={{ height: space.md }} />}
+      ItemSeparatorComponent={() => <View style={{ height: isWide ? space.xl : space.md }} />}
       ListHeaderComponent={
         <View style={styles.header}>
           <View style={styles.titleRow}>
@@ -100,7 +106,7 @@ function ItemsList() {
           </EmptyState>
         )
       }
-      renderItem={({ item, index }) => <ItemRow item={item} index={index} onToggle={(value) => void toggle(item, value)} />}
+      renderItem={({ item, index }) => (isWide ? <View style={{ width: cell }}><ItemRow item={item} index={index} onToggle={(value) => void toggle(item, value)} /></View> : <ItemRow item={item} index={index} onToggle={(value) => void toggle(item, value)} />)}
     />
   );
 }
@@ -111,53 +117,56 @@ function ItemRow({ item, index, onToggle }: { item: InventoryItem; index: number
   const detail = [item.brand, item.model].filter(Boolean).join(" · ") || item.description || "No identifiers";
   return (
     <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 40).springify().damping(18)} layout={LinearTransition}>
-      <Tap
-        onPress={() => router.push({ pathname: "/item/[id]", params: { id: item.id } })}
-        scaleTo={0.985}
-        accessibilityLabel={`${item.name}. ${detail}`}
-        style={[styles.row, shadow, { backgroundColor: colors.surface }]}
-      >
-        <View style={[styles.thumb, { backgroundColor: colors.surfaceAlt }]}>
-          {image ? (
-            <Image source={{ uri: image }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
-          ) : (
-            <Icon name="shippingbox.fill" size={22} color={colors.inkMuted} />
-          )}
-        </View>
-        <View style={styles.flex}>
-          <Text variant="headline" numberOfLines={1}>
-            {item.name}
-          </Text>
-          <Text variant="caption" tint="soft" numberOfLines={1}>
-            {detail}
-          </Text>
-          <View style={styles.badges}>
-            {item.active_matches > 0 ? (
-              <View style={[styles.badge, { backgroundColor: tones.weak.bg }]}>
-                <Icon name="doc.text" size={11} color={tones.weak.fg} />
-                <Text variant="micro" color={tones.weak.fg}>
-                  {item.active_matches} CANDIDATE{item.active_matches === 1 ? "" : "S"}
-                </Text>
-              </View>
-            ) : null}
-            <Text variant="micro" tint="muted">
-              {item.active_matches > 0 ? "· " : ""}
-              {item.opt_in ? "WATCHING" : "NOT WATCHED"}
-            </Text>
-            {item.is_synthetic ? (
-              <Text variant="micro" tint="muted">
-                · DEMO
-              </Text>
-            ) : null}
+      <View style={[styles.row, shadow, { backgroundColor: colors.surface }]}>
+        <Tap
+          onPress={() => router.push({ pathname: "/item/[id]", params: { id: item.id } })}
+          scaleTo={0.985}
+          accessibilityLabel={`${item.name}. ${detail}`}
+          style={styles.rowMain}
+        >
+          <View style={[styles.thumb, { backgroundColor: colors.surfaceAlt }]}>
+            {image ? (
+              <Image source={{ uri: image }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
+            ) : (
+              <Icon name="shippingbox.fill" size={22} color={colors.inkMuted} />
+            )}
           </View>
-        </View>
+          <View style={styles.flex}>
+            <Text variant="headline" numberOfLines={1}>
+              {item.name}
+            </Text>
+            <Text variant="caption" tint="soft" numberOfLines={1}>
+              {detail}
+            </Text>
+            <View style={styles.badges}>
+              {item.active_matches > 0 ? (
+                <View style={[styles.badge, { backgroundColor: tones.weak.bg }]}>
+                  <Icon name="doc.text" size={11} color={tones.weak.fg} />
+                  <Text variant="micro" color={tones.weak.fg}>
+                    {item.active_matches} CANDIDATE{item.active_matches === 1 ? "" : "S"}
+                  </Text>
+                </View>
+              ) : null}
+              <Text variant="micro" tint="muted">
+                {item.active_matches > 0 ? "· " : ""}
+                {item.opt_in ? "WATCHING" : "NOT WATCHED"}
+              </Text>
+              {item.is_synthetic ? (
+                <Text variant="micro" tint="muted">
+                  · DEMO
+                </Text>
+              ) : null}
+            </View>
+          </View>
+        </Tap>
         <Switch value={item.opt_in} onValueChange={onToggle} trackColor={{ true: colors.primary, false: colors.surfaceAlt }} thumbColor="#FFFFFF" accessibilityLabel={`Watch ${item.name} for new notices`} />
-      </Tap>
+      </View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
+  columns: { gap: space.xl },
   content: { padding: space.xl, paddingTop: space.md, paddingBottom: 120 },
   header: { gap: space.md, marginBottom: space.xl },
   titleRow: { flexDirection: "row", alignItems: "flex-end", gap: space.md },
@@ -165,6 +174,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1, gap: 2 },
   skeletons: { gap: space.md },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, borderRadius: radius.lg },
+  rowMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.md },
   thumb: { width: 64, height: 64, borderRadius: radius.md, alignItems: "center", justifyContent: "center", overflow: "hidden" },
   badges: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 },
   badge: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 7, paddingVertical: 3, borderRadius: radius.pill },

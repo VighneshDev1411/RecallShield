@@ -1,6 +1,7 @@
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
-import { Alert, Linking } from "react-native";
+import { Alert, Linking, Platform } from "react-native";
+import { notify } from "./dialog";
 import type { PickedImage } from "./types";
 
 const MAX_EDGE = 1600;
@@ -24,6 +25,10 @@ async function toJpeg(asset: ImagePicker.ImagePickerAsset): Promise<PickedImage>
 }
 
 function explainDenied(kind: "camera" | "photos") {
+  if (Platform.OS === "web") {
+    notify(kind === "camera" ? "Camera access is off" : "Photo access is off", "Allow access in your browser settings to use photo search.");
+    return;
+  }
   Alert.alert(
     kind === "camera" ? "Camera access is off" : "Photo access is off",
     "You can allow access in Settings to use photo search.",

@@ -10,6 +10,7 @@ import { Tap } from "@/components/Tap";
 import { Text } from "@/components/Text";
 import { apiRequest } from "@/lib/api";
 import { formatDate, formatRelative, statusCopy } from "@/lib/format";
+import { WIDE_PAGE, itemWidth, useLayout } from "@/lib/layout";
 import { useSession } from "@/lib/session";
 import { radius, space, useTheme } from "@/lib/theme";
 import type { NotificationItem, NotificationPage } from "@/lib/types";
@@ -27,6 +28,8 @@ export default function AlertsScreen() {
 
 function AlertsList() {
   const { colors } = useTheme();
+  const { isWide, contentWidth } = useLayout();
+  const cell = itemWidth(contentWidth, 2, space.xl);
   const { me, setUnread, alertsVersion, lastChecked } = useSession();
   const [filter, setFilter] = useState<Filter>("all");
   const feed = useResource(async () => {
@@ -65,9 +68,12 @@ function AlertsList() {
       keyExtractor={(item) => item.id}
       contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={styles.content}
+      key={isWide ? "wide" : "narrow"}
+      numColumns={isWide ? 2 : 1}
+      columnWrapperStyle={isWide ? styles.columns : undefined}
+      contentContainerStyle={isWide ? WIDE_PAGE : styles.content}
       refreshControl={<RefreshControl refreshing={feed.refreshing} onRefresh={() => void feed.refresh()} tintColor={colors.inkMuted} />}
-      ItemSeparatorComponent={() => <View style={{ height: space.md }} />}
+      ItemSeparatorComponent={() => <View style={{ height: isWide ? space.xl : space.md }} />}
       ListHeaderComponent={
         <View style={styles.header}>
           <Text variant="display">Alerts</Text>
@@ -98,7 +104,7 @@ function AlertsList() {
           />
         )
       }
-      renderItem={({ item, index }) => <AlertRow item={item} index={index} onPress={() => void open(item)} />}
+      renderItem={({ item, index }) => (isWide ? <View style={{ width: cell }}><AlertRow item={item} index={index} onPress={() => void open(item)} /></View> : <AlertRow item={item} index={index} onPress={() => void open(item)} />)}
     />
   );
 }
@@ -142,6 +148,7 @@ function AlertRow({ item, index, onPress }: { item: NotificationItem; index: num
 }
 
 const styles = StyleSheet.create({
+  columns: { gap: space.xl },
   content: { padding: space.xl, paddingTop: space.md, paddingBottom: 120 },
   header: { gap: space.sm, marginBottom: space.xl },
   skeletons: { gap: space.md },

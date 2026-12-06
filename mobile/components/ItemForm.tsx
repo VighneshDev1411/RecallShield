@@ -1,15 +1,15 @@
-import DateTimePicker from "@react-native-community/datetimepicker";
 import { Image } from "expo-image";
 import { useState } from "react";
 import { StyleSheet, Switch, View } from "react-native";
 import { getApiBaseUrl } from "@/lib/api";
 import { absoluteUrl } from "@/lib/config";
-import { toIsoDate } from "@/lib/format";
 import { pickImage } from "@/lib/media";
 import { radius, space, useTheme } from "@/lib/theme";
 import { emptyInput } from "@/lib/inventory";
+import { useLayout } from "@/lib/layout";
 import type { InventoryInput, InventoryItem, PickedImage } from "@/lib/types";
 import { Button } from "./Button";
+import { DateInput } from "./DateInput";
 import { Field } from "./Field";
 import { Icon } from "./Icon";
 import { Banner } from "./Surfaces";
@@ -24,6 +24,7 @@ type Props = {
 
 export function ItemForm({ initial, submitLabel, onSubmit }: Props) {
   const { colors } = useTheme();
+  const { isWide } = useLayout();
   const [input, setInput] = useState<InventoryInput>(emptyInput(initial));
   const [image, setImage] = useState<PickedImage | null>(null);
   const [busy, setBusy] = useState(false);
@@ -76,8 +77,8 @@ export function ItemForm({ initial, submitLabel, onSubmit }: Props) {
             Optional. Location data is removed before it is stored.
           </Text>
           <View style={styles.inline}>
-            <Button label="Camera" icon="camera.fill" size="sm" variant="secondary" onPress={() => void choose("camera")} />
-            <Button label="Library" icon="photo.on.rectangle" size="sm" variant="secondary" onPress={() => void choose("library")} />
+            {isWide ? null : <Button label="Camera" icon="camera.fill" size="sm" variant="secondary" onPress={() => void choose("camera")} />}
+            <Button label={isWide ? "Upload photo" : "Library"} icon="photo.on.rectangle" size="sm" variant="secondary" onPress={() => void choose("library")} />
           </View>
         </View>
       </View>
@@ -102,33 +103,26 @@ export function ItemForm({ initial, submitLabel, onSubmit }: Props) {
         autoCorrect={false}
         maxLength={120}
       />
-      <Tap onPress={() => setShowDate((v) => !v)} haptic="selection" scaleTo={0.99} accessibilityLabel="Purchase date" style={[styles.dateRow, { backgroundColor: colors.surface, borderColor: colors.hairline }]}>
-        <Icon name="calendar" size={18} color={colors.inkMuted} />
-        <View style={styles.flex}>
-          <Text variant="micro" tint="muted">
-            PURCHASE DATE
-          </Text>
-          <Text variant="body" tint={input.purchase_date ? "ink" : "muted"}>
-            {input.purchase_date ?? "Not set"}
-          </Text>
-        </View>
+      <View style={[styles.dateRow, { backgroundColor: colors.surface, borderColor: colors.hairline }]}>
+        <Tap onPress={() => setShowDate((v) => !v)} haptic="selection" scaleTo={0.99} accessibilityLabel="Purchase date" style={styles.dateMain}>
+          <Icon name="calendar" size={18} color={colors.inkMuted} />
+          <View style={styles.flex}>
+            <Text variant="micro" tint="muted">
+              PURCHASE DATE
+            </Text>
+            <Text variant="body" tint={input.purchase_date ? "ink" : "muted"}>
+              {input.purchase_date ?? "Not set"}
+            </Text>
+          </View>
+        </Tap>
         {input.purchase_date ? (
           <Tap onPress={() => set("purchase_date", null)} haptic="selection" accessibilityLabel="Clear purchase date" hitSlop={10}>
             <Icon name="xmark.circle.fill" size={18} color={colors.inkMuted} />
           </Tap>
         ) : null}
-      </Tap>
+      </View>
       {showDate ? (
-        <DateTimePicker
-          value={input.purchase_date ? new Date(`${input.purchase_date}T12:00:00`) : new Date()}
-          mode="date"
-          display="inline"
-          maximumDate={new Date()}
-          accentColor={colors.ink}
-          onChange={(_, date) => {
-            if (date) set("purchase_date", toIsoDate(date));
-          }}
-        />
+        <DateInput value={input.purchase_date} onChange={(date) => set("purchase_date", date)} label="Purchase date" />
       ) : null}
       <Field label="Notes" value={input.description} onChangeText={(v) => set("description", v)} multiline maxLength={500} placeholder="Colour, where it is, anything that helps" />
       <View style={[styles.optIn, { backgroundColor: colors.surface, borderColor: colors.hairline }]}>
@@ -154,5 +148,6 @@ const styles = StyleSheet.create({
   pair: { flexDirection: "row", gap: space.md },
   flex: { flex: 1 },
   dateRow: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.lg, paddingVertical: 12 },
+  dateMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.md },
   optIn: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 1, borderRadius: radius.md, padding: space.lg },
 });

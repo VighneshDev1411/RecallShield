@@ -1,10 +1,11 @@
 import { BlurView } from "expo-blur";
 import { router } from "expo-router";
 import { useEffect } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, { SlideInUp, SlideOutUp } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { statusCopy } from "@/lib/format";
+import { useLayout } from "@/lib/layout";
 import { useSession } from "@/lib/session";
 import { radius, space, useTheme } from "@/lib/theme";
 import { Icon } from "./Icon";
@@ -17,6 +18,7 @@ export function AlertToast() {
   const { incoming, dismissIncoming } = useSession();
   const { colors, tones, dark, shadow } = useTheme();
   const insets = useSafeAreaInsets();
+  const { isWide } = useLayout();
 
   useEffect(() => {
     if (!incoming) return;
@@ -33,7 +35,7 @@ export function AlertToast() {
       key={incoming.id}
       entering={SlideInUp.springify().damping(16).stiffness(160)}
       exiting={SlideOutUp.duration(260)}
-      style={[styles.wrap, { top: insets.top + space.sm }]}
+      style={[styles.wrap, isWide ? styles.wrapWide : { top: insets.top + space.sm }]}
       pointerEvents="box-none"
     >
       <Tap
@@ -72,6 +74,7 @@ export function AlertToast() {
 
 const styles = StyleSheet.create({
   wrap: { position: "absolute", left: space.md, right: space.md, zIndex: 100 },
+  wrapWide: { top: space.xxl, left: "auto", right: space.xxl, width: 420 } as unknown as ViewStyle,
   card: {
     flexDirection: "row",
     alignItems: "center",

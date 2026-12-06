@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback } from "react";
-import { Alert, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { Button } from "@/components/Button";
 import { Avatar, Card, Row } from "@/components/Surfaces";
@@ -8,7 +8,9 @@ import { haptic } from "@/components/Tap";
 import { Text } from "@/components/Text";
 import { apiRequest } from "@/lib/api";
 import { DEFAULT_API_URL } from "@/lib/config";
+import { promptText } from "@/lib/dialog";
 import { formatAge, formatCount, formatMonthYear, formatRelative, initials } from "@/lib/format";
+import { WIDE_PAGE, useLayout } from "@/lib/layout";
 import { useSession } from "@/lib/session";
 import { space, useTheme } from "@/lib/theme";
 import type { SystemStatus } from "@/lib/types";
@@ -16,6 +18,7 @@ import { useResource } from "@/lib/useResource";
 
 export default function ProfileScreen() {
   const { colors } = useTheme();
+  const { isWide } = useLayout();
   const { me, apiUrl, logout, refresh, updateApiUrl } = useSession();
   const status = useResource(() => apiRequest<SystemStatus>("/api/v1/system/status"), [apiUrl]);
 
@@ -25,19 +28,14 @@ export default function ProfileScreen() {
     }, [refresh]),
   );
 
-  function editServer() {
-    Alert.prompt(
-      "Server address",
-      `The RecallShield API this app talks to. On a physical iPhone use your Mac's network address, e.g. http://192.168.1.20:8000. Default: ${DEFAULT_API_URL}`,
-      [
-        { text: "Cancel", style: "cancel" },
-        { text: "Reset", onPress: () => void updateApiUrl(DEFAULT_API_URL) },
-        { text: "Save", onPress: (value?: string) => void updateApiUrl(value ?? apiUrl) },
-      ],
-      "plain-text",
-      apiUrl,
-      "url",
-    );
+  async function editServer() {
+    const value = await promptText({
+      title: "Server address",
+      message: `The RecallShield API this app talks to. On a physical iPhone use your Mac's network address, e.g. http://192.168.1.20:8000. Leave it empty to reset to ${DEFAULT_API_URL}.`,
+      defaultValue: apiUrl,
+    });
+    if (value === null) return;
+    await updateApiUrl(value.trim() || DEFAULT_API_URL);
   }
 
   const corpus = status.data?.corpus;
@@ -47,7 +45,7 @@ export default function ProfileScreen() {
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={isWide ? [WIDE_PAGE, styles.wide] : styles.content}
       refreshControl={<RefreshControl refreshing={status.refreshing} onRefresh={() => void Promise.all([status.refresh(), refresh()])} tintColor={colors.inkMuted} />}
     >
       <Text variant="display">Profile</Text>
@@ -100,7 +98,7 @@ export default function ProfileScreen() {
         </Text>
         <Card style={styles.list}>
           <Row icon="chart.bar.xaxis" title="Research results" onPress={() => router.push("/research")} />
-          <Row icon="server.rack" title="Server" value={apiUrl.replace(/^https?:\/\//, "")} onPress={editServer} last />
+          <Row icon="server.rack" title="Server" value={apiUrl.replace(/^https?:\/\//, "")} onPress={() => void editServer()} last />
         </Card>
       </Animated.View>
 
@@ -123,6 +121,7 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
+  wide: { maxWidth: 820, gap: space.xl },
   content: { padding: space.xl, paddingTop: space.md, gap: space.xl, paddingBottom: 120 },
   account: { flexDirection: "row", alignItems: "center", gap: space.lg },
   signedOut: { gap: space.md },

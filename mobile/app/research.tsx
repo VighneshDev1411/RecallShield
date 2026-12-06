@@ -9,6 +9,7 @@ import { formatDate } from "@/lib/format";
 import { radius, space, useTheme } from "@/lib/theme";
 import type { RunSummary } from "@/lib/types";
 import { useCountUp } from "@/lib/useCountUp";
+import { WIDE_PAGE, itemWidth, useLayout } from "@/lib/layout";
 import { useResource } from "@/lib/useResource";
 
 type Strategy = { id: string; label: string; subset: string; metrics: Record<string, number | null>; latency_ms?: { p95: number } };
@@ -52,6 +53,8 @@ async function loadResearch(): Promise<Research> {
 
 export default function ResearchScreen() {
   const { colors } = useTheme();
+  const { isWide, isWeb, contentWidth } = useLayout();
+  const cell = isWide ? itemWidth(contentWidth, 2, space.xl) : undefined;
   const research = useResource(loadResearch, []);
   const data = research.data;
 
@@ -59,9 +62,10 @@ export default function ResearchScreen() {
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={isWide ? [WIDE_PAGE, styles.wideGap] : styles.content}
       refreshControl={<RefreshControl refreshing={research.refreshing} onRefresh={() => void research.refresh()} tintColor={colors.inkMuted} />}
     >
+      {isWeb ? <Text variant="display">Research</Text> : null}
       <Text variant="callout" tint="soft">
         Measured on the real CPSC corpus. Labels are pending manual review, so relative comparisons matter more than absolute scores.
       </Text>
@@ -72,12 +76,17 @@ export default function ResearchScreen() {
           <Skeleton height={200} rounded={radius.lg} />
         </View>
       ) : data && (data.retrieval || data.ann || data.reverse) ? (
-        <>
-          {data.retrieval ? <RetrievalCard data={data.retrieval} /> : null}
-          {data.retrieval?.verification ? <VerificationCard verification={data.retrieval.verification} /> : null}
-          {data.ann ? <AnnCard data={data.ann} /> : null}
-          {data.reverse ? <ReverseCard data={data.reverse} /> : null}
-        </>
+        <View style={isWide ? styles.columns : styles.gap}>
+          <View style={[styles.gap, cell ? { width: cell } : undefined]}>
+            {data.retrieval ? <RetrievalCard data={data.retrieval} /> : null}
+            {isWide && data.ann ? <AnnCard data={data.ann} /> : null}
+          </View>
+          <View style={[styles.gap, cell ? { width: cell } : undefined]}>
+            {data.retrieval?.verification ? <VerificationCard verification={data.retrieval.verification} /> : null}
+            {data.reverse ? <ReverseCard data={data.reverse} /> : null}
+            {!isWide && data.ann ? <AnnCard data={data.ann} /> : null}
+          </View>
+        </View>
       ) : research.error ? null : (
         <EmptyState icon="chart.bar.xaxis" title="No completed runs" body="Run make benchmark, benchmark-index and benchmark-reverse to produce measured results." />
       )}
@@ -227,6 +236,8 @@ function ReverseCard({ data }: { data: NonNullable<Research["reverse"]> }) {
 }
 
 const styles = StyleSheet.create({
+  columns: { flexDirection: "row", gap: space.xl, alignItems: "flex-start" },
+  wideGap: { gap: space.lg },
   content: { padding: space.xl, gap: space.lg, paddingBottom: 80 },
   gap: { gap: space.lg },
   card: { gap: space.md },

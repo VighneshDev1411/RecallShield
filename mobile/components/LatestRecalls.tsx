@@ -5,6 +5,7 @@ import Animated, { FadeInRight } from "react-native-reanimated";
 import { apiRequest, getApiBaseUrl } from "@/lib/api";
 import { absoluteUrl } from "@/lib/config";
 import { formatDate, formatRelative, isRecent } from "@/lib/format";
+import { gridColumns, itemWidth, useLayout } from "@/lib/layout";
 import { radius, space, useTheme } from "@/lib/theme";
 import type { RecallFeed, RecallSummary } from "@/lib/types";
 import { useResource } from "@/lib/useResource";
@@ -15,9 +16,10 @@ import { Text } from "./Text";
 
 const AUTO_ADVANCE_MS = 4500;
 
-export function LatestRecalls({ refreshKey }: { refreshKey: string }) {
+export function LatestRecalls({ refreshKey, variant = "carousel" }: { refreshKey: string; variant?: "carousel" | "grid" }) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
+  const { contentWidth: gridWidth } = useLayout();
   const cardWidth = Math.min(300, width * 0.74);
   const step = cardWidth + space.md;
   const feed = useResource(() => apiRequest<RecallFeed>("/api/v1/recalls?limit=12"), [refreshKey]);
@@ -48,6 +50,22 @@ export function LatestRecalls({ refreshKey }: { refreshKey: string }) {
     );
   }
   if (!items.length) return null;
+
+  if (variant === "grid") {
+    const columns = gridColumns(gridWidth, 250, 4);
+    const tile = itemWidth(gridWidth, columns, space.xl);
+    return (
+      <View style={styles.grid}>
+        {gridWidth > 0
+          ? items.slice(0, columns * 2).map((item, position) => (
+              <Animated.View key={item.id} entering={FadeInRight.delay(Math.min(position, 8) * 50).springify().damping(18)} style={{ width: tile }}>
+                <FeedCard item={item} now={now} />
+              </Animated.View>
+            ))
+          : null}
+      </View>
+    );
+  }
 
   return (
     <View>
@@ -120,6 +138,7 @@ function FeedCard({ item, now }: { item: RecallSummary; now: number }) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: space.md },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: space.xl },
   bleed: { marginHorizontal: -space.xl },
   list: { paddingHorizontal: space.xl, paddingVertical: space.sm },
   card: { borderRadius: radius.lg, height: 262 },

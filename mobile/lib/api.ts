@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import { initialApiUrl, normalizeBaseUrl } from "./config";
 
 export class ApiError extends Error {
@@ -92,6 +93,11 @@ export function describeError(error: unknown): string {
   return "Something went wrong";
 }
 
-export function appendImage(form: FormData, field: string, image: { uri: string; mimeType: string; fileName: string }): void {
+export async function appendImage(form: FormData, field: string, image: { uri: string; mimeType: string; fileName: string }): Promise<void> {
+  if (Platform.OS === "web") {
+    const blob = await (await fetch(image.uri)).blob();
+    form.append(field, new Blob([blob], { type: image.mimeType }), image.fileName);
+    return;
+  }
   form.append(field, { uri: image.uri, name: image.fileName, type: image.mimeType } as unknown as Blob);
 }

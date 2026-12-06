@@ -124,7 +124,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     setResponse(null);
     const form = new FormData();
     form.append("metadata", JSON.stringify(buildMetadata(effective)));
-    if (effective.mode === "photo" && effective.image) appendImage(form, "image", effective.image);
+    if (effective.mode === "photo" && effective.image) await appendImage(form, "image", effective.image);
     try {
       const [result] = await Promise.all([
         apiRequest<SearchResponse>("/api/v1/search", { method: "POST", form, signal: controller.signal }),

@@ -48,7 +48,8 @@ First-time model downloads and `make acquire` need internet. After that, cached 
 | `make lint` / `make typecheck` | Ruff (lint + format check), ESLint, the no-comments scanner; mypy and `tsc`. |
 | `make benchmark` / `make benchmark-index` / `make benchmark-reverse` | Retrieval, ANN/quantization and reverse benchmarks; each writes a new `artifacts/runs/<run_id>/` and never touches live indexes. |
 | `make notebooks-setup` / `-smoke` / `-run` / `-report` | See `notebooks/README.md`. |
-| `make mobile-setup` / `make mobile-ios` / `make mobile-web` | Install the iOS app's dependencies; run it in the iOS Simulator (Expo Go) or as a web preview. See [iOS app](#ios-app). |
+| `make mobile-setup` / `make mobile-ios` | Install the app's dependencies; run it in the iOS Simulator (Expo Go). See [iOS app](#ios-app). |
+| `make mobile-web` / `make mobile-web-build` | Run the same app as a website at http://localhost:8090: dev server, or an optimised build served by a small Node server. See [Web version](#web-version). |
 | `make reset-data` | Destructive: removes PostgreSQL and Qdrant volumes after typed confirmation. |
 
 ### iOS app
@@ -64,6 +65,16 @@ First-time model downloads and `make acquire` need internet. After that, cached 
    Only do this on a trusted network: the API has no TLS in this local setup.
 
 Photos are converted to JPEG (at most 1600 px on the long edge) on the phone before upload. Search photos are not stored. Session cookies are kept by iOS; the app sends the `X-RecallShield-Client` header that the API's CSRF check expects. The app follows the system light or dark mode and uses SF Symbols, the native tab bar and native sheets. `make lint`, `make typecheck` and `make test` include the app (ESLint, `tsc --noEmit` with `noUncheckedIndexedAccess`, Jest).
+
+### Web version
+
+The iOS app also runs as a website, from the same React Native code in `mobile/` (React Native Web), with the same theme.
+
+* **Desktop (1024 px and wider):** left sidebar navigation and wider multi-column pages. The search page has a side column with the data stats. Results appear as a card grid, with "How this search ran" pinned on the right. Recall details use two columns, with the photo gallery and actions on the left. My items, Alerts and Research use grids. "Why this matched", sign-in and item forms open as centered dialogs (Esc closes them).
+* **Narrow windows:** the phone layout, with a bottom navigation bar.
+* **Web replacements for iPhone-only features:** Ionicons replace SF Symbols, the browser's date field replaces the date picker, browser confirm and prompt replace native alerts, "Copy link" replaces the share sheet, and photo upload replaces the camera. Live alerts work the same way: the page checks every 6 s and shows a banner in the top-right corner.
+
+Run `make up`, then `make mobile-web` (dev server) or `make mobile-web-build` (exports `mobile/dist` and serves it with `mobile/scripts/serve-web.mjs`, which answers every route with the app). Open http://localhost:8090. Port 8090 is in the API's CORS allow-list, and both run on localhost, so sign-in cookies work. The Next.js app in `frontend/` is unchanged.
 
 ---
 

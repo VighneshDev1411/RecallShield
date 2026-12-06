@@ -1,10 +1,10 @@
-import DateTimePicker from "@react-native-community/datetimepicker";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Keyboard, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition } from "react-native-reanimated";
 import { Button } from "@/components/Button";
+import { DateInput } from "@/components/DateInput";
 import { Field } from "@/components/Field";
 import { Icon } from "@/components/Icon";
 import { LatestRecalls } from "@/components/LatestRecalls";
@@ -13,7 +13,8 @@ import { Avatar, Banner, Card } from "@/components/Surfaces";
 import { Tap, haptic } from "@/components/Tap";
 import { Text } from "@/components/Text";
 import { apiRequest, appendImage, describeError } from "@/lib/api";
-import { formatAge, formatCount, greeting, initials, toIsoDate } from "@/lib/format";
+import { formatAge, formatCount, greeting, initials } from "@/lib/format";
+import { CONTENT_MAX, PAGE_PADDING, useLayout } from "@/lib/layout";
 import { pickImage } from "@/lib/media";
 import { useSearch, type Refinement } from "@/lib/search";
 import { useSession } from "@/lib/session";
@@ -37,6 +38,7 @@ const LAYOUT = LinearTransition.springify().damping(20).stiffness(180);
 
 export default function SearchScreen() {
   const { colors, shadow } = useTheme();
+  const { isWide, isWeb } = useLayout();
   const { me } = useSession();
   const { draft, setDraft, run, recent } = useSearch();
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -95,7 +97,7 @@ export default function SearchScreen() {
     setOcrBusy(true);
     setOcr(null);
     const form = new FormData();
-    appendImage(form, "image", draft.image);
+    await appendImage(form, "image", draft.image);
     try {
       setOcr(await apiRequest<OcrResponse>("/api/v1/ocr", { method: "POST", form }));
     } catch (error) {
@@ -107,14 +109,7 @@ export default function SearchScreen() {
 
   const corpus = status.data?.corpus;
 
-  return (
-    <ScrollView
-      contentInsetAdjustmentBehavior="automatic"
-      keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="interactive"
-      style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={styles.content}
-    >
+  const headerBlock = (
       <Animated.View entering={FadeInDown.duration(380)} style={styles.header}>
         <View style={styles.headerText}>
           <Text variant="caption" tint="muted">
@@ -122,6 +117,7 @@ export default function SearchScreen() {
           </Text>
           <Text variant="display">Is it recalled?</Text>
         </View>
+        {isWide ? null : (
         <Tap onPress={() => router.push(me ? "/profile" : "/login")} accessibilityLabel={me ? "Profile" : "Sign in"} haptic="selection">
           {me ? (
             <Avatar text={initials(me.email)} />
@@ -133,8 +129,12 @@ export default function SearchScreen() {
             </View>
           )}
         </Tap>
+        )}
       </Animated.View>
+  );
 
+  const composerBlock = (
+    <>
       <Animated.View entering={FadeInDown.delay(60).duration(380)} style={[styles.searchBar, shadow, { backgroundColor: colors.surface }]}>
         <Icon name="magnifyingglass" size={20} color={colors.ink} weight="semibold" />
         <TextInput
@@ -175,7 +175,7 @@ export default function SearchScreen() {
             >
               <Icon name={item.icon} size={22} color={active ? colors.onPrimary : colors.ink} weight="semibold" />
               <Text variant="caption" weight="700" color={active ? colors.onPrimary : colors.ink} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={styles.modeLabel}>
-                {item.label}
+                {isWeb && !isWide && item.id === "identifier" ? "Model" : item.label}
               </Text>
             </Tap>
           );
@@ -207,13 +207,20 @@ export default function SearchScreen() {
               </View>
             ) : (
               <View style={styles.photoPick}>
-                <Tap onPress={() => void choosePhoto("camera")} style={[styles.pickTile, { backgroundColor: colors.surfaceAlt }]} accessibilityLabel="Take a photo">
-                  <Icon name="camera.fill" size={26} color={colors.ink} />
-                  <Text variant="headline">Take photo</Text>
-                </Tap>
-                <Tap onPress={() => void choosePhoto("library")} style={[styles.pickTile, { backgroundColor: colors.surfaceAlt }]} accessibilityLabel="Choose from library">
+                {isWide ? null : (
+                  <Tap onPress={() => void choosePhoto("camera")} style={[styles.pickTile, { backgroundColor: colors.surfaceAlt }]} accessibilityLabel="Take a photo">
+                    <Icon name="camera.fill" size={26} color={colors.ink} />
+                    <Text variant="headline">Take photo</Text>
+                  </Tap>
+                )}
+                <Tap onPress={() => void choosePhoto("library")} style={[styles.pickTile, { backgroundColor: colors.surfaceAlt }]} accessibilityLabel={isWide ? "Upload a photo" : "Choose from library"}>
                   <Icon name="photo.on.rectangle" size={26} color={colors.ink} />
-                  <Text variant="headline">Library</Text>
+                  <Text variant="headline">{isWide ? "Upload a photo" : "Library"}</Text>
+                  {isWide ? (
+                    <Text variant="caption" tint="muted">
+                      JPG, PNG or WebP · used for this search only
+                    </Text>
+                  ) : null}
                 </Tap>
               </View>
             )}
@@ -288,33 +295,26 @@ export default function SearchScreen() {
             </>
           ) : null}
           <Field label="Serial number" hint="Kept private and masked in every response." mono value={draft.refinement.serial} onChangeText={(serial) => setRefinement({ serial })} autoCapitalize="characters" autoCorrect={false} onClear={() => setRefinement({ serial: "" })} />
-          <Tap onPress={() => setShowDate((v) => !v)} haptic="selection" scaleTo={0.99} accessibilityLabel="Purchase date" style={[styles.dateRow, { backgroundColor: colors.surface, borderColor: colors.hairline }]}>
-            <Icon name="calendar" size={18} color={colors.inkMuted} />
-            <View style={styles.flex}>
-              <Text variant="micro" tint="muted">
-                PURCHASE DATE
-              </Text>
-              <Text variant="body" tint={draft.refinement.purchaseDate ? "ink" : "muted"}>
-                {draft.refinement.purchaseDate || "Not set"}
-              </Text>
-            </View>
+          <View style={[styles.dateRow, { backgroundColor: colors.surface, borderColor: colors.hairline }]}>
+            <Tap onPress={() => setShowDate((v) => !v)} haptic="selection" scaleTo={0.99} accessibilityLabel="Purchase date" style={styles.dateMain}>
+              <Icon name="calendar" size={18} color={colors.inkMuted} />
+              <View style={styles.flex}>
+                <Text variant="micro" tint="muted">
+                  PURCHASE DATE
+                </Text>
+                <Text variant="body" tint={draft.refinement.purchaseDate ? "ink" : "muted"}>
+                  {draft.refinement.purchaseDate || "Not set"}
+                </Text>
+              </View>
+            </Tap>
             {draft.refinement.purchaseDate ? (
               <Tap onPress={() => setRefinement({ purchaseDate: "" })} haptic="selection" accessibilityLabel="Clear purchase date" hitSlop={10}>
                 <Icon name="xmark.circle.fill" size={18} color={colors.inkMuted} />
               </Tap>
             ) : null}
-          </Tap>
+          </View>
           {showDate ? (
-            <DateTimePicker
-              value={draft.refinement.purchaseDate ? new Date(`${draft.refinement.purchaseDate}T12:00:00`) : new Date()}
-              mode="date"
-              display="inline"
-              maximumDate={new Date()}
-              onChange={(_, date) => {
-                if (date) setRefinement({ purchaseDate: toIsoDate(date) });
-              }}
-              accentColor={colors.ink}
-            />
+            <DateInput value={draft.refinement.purchaseDate || null} onChange={(purchaseDate) => setRefinement({ purchaseDate })} label="Purchase date" />
           ) : null}
           <Field label="Region" value={draft.refinement.region} onChangeText={(region) => setRefinement({ region })} autoCapitalize="characters" maxLength={8} />
         </Animated.View>
@@ -330,17 +330,46 @@ export default function SearchScreen() {
         ) : null}
         <Button testID="search-submit" label="Search recalls" icon="magnifyingglass" onPress={() => void submit()} />
       </Animated.View>
+    </>
+  );
 
+  const latestBlock = (
       <Animated.View layout={LAYOUT} style={[styles.section, styles.latest]}>
         <View style={styles.sectionHead}>
           <Text variant="heading">Latest recalls</Text>
           <LiveIndicator label="Live" since={statusAt} healthy={!status.error} />
         </View>
-        <LatestRecalls refreshKey={String(corpus?.recalls ?? 0)} />
+        <LatestRecalls refreshKey={String(corpus?.recalls ?? 0)} variant={isWide ? "grid" : "carousel"} />
       </Animated.View>
+  );
 
+  const tryBlock = (
       <Animated.View layout={LAYOUT} style={styles.section}>
         <Text variant="heading">{recent.length ? "Recent" : "Try searching"}</Text>
+        {isWide ? (
+          <View style={styles.chipWrap}>
+          {(recent.length ? recent : SUGGESTIONS).map((item) => (
+            <Tap
+              key={item}
+              onPress={() => {
+                const looksLikeModel = /^[A-Z0-9-]{3,}$/.test(item) && /\d/.test(item);
+                void submit(
+                  looksLikeModel
+                    ? { mode: "identifier", text: "", refinement: { ...draft.refinement, model: item } }
+                    : { mode: "describe", text: item },
+                );
+              }}
+              haptic="selection"
+              style={[styles.chip, styles.chipLarge, { backgroundColor: colors.surface, borderColor: colors.hairline }]}
+            >
+              <Icon name={recent.length ? "clock.arrow.circlepath" : "sparkles"} size={13} color={colors.inkSoft} />
+              <Text variant="callout" weight="500">
+                {item}
+              </Text>
+            </Tap>
+          ))}
+          </View>
+        ) : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} style={styles.chipScroll}>
           {(recent.length ? recent : SUGGESTIONS).map((item) => (
             <Tap
@@ -363,8 +392,11 @@ export default function SearchScreen() {
             </Tap>
           ))}
         </ScrollView>
+        )}
       </Animated.View>
+  );
 
+  const statsBlock = (
       <Animated.View layout={LAYOUT}>
         {status.error ? (
           <Banner tone="matched" icon="wifi.exclamationmark" title="Server unreachable" action={{ label: "Try again", onPress: () => void status.reload() }}>
@@ -395,6 +427,39 @@ export default function SearchScreen() {
           </Card>
         ) : null}
       </Animated.View>
+  );
+
+  if (isWide) {
+    return (
+      <ScrollView keyboardShouldPersistTaps="handled" style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.wideContent}>
+        <View style={styles.widePage}>
+          {headerBlock}
+          <View style={styles.wideRow}>
+            <View style={styles.wideMain}>{composerBlock}</View>
+            <View style={styles.wideSide}>
+              {statsBlock}
+              {tryBlock}
+            </View>
+          </View>
+          {latestBlock}
+        </View>
+      </ScrollView>
+    );
+  }
+
+  return (
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="interactive"
+      style={{ backgroundColor: colors.bg }}
+      contentContainerStyle={styles.content}
+    >
+      {headerBlock}
+      {composerBlock}
+      {latestBlock}
+      {tryBlock}
+      {statsBlock}
     </ScrollView>
   );
 }
@@ -478,8 +543,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingVertical: 12,
   },
+  dateMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.md },
   submit: { gap: space.sm },
   section: { marginTop: space.sm },
+  wideContent: { paddingHorizontal: PAGE_PADDING, paddingTop: 36, paddingBottom: 64 },
+  widePage: { width: "100%", maxWidth: CONTENT_MAX, alignSelf: "center", gap: space.xxl },
+  wideRow: { flexDirection: "row", gap: space.xxl, alignItems: "flex-start" },
+  wideMain: { flex: 1, gap: space.lg, minWidth: 0 },
+  wideSide: { width: 360, gap: space.xl },
+  chipWrap: { flexDirection: "row", flexWrap: "wrap", gap: space.sm, marginTop: space.md },
   latest: { gap: space.md },
   sectionHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   tabular: { fontVariant: ["tabular-nums"] },
