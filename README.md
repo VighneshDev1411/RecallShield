@@ -6,7 +6,7 @@ Finding a similar notice is not the same as knowing a product is affected. A sep
 
 Results are a discovery aid, not an official decision. A "Potential match" never means the product is recalled, and no result never means it is safe. Always confirm with the official CPSC notice.
 
-**Demo video:** _link to be added_
+**Demo video:** [Watch the presentation and live demo](https://uofi.box.com/s/5uwjrwa8xgq2ljwoozuhzi40s5ucxvb4)
 
 ## 1. Team Information
 
