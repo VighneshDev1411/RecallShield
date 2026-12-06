@@ -10,7 +10,6 @@ RecallShield is my course project on how people can find relevant U.S. Consumer 
 
 - A coding assistant drafted applicability rules for 26 recall notices using official CPSC notice text. The `make validate-curated` check verifies that cited excerpts appear in the source records. Checking whether each rule correctly interprets the notice requires manual review. The database uses the `manually_reviewed` status for those rules to demonstrate how confirmed criteria would behave. [Curated rules](data/curated/rules.yaml) · [Data provenance](README.md#3-data-provenance-and-curated-rules)
 - A coding assistant produced the benchmark labels, which are pending manual review. The evaluation code computes the reported metrics from benchmark runs, and the repository includes the run outputs and executed notebooks. The text queries are derived from recall notices, and the reverse-search evaluation uses synthetic inventories. I use the results to compare retrieval methods under the recorded test conditions. [Benchmark dataset](research/datasets/benchmark_v1_manifest.json) · [Benchmark runs](artifacts/runs/) · [Executed notebook report](artifacts/notebooks/20261126T024606Z-full/report.md)
-- Codex helped draft this disclosure using the repository documentation and artifacts.
 
 ## Models used by the application
 
