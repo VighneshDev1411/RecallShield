@@ -21,7 +21,8 @@ function usedSymbolNames(): Set<string> {
   for (const file of [...sourceFiles(join(ROOT, "app")), ...sourceFiles(join(ROOT, "components"))]) {
     const text = readFileSync(file, "utf8");
     for (const match of text.matchAll(pattern)) {
-      if (match[1]!.includes(".") || match[1] in WEB_ICONS) names.add(match[1]!);
+      const name = match[1] ?? "";
+      if (name.includes(".") || name in WEB_ICONS) names.add(name);
     }
   }
   return names;
